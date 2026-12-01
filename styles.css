@@ -514,3 +514,27 @@
     transform:scale(1.07);
   }
 }
+
+
+/* Restore visible separation between individual portfolio photo rectangles */
+.work .visual-food{
+  gap:14px;
+  padding:14px;
+  background:#e6e0d6;
+}
+.work .product-set-grid{
+  gap:14px;
+}
+.work .visual-food > .photo-frame,
+.work .product-set-grid > .photo-frame{
+  position:relative;
+  border:6px solid #f3f1ec;
+  background:#f3f1ec;
+  box-shadow:0 3px 12px rgba(40,35,28,.07);
+}
+@media(max-width:700px){
+  .work .visual-food{gap:9px;padding:9px}
+  .work .product-set-grid{gap:9px}
+  .work .visual-food > .photo-frame,
+  .work .product-set-grid > .photo-frame{border-width:4px}
+}
