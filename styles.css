@@ -353,3 +353,30 @@
 @media(prefers-reduced-motion:reduce){
   .hero-photo-card,.hero-photo-card img{transition:none}
 }
+
+
+/* Keep portfolio frames fixed while only the photograph scales inside them */
+@media (hover:hover) and (pointer:fine){
+  .work .project-visual .visual-food,
+  .work .project-visual .product-set-grid{
+    overflow:hidden;
+  }
+  .work .project-visual .product-set-grid{
+    background:#f1eee8;
+  }
+  .work .project-visual .product-set-grid img{
+    background:transparent;
+    transform:scale(1);
+    transform-origin:center;
+    transition:transform .55s cubic-bezier(.2,.65,.3,1);
+  }
+  .work .project-visual .product-set-grid img:hover,
+  .work .project-visual.visual-food img:hover{
+    transform:scale(1.035);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .work .project-visual .product-set-grid img{
+    transition:none;
+  }
+}
