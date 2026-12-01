@@ -225,3 +225,20 @@
   .lightbox-next{right:10px}
   .lightbox-counter{right:14px;bottom:10px}
 }
+
+
+/* Subtle hover motion for homepage portfolio images */
+@media (hover:hover) and (pointer:fine){
+  .work .project-visual img{
+    transition:transform .55s cubic-bezier(.2,.65,.3,1);
+    transform:scale(1);
+  }
+  .work .project-visual img:hover{
+    transform:scale(1.035);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .work .project-visual img{
+    transition:none;
+  }
+}
