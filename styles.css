@@ -497,3 +497,20 @@
     transition:none;
   }
 }
+
+
+/* Let the photograph extend beyond its fixed rectangle on hover */
+.work .visual-food,
+.work .visual-food > .photo-frame,
+.work .product-set-grid,
+.work .product-set-grid > .photo-frame{
+  overflow:visible;
+}
+@media (hover:hover) and (pointer:fine){
+  .work .visual-food > .photo-frame:hover img,
+  .work .product-set-grid > .photo-frame:hover img{
+    position:relative;
+    z-index:3;
+    transform:scale(1.07);
+  }
+}
