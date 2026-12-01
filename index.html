@@ -28,10 +28,14 @@
         <p class="hero-intro">Photography and visual storytelling for food, products and spaces. Made to help good businesses show up beautifully.</p>
         <a class="text-link" href="#work">EXPLORE SELECTED WORK <span>↘</span></a>
       </div>
-      <div class="hero-art" aria-label="Rotating highlights from previous AJD Studio work">
-        <img class="hero-highlight-image" src="images/DSC03954.JPG" alt="Selected food and product photography by AJD Studio">
-        <div class="hero-note">A VISUAL<br>POINT OF VIEW</div>
-        <div class="hero-art-caption">SELECTED WORK<br>BY AJD STUDIO</div>
+      <div class="hero-art hero-art-stack" aria-label="Layered rotating highlights from previous AJD Studio work">
+        <div class="hero-photo-card hero-photo-back"><img class="hero-highlight-image hero-highlight-back" src="images/products/group-02/IMG_4427.JPG" alt=""></div>
+        <div class="hero-photo-card hero-photo-middle"><img class="hero-highlight-image hero-highlight-middle" src="images/DSC03969.JPG" alt=""></div>
+        <div class="hero-photo-card hero-photo-front">
+          <img class="hero-highlight-image hero-highlight-front" src="images/DSC03954.JPG" alt="Selected food and product photography by AJD Studio">
+          <div class="hero-note">A VISUAL<br>POINT OF VIEW</div>
+          <div class="hero-art-caption">SELECTED WORK<br>BY AJD STUDIO</div>
+        </div>
       </div>
     </section>
 
@@ -113,8 +117,12 @@
   <script src="script.js"></script>
   <script>
     (() => {
-      const heroImage = document.querySelector(".hero-highlight-image");
-      if (heroImage) {
+      const heroImages = [
+        document.querySelector(".hero-highlight-front"),
+        document.querySelector(".hero-highlight-middle"),
+        document.querySelector(".hero-highlight-back")
+      ];
+      if (heroImages.every(Boolean)) {
         const highlights = [
           "images/DSC03954.JPG", "images/DSC03969.JPG", "images/DSC03999.JPG",
           "images/products/group-01/1.JPG", "images/products/group-01/2.JPG", "images/products/group-01/8.JPG",
@@ -127,24 +135,39 @@
           "images/products/group-04/DSC07793.JPG", "images/products/group-04/DSC07821.JPG",
           "images/products/group-04/DSC07827.JPG"
         ];
-        let previousIndex = 0;
+        let lastFront = 0;
+        let lastMiddle = 1;
+        let lastBack = 2;
+        const pickDifferent = (excluded) => {
+          let index;
+          do { index = Math.floor(Math.random() * highlights.length); }
+          while (excluded.includes(index));
+          return index;
+        };
         window.setInterval(() => {
           if (document.hidden || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-          let nextIndex = Math.floor(Math.random() * highlights.length);
-          while (highlights.length > 1 && nextIndex === previousIndex) {
-            nextIndex = Math.floor(Math.random() * highlights.length);
-          }
-          previousIndex = nextIndex;
-          const nextImage = new Image();
-          nextImage.onload = () => {
-            heroImage.classList.add("is-changing");
+          const frontIndex = pickDifferent([lastFront]);
+          const middleIndex = pickDifferent([frontIndex, lastMiddle]);
+          const backIndex = pickDifferent([frontIndex, middleIndex, lastBack]);
+          const choices = [frontIndex, middleIndex, backIndex];
+          const preloaded = choices.map((index) => {
+            const image = new Image();
+            image.src = highlights[index];
+            return image;
+          });
+          Promise.all(preloaded.map((image) => image.decode().catch(() => null))).then(() => {
+            heroImages.forEach((image) => image.classList.add("is-changing"));
             window.setTimeout(() => {
-              heroImage.src = nextImage.src;
-              heroImage.classList.remove("is-changing");
+              heroImages.forEach((image, index) => {
+                image.src = preloaded[index].src;
+                image.classList.remove("is-changing");
+              });
+              lastFront = frontIndex;
+              lastMiddle = middleIndex;
+              lastBack = backIndex;
             }, 350);
-          };
-          nextImage.src = highlights[nextIndex];
-        }, 2600);
+          });
+        }, 3000);
       }
     })();
 
