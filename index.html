@@ -104,7 +104,59 @@
     </section>
   </main>
 
+  <dialog class="image-lightbox" aria-label="Expanded photograph">
+    <button class="lightbox-close" type="button" aria-label="Close enlarged image">×</button>
+    <img class="lightbox-image" src="" alt="">
+    <p class="lightbox-caption"></p>
+  </dialog>
+
   <footer class="footer"><a class="wordmark" href="#top">AJD<span>STUDIO</span></a><p>PHOTOGRAPHY · VISUAL STORYTELLING</p><p>© <span id="year"></span> AJD Studio</p></footer>
   <script src="script.js"></script>
+  <script>
+    (() => {
+      const dialog = document.querySelector(".image-lightbox");
+      const enlarged = dialog.querySelector(".lightbox-image");
+      const caption = dialog.querySelector(".lightbox-caption");
+      const closeButton = dialog.querySelector(".lightbox-close");
+
+      document.querySelectorAll(".visual-food img, .product-set-grid img").forEach((photo) => {
+        photo.classList.add("zoomable-photo");
+        photo.tabIndex = 0;
+        photo.setAttribute("role", "button");
+        photo.setAttribute("aria-label", "View larger: " + photo.alt);
+      });
+
+      const openPhoto = (photo) => {
+        enlarged.src = photo.currentSrc || photo.src;
+        enlarged.alt = photo.alt;
+        caption.textContent = photo.alt;
+        dialog.showModal();
+      };
+
+      document.addEventListener("click", (event) => {
+        const photo = event.target.closest(".zoomable-photo");
+        if (!photo) return;
+        event.preventDefault();
+        event.stopPropagation();
+        openPhoto(photo);
+      }, true);
+
+      document.addEventListener("keydown", (event) => {
+        const photo = event.target.closest && event.target.closest(".zoomable-photo");
+        if (photo && (event.key === "Enter" || event.key === " ")) {
+          event.preventDefault();
+          openPhoto(photo);
+        }
+      });
+
+      closeButton.addEventListener("click", () => dialog.close());
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+      dialog.addEventListener("close", () => {
+        enlarged.src = "";
+      });
+    })();
+  </script>
 </body>
 </html>
