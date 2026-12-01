@@ -242,3 +242,35 @@
     transition:none;
   }
 }
+
+/* Rotating portfolio highlights in the homepage hero */
+.hero-art{
+  isolation:isolate;
+  background:#d7d0c5;
+}
+.hero-art::before,
+.hero-art::after{
+  display:none;
+}
+.hero-highlight-image{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  opacity:1;
+  transition:opacity .35s ease;
+}
+.hero-highlight-image.is-changing{
+  opacity:0;
+}
+.hero-note,
+.hero-art-caption{
+  z-index:1;
+  text-shadow:0 1px 12px rgba(0,0,0,.35);
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-highlight-image{transition:none}
+}
