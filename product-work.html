@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A collection of product photography by AJD Studio.">
+  <meta name="theme-color" content="#f3f1ec">
+  <title>Product Work — AJD Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .archive-intro{padding:90px 6.2vw 55px}
+    .archive-intro h1{font-size:clamp(48px,6vw,78px);font-weight:400;letter-spacing:-3px;line-height:1.08;margin:0 0 18px}
+    .archive-intro h1 em{font-family:var(--serif);font-weight:400}
+    .archive-intro>p:last-child{font-size:13px;line-height:1.8;color:var(--muted);max-width:470px;margin:0}
+    .archive-gallery{padding:25px 6.2vw 110px}
+    .archive-collection{padding:35px 0 55px;border-top:1px solid var(--line)}
+    .archive-heading{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:22px}
+    .archive-heading h2{font-family:var(--serif);font-weight:400;font-size:30px;margin:0}
+    .archive-heading span{font-size:9px;letter-spacing:1.7px;color:var(--muted)}
+    .archive-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+    .archive-grid img{display:block;width:100%;height:auto;max-height:760px;object-fit:contain;background:#e9e5de;cursor:zoom-in}
+    .archive-grid-four{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .archive-back{display:inline-block;margin-top:10px}
+    @media(max-width:700px){
+      .archive-intro{padding:65px 6vw 35px}
+      .archive-intro h1{letter-spacing:-2px}
+      .archive-gallery{padding:15px 6vw 75px}
+      .archive-grid,.archive-grid-four{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+      .archive-heading h2{font-size:25px}
+      .archive-collection{padding:28px 0 38px}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="index.html#top" aria-label="AJD Studio home">AJD<span>STUDIO</span></a>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="index.html#work">Selected work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+  <main>
+    <section class="archive-intro">
+      <p class="eyebrow">THE PORTFOLIO / PRODUCT</p>
+      <h1>Product <em>work.</em></h1>
+      <p>A closer look at selected product shoots, with an emphasis on form, material and the details that make each product distinct.</p>
+      <a class="text-link archive-back" href="index.html#work">↖ BACK TO SELECTED WORK</a>
+    </section>
+    <section class="archive-gallery" aria-label="Product photography collections">
+      <article class="archive-collection">
+        <div class="archive-heading"><h2>Keychron Q11 Ultra</h2><span>COLLECTION 01 / 03 IMAGES</span></div>
+        <div class="archive-grid">
+          <img src="images/products/group-01/1.JPG" alt="Keychron Q11 Ultra product photograph, first view" loading="lazy" tabindex="0">
+          <img src="images/products/group-01/2.JPG" alt="Keychron Q11 Ultra product photograph, second view" loading="lazy" tabindex="0">
+          <img src="images/products/group-01/8.JPG" alt="Keychron Q11 Ultra product photograph, third view" loading="lazy" tabindex="0">
+        </div>
+      </article>
+      <article class="archive-collection">
+        <div class="archive-heading"><h2>Keychron G3</h2><span>COLLECTION 02 / 04 IMAGES</span></div>
+        <div class="archive-grid archive-grid-four">
+          <img src="images/products/group-02/IMG_4426.JPG" alt="Keychron G3 product photograph, first view" loading="lazy" tabindex="0">
+          <img src="images/products/group-02/IMG_4427.JPG" alt="Keychron G3 product photograph, second view" loading="lazy" tabindex="0">
+          <img src="images/products/group-02/IMG_4439.JPG" alt="Keychron G3 product photograph, third view" loading="lazy" tabindex="0">
+          <img src="images/products/group-02/IMG_4440.JPG" alt="Keychron G3 product photograph, fourth view" loading="lazy" tabindex="0">
+        </div>
+      </article>
+    </section>
+  </main>
+  <dialog class="image-lightbox" aria-label="Expanded product photograph">
+    <button class="lightbox-close" type="button" aria-label="Close enlarged image">×</button>
+    <button class="lightbox-nav lightbox-previous" type="button" aria-label="Previous photo">‹</button>
+    <img class="lightbox-image" src="" alt="">
+    <button class="lightbox-nav lightbox-next" type="button" aria-label="Next photo">›</button>
+    <p class="lightbox-counter" aria-live="polite"></p>
+  </dialog>
+  <footer class="footer"><a class="wordmark" href="index.html#top">AJD<span>STUDIO</span></a><p>PHOTOGRAPHY · VISUAL STORYTELLING</p><p>© <span id="year"></span> AJD Studio</p></footer>
+  <script>
+    (() => {
+      const toggle = document.querySelector(".menu-toggle");
+      const nav = document.querySelector(".nav");
+      toggle.addEventListener("click", () => {
+        const open = nav.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", String(open));
+      });
+      document.getElementById("year").textContent = new Date().getFullYear();
+      const dialog = document.querySelector(".image-lightbox");
+      const enlarged = dialog.querySelector(".lightbox-image");
+      const counter = dialog.querySelector(".lightbox-counter");
+      const photos = Array.from(document.querySelectorAll(".archive-grid img"));
+      let activePhotos = [], activeIndex = 0, startX = 0, startY = 0;
+      const show = (index) => {
+        activeIndex = (index + activePhotos.length) % activePhotos.length;
+        const photo = activePhotos[activeIndex];
+        enlarged.src = photo.currentSrc || photo.src;
+        enlarged.alt = photo.alt;
+        counter.textContent = (activeIndex + 1) + " / " + activePhotos.length;
+        dialog.querySelector(".lightbox-previous").hidden = activePhotos.length < 2;
+        dialog.querySelector(".lightbox-next").hidden = activePhotos.length < 2;
+      };
+      const open = (photo) => {
+        const group = photo.closest(".archive-grid");
+        activePhotos = Array.from(group.querySelectorAll("img"));
+        show(activePhotos.indexOf(photo));
+        dialog.showModal();
+      };
+      photos.forEach(photo => {
+        photo.setAttribute("role","button");
+        photo.setAttribute("aria-label","View larger: " + photo.alt);
+        photo.addEventListener("click", () => open(photo));
+        photo.addEventListener("keydown", e => { if(e.key === "Enter" || e.key === " "){e.preventDefault();open(photo);} });
+      });
+      dialog.querySelector(".lightbox-previous").addEventListener("click", () => show(activeIndex - 1));
+      dialog.querySelector(".lightbox-next").addEventListener("click", () => show(activeIndex + 1));
+      dialog.querySelector(".lightbox-close").addEventListener("click", () => dialog.close());
+      document.addEventListener("keydown", e => {
+        if(!dialog.open) return;
+        if(e.key === "ArrowLeft") show(activeIndex - 1);
+        if(e.key === "ArrowRight") show(activeIndex + 1);
+      });
+      dialog.addEventListener("touchstart", e => { if(e.touches.length===1){startX=e.touches[0].clientX;startY=e.touches[0].clientY;} }, {passive:true});
+      dialog.addEventListener("touchend", e => {
+        if(!startX || !e.changedTouches.length) return;
+        const dx=e.changedTouches[0].clientX-startX, dy=e.changedTouches[0].clientY-startY;
+        if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.2) show(activeIndex+(dx<0?1:-1));
+        startX=0;startY=0;
+      }, {passive:true});
+      dialog.addEventListener("click", e => { if(e.target===dialog) dialog.close(); });
+      dialog.addEventListener("close", () => { enlarged.src=""; activePhotos=[]; activeIndex=0; });
+    })();
+  </script>
+</body>
+</html>
