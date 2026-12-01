@@ -380,3 +380,41 @@
     transition:none;
   }
 }
+
+
+/* Softer, understated lightbox entrance and exit */
+.image-lightbox{
+  opacity:0;
+  transform:scale(.99);
+  transition:
+    opacity .24s ease,
+    transform .24s ease,
+    overlay .24s allow-discrete,
+    display .24s allow-discrete;
+}
+.image-lightbox[open]{
+  opacity:1;
+  transform:scale(1);
+}
+.image-lightbox::backdrop{
+  background:rgba(16,16,15,0);
+  transition:background-color .24s ease;
+}
+.image-lightbox[open]::backdrop{
+  background:rgba(16,16,15,.92);
+}
+@starting-style{
+  .image-lightbox[open]{
+    opacity:0;
+    transform:scale(.99);
+  }
+  .image-lightbox[open]::backdrop{
+    background:rgba(16,16,15,0);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .image-lightbox,
+  .image-lightbox::backdrop{
+    transition:none;
+  }
+}
