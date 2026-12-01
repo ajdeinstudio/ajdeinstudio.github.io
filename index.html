@@ -183,7 +183,7 @@
       let touchStartX = 0;
       let touchStartY = 0;
 
-      document.querySelectorAll(".visual-food img, .product-set-grid img").forEach((photo) => {
+      document.querySelectorAll(".visual-food img, .product-set-grid img, .hero-photo-front img").forEach((photo) => {
         photo.classList.add("zoomable-photo");
         photo.tabIndex = 0;
         photo.setAttribute("role", "button");
@@ -204,7 +204,9 @@
 
       const openPhoto = (photo) => {
         const collection = photo.closest(".product-set-grid") || photo.closest(".visual-food");
-        activePhotos = Array.from(collection.querySelectorAll("img.zoomable-photo"));
+        activePhotos = collection
+          ? Array.from(collection.querySelectorAll("img.zoomable-photo"))
+          : [photo];
         showPhoto(activePhotos.indexOf(photo));
         dialog.showModal();
       };
