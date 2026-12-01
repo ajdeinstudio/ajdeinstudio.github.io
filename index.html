@@ -106,7 +106,6 @@
     <button class="lightbox-nav lightbox-previous" type="button" aria-label="Previous photo">‹</button>
     <img class="lightbox-image" src="" alt="">
     <button class="lightbox-nav lightbox-next" type="button" aria-label="Next photo">›</button>
-    <p class="lightbox-caption"></p>
     <p class="lightbox-counter" aria-live="polite"></p>
   </dialog>
 
@@ -116,7 +115,6 @@
     (() => {
       const dialog = document.querySelector(".image-lightbox");
       const enlarged = dialog.querySelector(".lightbox-image");
-      const caption = dialog.querySelector(".lightbox-caption");
       const counter = dialog.querySelector(".lightbox-counter");
       const closeButton = dialog.querySelector(".lightbox-close");
       const previousButton = dialog.querySelector(".lightbox-previous");
@@ -139,7 +137,6 @@
         const photo = activePhotos[activeIndex];
         enlarged.src = photo.currentSrc || photo.src;
         enlarged.alt = photo.alt;
-        caption.textContent = photo.alt;
         counter.textContent = (activeIndex + 1) + " / " + activePhotos.length;
         const singlePhoto = activePhotos.length < 2;
         previousButton.hidden = singlePhoto;
