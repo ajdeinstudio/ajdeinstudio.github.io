@@ -108,3 +108,73 @@
     background:#f1eee8;
   }
 }
+
+
+/* Click-to-enlarge portfolio photographs */
+.zoomable-photo{
+  cursor:zoom-in;
+}
+.zoomable-photo:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:3px;
+}
+.image-lightbox{
+  position:fixed;
+  width:min(94vw,1200px);
+  max-width:none;
+  max-height:92vh;
+  height:min(92vh,900px);
+  padding:52px 24px 20px;
+  border:0;
+  background:#171715;
+  color:#f3f1ec;
+  overflow:hidden;
+}
+.image-lightbox::backdrop{
+  background:rgba(16,16,15,.92);
+  backdrop-filter:blur(5px);
+}
+.lightbox-image{
+  display:block;
+  width:100%;
+  height:100%;
+  max-height:calc(92vh - 100px);
+  object-fit:contain;
+  margin:0 auto;
+}
+.lightbox-close{
+  position:absolute;
+  top:10px;
+  right:16px;
+  width:36px;
+  height:36px;
+  border:1px solid #ffffff55;
+  border-radius:50%;
+  background:transparent;
+  color:#fff;
+  font-size:25px;
+  line-height:1;
+  cursor:pointer;
+}
+.lightbox-caption{
+  position:absolute;
+  left:24px;
+  right:24px;
+  bottom:8px;
+  margin:0;
+  color:#d0ccc4;
+  font-size:10px;
+  text-align:center;
+  letter-spacing:.3px;
+}
+@media(max-width:700px){
+  .image-lightbox{
+    width:100vw;
+    height:100dvh;
+    max-height:100dvh;
+    padding:56px 12px 36px;
+    margin:0;
+  }
+  .lightbox-image{max-height:calc(100dvh - 100px)}
+  .lightbox-caption{left:12px;right:12px;bottom:10px}
+}
