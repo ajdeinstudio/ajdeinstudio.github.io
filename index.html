@@ -160,6 +160,7 @@
             window.setTimeout(() => {
               heroImages.forEach((image, index) => {
                 image.src = preloaded[index].src;
+                image.dataset.full = preloaded[index].src.replace("-thumb.webp", ".JPG");
                 image.classList.remove("is-changing");
               });
               lastFront = frontIndex;
