@@ -683,6 +683,13 @@
 }
 
 
+/* Add a clearer outline to the smaller Q11 Ultra and G3 collection backboards */
+.work .product-gallery > .product-set{
+  border:1px solid #bdb4a7;
+  background:#f3f1ec;
+  box-shadow:0 2px 9px rgba(35,30,24,.06);
+}
+
 /* Prevent browser focus rings and tap highlights on clicked portfolio photos */
 .work .photo-frame img:focus,
 .work .photo-frame img:focus-visible,
