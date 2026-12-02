@@ -673,3 +673,11 @@
 @media(max-width:700px){
   .work .product-set-grid > .photo-frame{padding:0}
 }
+
+
+/* Remove the focus/selection outline from clicked portfolio images */
+.zoomable-photo:focus,
+.zoomable-photo:focus-visible,
+.lightbox-image:focus{
+  outline:none;
+}
