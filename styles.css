@@ -658,3 +658,18 @@
   padding-right:0;
   border-bottom:0;
 }
+
+
+/* Let Q11 Ultra and G3 photos fill their existing bordered frames */
+.work .product-set-grid > .photo-frame{
+  padding:0;
+}
+.work .product-set-grid > .photo-frame img{
+  display:block;
+  width:100%;
+  height:100%;
+  background:transparent;
+}
+@media(max-width:700px){
+  .work .product-set-grid > .photo-frame{padding:0}
+}
