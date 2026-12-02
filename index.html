@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow, noimageindex">
   <meta name="description" content="Independent creative studio based in Wagga Wagga, NSW 2650, Australia, specialising in food and product photography and short-form video for brands, cafés and businesses.">
   <meta name="theme-color" content="#FFFBF1">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
   <link rel="canonical" href="https://ajd-studio.ajdeinss.workers.dev/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AJD Studio">
@@ -99,11 +99,18 @@
       .motion-link{letter-spacing:1px}
       .motion .section-heading{margin-bottom:24px}
     }
+    /* AJD Studio monogram lockup */
+    .wordmark.brand-lockup{display:inline-flex;align-items:center;gap:11px;white-space:nowrap;flex-shrink:0;text-decoration:none;color:var(--olive)}
+    .brand-lockup img{display:block;width:55px;height:auto;flex:none}
+    .wordmark.brand-lockup span{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:2.1px;margin:0}
+    .footer .brand-lockup img{width:43px}
+    .footer .wordmark.brand-lockup span{font-size:10px;letter-spacing:1.8px}
+    @media(max-width:700px){.brand-lockup img{width:47px}.wordmark.brand-lockup{gap:9px}.wordmark.brand-lockup span{font-size:10px;letter-spacing:1.7px}}
   </style>
 </head>
 <body>
   <header class="site-header">
-    <a class="wordmark" href="#top" aria-label="AJD Studio home">AJD<span>STUDIO</span></a>
+    <a class="wordmark brand-lockup" href="#top" aria-label="AJD Studio home"><img src="logo.svg" width="120" height="80" alt=""><span>AJD STUDIO</span></a>
     <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
     <nav class="nav" aria-label="Main navigation">
       <a href="#work">My works</a><a href="#about">About</a><a href="#contact">Contact</a>
@@ -280,7 +287,7 @@
     <p class="lightbox-counter" aria-live="polite"></p>
   </dialog>
 
-  <footer class="footer"><a class="wordmark" href="#top">AJD<span>STUDIO</span></a><p>PHOTOGRAPHY · VISUAL STORYTELLING <a class="footer-social" href="https://www.instagram.com/ajd.techspace/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a></p><p>BASED IN WAGGA WAGGA, NSW 2650, AUSTRALIA<br>Est. 2024</p></footer>
+  <footer class="footer"><a class="wordmark brand-lockup" href="#top" aria-label="AJD Studio home"><img src="logo.svg" width="120" height="80" alt=""><span>AJD STUDIO</span></a><p>PHOTOGRAPHY · VISUAL STORYTELLING <a class="footer-social" href="https://www.instagram.com/ajd.techspace/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a></p><p>BASED IN WAGGA WAGGA, NSW 2650, AUSTRALIA<br>Est. 2024</p></footer>
   <script src="script.js?v=20261202-launch"></script>
   <script>
     (() => {
