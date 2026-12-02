@@ -637,3 +637,16 @@
 @media(max-width:700px){
   .work .product-set-heading{margin-bottom:3px}
 }
+
+
+/* Align collection labels with the inner edges of the photo frames below */
+.work .product-set-heading{
+  padding-left:8px;
+  padding-right:8px;
+}
+@media(max-width:700px){
+  .work .product-set-heading{
+    padding-left:5px;
+    padding-right:5px;
+  }
+}
