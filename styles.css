@@ -626,3 +626,14 @@
 @media(prefers-reduced-motion:reduce){
   .work .visual-food > .photo-frame img{transition:none}
 }
+
+
+/* Tighten the title-to-image spacing in the homepage product collections */
+.work .product-set-heading{
+  border-bottom:0;
+  padding-bottom:0;
+  margin-bottom:4px;
+}
+@media(max-width:700px){
+  .work .product-set-heading{margin-bottom:3px}
+}
