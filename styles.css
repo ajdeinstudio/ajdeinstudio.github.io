@@ -769,3 +769,23 @@
 .contact-link{background:#95422B;color:var(--paper)}
 .contact small{color:#634638}
 .menu-toggle{color:var(--ink)}
+
+
+/* Client enquiry form and social links */
+.enquiry-form{max-width:640px;margin:32px auto 0;text-align:left}
+.enquiry-form fieldset{border:0;padding:0;margin:0;min-width:0}
+.enquiry-fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.enquiry-field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.enquiry-field-wide{grid-column:1/-1}
+.enquiry-field label{font-size:11px;font-weight:600;letter-spacing:.3px;color:var(--ink)}
+.enquiry-field input,.enquiry-field select,.enquiry-field textarea{width:100%;min-width:0;border:1px solid #A88C70;background:var(--paper);color:var(--ink);font:inherit;font-size:14px;padding:13px 14px;border-radius:0}
+.enquiry-field textarea{resize:vertical;min-height:120px}
+.enquiry-field :focus-visible{outline:2px solid var(--olive);outline-offset:2px}
+.enquiry-form .contact-link{width:100%;margin-top:20px;background:var(--olive);border:0;cursor:pointer}
+.enquiry-form .contact-link:disabled{opacity:.65;cursor:not-allowed}
+.enquiry-form fieldset:disabled input,.enquiry-form fieldset:disabled textarea,.enquiry-form fieldset:disabled select{opacity:.85}
+.enquiry-form .enquiry-note{text-align:center;line-height:1.7;font-size:11px;color:#4e3227;margin-top:12px}
+.contact-social{display:inline-block;margin-top:22px}
+.footer-social{color:var(--ink);text-decoration:none;margin-left:12px;white-space:nowrap}
+.footer-social:hover{text-decoration:underline}
+@media(max-width:700px){.enquiry-fields{grid-template-columns:1fr;gap:14px}.enquiry-form{margin-top:24px}.enquiry-field input,.enquiry-field select,.enquiry-field textarea{font-size:16px}.footer-social{display:inline-block}}
