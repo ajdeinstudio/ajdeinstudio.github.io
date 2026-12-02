@@ -650,3 +650,11 @@
     padding-right:5px;
   }
 }
+
+
+/* Align Q11 Ultra and G3 labels with the outer edges of their photo frames */
+.work .product-set-heading{
+  padding-left:0;
+  padding-right:0;
+  border-bottom:0;
+}
