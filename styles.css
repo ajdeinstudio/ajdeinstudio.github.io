@@ -681,3 +681,19 @@
 .lightbox-image:focus{
   outline:none;
 }
+
+
+/* Prevent browser focus rings and tap highlights on clicked portfolio photos */
+.work .photo-frame img:focus,
+.work .photo-frame img:focus-visible,
+.archive-grid img:focus,
+.archive-grid img:focus-visible,
+.zoomable-photo:focus,
+.zoomable-photo:focus-visible,
+.lightbox-image:focus,
+.lightbox-image:focus-visible{
+  outline:0 !important;
+  outline-offset:0 !important;
+  box-shadow:none !important;
+  -webkit-tap-highlight-color:transparent;
+}
