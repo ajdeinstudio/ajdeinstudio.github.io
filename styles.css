@@ -597,3 +597,11 @@
   .work .product-gallery{gap:12px}
   .work .product-gallery > .product-set{padding:9px}
 }
+
+/* Remove inset space between collection panels and their contents */
+.work .product-gallery > .product-set{
+  padding:0;
+}
+@media(max-width:700px){
+  .work .product-gallery > .product-set{padding:0}
+}
