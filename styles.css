@@ -726,3 +726,10 @@
     height:auto;
   }
 }
+
+
+/* Fill product photo frames without top or bottom letterboxing */
+.work .product-set-grid > .photo-frame img{
+  object-fit:cover;
+  object-position:center;
+}
