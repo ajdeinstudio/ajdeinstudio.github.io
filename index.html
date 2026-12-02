@@ -568,7 +568,7 @@
           }
           const date = new Date(data.updated_at);
           if (hasStats && Number.isFinite(date.getTime())) {
-            stamp.textContent = 'Instagram statistics · Updated ' + date.toLocaleString('en-AU', {timeZone:'Australia/Sydney'}) + ' NSW time';
+            stamp.textContent = 'Instagram statistics · Updated ' + date.toLocaleDateString('en-AU', {timeZone:'Australia/Sydney', day:'numeric', month:'short', year:'numeric'});
             stamp.hidden = false;
           }
           lastSuccess = Date.now();
