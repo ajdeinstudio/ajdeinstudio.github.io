@@ -21,15 +21,46 @@
     .archive-heading h2{font-family:var(--serif);font-weight:400;font-size:30px;margin:0}
     .archive-heading span{font-size:9px;letter-spacing:1.7px;color:var(--muted)}
     .archive-subheading{font-size:11px;line-height:1.5;letter-spacing:.04em;color:var(--muted);margin:6px 0 0}
-    .archive-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
-    .archive-grid img{display:block;width:100%;height:auto;max-height:760px;object-fit:contain;background:#e9e5de;cursor:zoom-in}
-    .archive-grid-four{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .archive-grid{
+      display:flex;
+      gap:16px;
+      align-items:stretch;
+      overflow-x:auto;
+      overflow-y:hidden;
+      padding:2px 1px 12px;
+      scroll-snap-type:x mandatory;
+      scroll-behavior:smooth;
+      overscroll-behavior-x:contain;
+      scrollbar-width:thin;
+      scrollbar-color:#c7beb2 transparent;
+      -webkit-overflow-scrolling:touch;
+    }
+    .archive-grid .photo-frame{
+      flex:0 0 clamp(280px,31vw,440px);
+      min-width:0;
+      scroll-snap-align:start;
+    }
+    .archive-grid img{
+      display:block;
+      width:100%;
+      height:auto;
+      max-height:680px;
+      object-fit:contain;
+      background:#e9e5de;
+      cursor:zoom-in;
+    }
+    .archive-grid:focus{outline:none}
+    .archive-grid:focus-visible{outline:1px solid var(--accent);outline-offset:5px}
+    .archive-grid-four .photo-frame{flex-basis:clamp(250px,25vw,360px)}
     .archive-back{display:inline-block;margin-top:10px}
     @media(max-width:700px){
       .archive-intro{padding:65px 6vw 35px}
       .archive-intro h1{letter-spacing:-2px}
       .archive-gallery{padding:15px 6vw 75px}
-      .archive-grid,.archive-grid-four{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+      .archive-grid,.archive-grid-four{gap:10px;padding-bottom:10px}
+      .archive-grid .photo-frame{flex-basis:82vw;max-width:360px}
+      .archive-grid-four .photo-frame{flex-basis:76vw;max-width:330px}
+      .archive-grid img{max-height:520px}
       .archive-heading h2{font-size:25px}
       .archive-collection{padding:28px 0 38px}
     }
@@ -53,7 +84,7 @@
     <section class="archive-gallery" aria-label="Product photography collections">
       <article class="archive-collection">
         <div class="archive-heading"><h2>Keychron Q11 Ultra</h2><span>COLLECTION 01 / 03 IMAGES</span></div>
-        <div class="archive-grid">
+        <div class="archive-grid" tabindex="0" role="region" aria-label="Scroll through Keychron Q11 Ultra photographs">
           <div class="photo-frame"><img src="images/products/group-01/1-thumb.webp" data-full="images/products/group-01/1.JPG" alt="Keychron Q11 Ultra product photograph, first view" loading="lazy" tabindex="0"></div>
           <div class="photo-frame"><img src="images/products/group-01/2-thumb.webp" data-full="images/products/group-01/2.JPG" alt="Keychron Q11 Ultra product photograph, second view" loading="lazy" tabindex="0"></div>
           <div class="photo-frame"><img src="images/products/group-01/8-thumb.webp" data-full="images/products/group-01/8.JPG" alt="Keychron Q11 Ultra product photograph, third view" loading="lazy" tabindex="0"></div>
@@ -61,7 +92,7 @@
       </article>
       <article class="archive-collection">
         <div class="archive-heading"><h2>Keychron G3</h2><span>COLLECTION 02 / 04 IMAGES</span></div>
-        <div class="archive-grid archive-grid-four">
+        <div class="archive-grid archive-grid-four" tabindex="0" role="region" aria-label="Scroll through Keychron G3 photographs">
           <div class="photo-frame"><img src="images/products/group-02/IMG_4426-thumb.webp" data-full="images/products/group-02/IMG_4426.JPG" alt="Keychron G3 product photograph, first view" loading="lazy" tabindex="0"></div>
           <div class="photo-frame"><img src="images/products/group-02/IMG_4427-thumb.webp" data-full="images/products/group-02/IMG_4427.JPG" alt="Keychron G3 product photograph, second view" loading="lazy" tabindex="0"></div>
           <div class="photo-frame"><img src="images/products/group-02/IMG_4439-thumb.webp" data-full="images/products/group-02/IMG_4439.JPG" alt="Keychron G3 product photograph, third view" loading="lazy" tabindex="0"></div>
@@ -70,7 +101,7 @@
       </article>
       <article class="archive-collection">
         <div class="archive-heading"><div><h2>NuPhy Node 75</h2><p class="archive-subheading">Featuring LeleLab Ocean Blue Low Profile Keycaps</p></div><span>COLLECTION 03 / 08 IMAGES</span></div>
-        <div class="archive-grid">
+        <div class="archive-grid" tabindex="0" role="region" aria-label="Scroll through NuPhy Node 75 photographs">
           <div class="photo-frame"><img src="images/products/group-03/DSC07444-thumb.webp" data-full="images/products/group-03/DSC07444.JPG" alt="NuPhy Node 75 featuring LeleLab Ocean Blue Low Profile Keycaps photograph, first view" loading="lazy" tabindex="0"></div>
           <div class="photo-frame"><img src="images/products/group-03/DSC07445-thumb.webp" data-full="images/products/group-03/DSC07445.JPG" alt="NuPhy Node 75 featuring LeleLab Ocean Blue Low Profile Keycaps photograph, second view" loading="lazy" tabindex="0"></div>
           <div class="photo-frame"><img src="images/products/group-03/DSC07448-thumb.webp" data-full="images/products/group-03/DSC07448.JPG" alt="NuPhy Node 75 featuring LeleLab Ocean Blue Low Profile Keycaps photograph, third view" loading="lazy" tabindex="0"></div>
@@ -83,7 +114,7 @@
       </article>
       <article class="archive-collection">
         <div class="archive-heading"><h2>Chilkey ND104</h2><span>COLLECTION 04 / 03 IMAGES</span></div>
-        <div class="archive-grid">
+        <div class="archive-grid" tabindex="0" role="region" aria-label="Scroll through Chilkey ND104 photographs">
           <div class="photo-frame"><img src="images/products/group-04/DSC07793-thumb.webp" data-full="images/products/group-04/DSC07793.JPG" alt="Chilkey ND104 product photograph, first view" loading="lazy" tabindex="0"></div>
           <div class="photo-frame"><img src="images/products/group-04/DSC07821-thumb.webp" data-full="images/products/group-04/DSC07821.JPG" alt="Chilkey ND104 product photograph, second view" loading="lazy" tabindex="0"></div>
           <div class="photo-frame"><img src="images/products/group-04/DSC07827-thumb.webp" data-full="images/products/group-04/DSC07827.JPG" alt="Chilkey ND104 product photograph, third view" loading="lazy" tabindex="0"></div>
@@ -128,6 +159,15 @@
         show(activePhotos.indexOf(photo));
         dialog.showModal();
       };
+      document.querySelectorAll(".archive-grid").forEach(row => {
+        row.addEventListener("keydown", event => {
+          if (event.target.closest("button, a, input, textarea, select")) return;
+          if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+            event.preventDefault();
+            row.scrollBy({left:event.key === "ArrowRight" ? 340 : -340, behavior:"smooth"});
+          }
+        });
+      });
       photos.forEach(photo => {
         photo.setAttribute("role","button");
         photo.setAttribute("aria-label","View larger: " + photo.alt);
