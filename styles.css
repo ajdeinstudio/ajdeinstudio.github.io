@@ -733,3 +733,39 @@
   object-fit:cover;
   object-position:center;
 }
+
+
+/* AJD Studio: warm cream, earthy accents and deep olive */
+:root{
+  --paper:#FFFBF1;
+  --ink:#2A100C;
+  --muted:#79634F;
+  --line:#D8C4AD;
+  --accent:#95422B;
+  --ivory:#CAAB8A;
+  --fox:#D17A32;
+  --olive:#34392C;
+}
+.hero-intro,.contact>p:not(.eyebrow){color:#634638}
+.hero-art-stack{background:#CAAB8A}
+.hero-photo-card{border-color:var(--paper)}
+.period,.text-link span{color:var(--fox)}
+.work .visual-food,
+.work .project-visual.visual-product{background:#EADCCB}
+.work .product-gallery > .product-set,
+.work .visual-food > .photo-frame,
+.work .product-set-grid > .photo-frame,
+.archive-grid > .photo-frame{
+  background:var(--paper);
+  border-color:#BDA58A;
+}
+.work .project-visual .product-set-grid{background:var(--paper)}
+.statement{background:var(--olive);color:var(--paper)}
+.statement .eyebrow{color:#D7C4A8}
+.statement-bottom p{color:#DED8CA}
+.statement .text-link{color:var(--paper)}
+.statement .text-link span{color:#D7C4A8}
+.contact{background:var(--ivory)}
+.contact-link{background:#95422B;color:var(--paper)}
+.contact small{color:#634638}
+.menu-toggle{color:var(--ink)}
