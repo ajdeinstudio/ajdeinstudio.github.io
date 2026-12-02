@@ -51,6 +51,13 @@
     }
     .archive-grid:focus{outline:none}
     .archive-grid:focus-visible{outline:1px solid var(--accent);outline-offset:5px}
+
+    /* Subtle backboards for the first two product collections */
+    .archive-collection:nth-of-type(-n+2) .archive-grid{
+      padding:12px;
+      border:1px solid #d9d3c9;
+      background:#efede7;
+    }
     .archive-grid-four .photo-frame{flex-basis:clamp(250px,25vw,360px)}
     .archive-back{display:inline-block;margin-top:10px}
     @media(max-width:700px){
@@ -58,6 +65,7 @@
       .archive-intro h1{letter-spacing:-2px}
       .archive-gallery{padding:15px 6vw 75px}
       .archive-grid,.archive-grid-four{gap:10px;padding-bottom:10px}
+      .archive-collection:nth-of-type(-n+2) .archive-grid{padding:8px}
       .archive-grid .photo-frame{flex-basis:82vw;max-width:360px}
       .archive-grid-four .photo-frame{flex-basis:76vw;max-width:330px}
       .archive-grid img{max-height:520px}
