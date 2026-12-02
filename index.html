@@ -76,9 +76,9 @@
     .motion-stat svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.5;fill:none;stroke-linejoin:round;stroke-linecap:round;flex:none}
     .featured-brands{padding:clamp(26px,4vw,52px) 0;border-top:1px solid var(--line);text-align:center}
     .featured-brands .eyebrow{margin:0 0 26px;color:var(--muted)}
-    .featured-brands-list{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:20px;margin:0;padding:0}
-    .featured-brands-list li{font-family:var(--sans);font-size:clamp(18px,2.1vw,28px);font-weight:600;letter-spacing:-.035em;color:var(--olive);line-height:1.2}
-    @media(max-width:700px){.featured-brands-list{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}.featured-brands .eyebrow{margin-bottom:22px}}
+    .featured-brands-list{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:20px;margin:0;padding:0}
+    .featured-brands-list li{flex:0 1 calc(25% - 15px);min-width:0;font-family:var(--sans);font-size:clamp(18px,2.1vw,28px);font-weight:600;letter-spacing:-.035em;color:var(--olive);line-height:1.2}
+    @media(max-width:700px){.featured-brands-list{row-gap:24px}.featured-brands-list li{flex-basis:calc(50% - 10px)}.featured-brands .eyebrow{margin-bottom:22px}}
   </style>
 </head>
 <body>
@@ -202,6 +202,9 @@
         <li>NuPhy</li>
         <li>Chilkey</li>
         <li>LeleLab</li>
+        <li>Alpaka</li>
+        <li>K&amp;F Concept</li>
+        <li>NiSi</li>
       </ul>
     </section>
 
