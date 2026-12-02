@@ -45,6 +45,19 @@
     .enquiry-feedback{font-size:12px;line-height:1.7;color:#2A100C;text-align:center;margin:14px 0 0}
     .enquiry-form .contact-link:disabled{opacity:.7;cursor:wait}
     .enquiry-confirmation:focus{outline:none}
+    .motion.section{padding-top:0}
+    .motion-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+    .motion-card{min-width:0}
+    .motion-player{position:relative;background:var(--olive);border:1px solid var(--line)}
+    .motion-load{width:100%;aspect-ratio:9/16;background:linear-gradient(155deg,#454A36,var(--olive) 60%,#24281F);border:0;color:var(--paper);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;cursor:pointer;font-family:var(--sans);font-size:10px;letter-spacing:1.6px;transition:background .25s ease}
+    .motion-load:hover{background:#454A36}
+    .motion-load:focus-visible{outline:2px solid var(--fox);outline-offset:-4px}
+    .motion-number{position:absolute;top:18px;left:18px;color:#D7C4A8;font-size:10px}
+    .motion-provider{position:absolute;bottom:18px;color:#D7C4A8;font-size:9px}
+    .motion-player iframe{display:block;border:0;width:100%;height:clamp(460px,54vw,760px);background:var(--paper)}
+    .motion-link{display:inline-block;margin-top:14px}
+    .motion-disclosure{font-size:11px;line-height:1.7;color:var(--muted);margin-top:20px}
+    @media(max-width:700px){.motion-grid{grid-template-columns:1fr;gap:28px;max-width:420px;margin:0 auto}.motion-player iframe{height:clamp(500px,150vw,740px)}.motion-load{aspect-ratio:9/16}}
   </style>
 </head>
 <body>
@@ -116,6 +129,49 @@
           <a class="text-link product-more-link" href="product-work.html">SEE MORE PRODUCT WORK <span>↗</span></a>
         </div>
       </div>
+    </section>
+
+    <section class="motion section" id="motion" aria-labelledby="motion-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">MOTION / VISUAL STORYTELLING</p><h2 id="motion-title">In motion<span class="period">.</span></h2></div>
+        <p class="section-description">Product showcases, brand storytelling and short-form social content.</p>
+      </div>
+      <div class="motion-grid">
+        <article class="motion-card">
+          <div class="motion-player" data-reel="DV38dFoCen-">
+            <button type="button" class="motion-load" aria-label="Load Instagram Reel 1">
+              <span class="motion-number">FILM 01</span>
+              <svg viewBox="0 0 56 56" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="28" cy="28" r="26"/><path d="m23 17 17 11-17 11z" fill="currentColor" stroke="none"/></svg>
+              <span>PLAY REEL</span>
+              <span class="motion-provider">INSTAGRAM</span>
+            </button>
+          </div>
+          <a class="text-link motion-link" href="https://www.instagram.com/reel/DV38dFoCen-/" target="_blank" rel="noopener noreferrer">VIEW ON INSTAGRAM <span>↗</span></a>
+        </article>
+        <article class="motion-card">
+          <div class="motion-player" data-reel="DShnGFKkhaz">
+            <button type="button" class="motion-load" aria-label="Load Instagram Reel 2">
+              <span class="motion-number">FILM 02</span>
+              <svg viewBox="0 0 56 56" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="28" cy="28" r="26"/><path d="m23 17 17 11-17 11z" fill="currentColor" stroke="none"/></svg>
+              <span>PLAY REEL</span>
+              <span class="motion-provider">INSTAGRAM</span>
+            </button>
+          </div>
+          <a class="text-link motion-link" href="https://www.instagram.com/reel/DShnGFKkhaz/" target="_blank" rel="noopener noreferrer">VIEW ON INSTAGRAM <span>↗</span></a>
+        </article>
+        <article class="motion-card">
+          <div class="motion-player" data-reel="DUQI7U2Ec1R">
+            <button type="button" class="motion-load" aria-label="Load Instagram Reel 3">
+              <span class="motion-number">FILM 03</span>
+              <svg viewBox="0 0 56 56" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="28" cy="28" r="26"/><path d="m23 17 17 11-17 11z" fill="currentColor" stroke="none"/></svg>
+              <span>PLAY REEL</span>
+              <span class="motion-provider">INSTAGRAM</span>
+            </button>
+          </div>
+          <a class="text-link motion-link" href="https://www.instagram.com/reel/DUQI7U2Ec1R/" target="_blank" rel="noopener noreferrer">VIEW ON INSTAGRAM <span>↗</span></a>
+        </article>
+      </div>
+      <p class="motion-disclosure">Select a film to load its Instagram player. Videos are hosted by Instagram.</p>
     </section>
 
     <section class="statement" id="about">
@@ -374,6 +430,21 @@
         }
       });
     })();
+  </script>
+  <script>
+    document.querySelectorAll('.motion-load').forEach(button => {
+      button.addEventListener('click', () => {
+        const player = button.closest('.motion-player');
+        const id = player.dataset.reel;
+        const iframe = document.createElement('iframe');
+        iframe.src = 'https://www.instagram.com/reel/' + id + '/embed/';
+        iframe.title = 'Instagram Reel ' + id;
+        iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        iframe.allowFullscreen = true;
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        player.replaceChildren(iframe);
+      }, { once: true });
+    });
   </script>
 </body>
 </html>
