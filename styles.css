@@ -704,3 +704,25 @@
   box-shadow:none !important;
   -webkit-tap-highlight-color:transparent;
 }
+
+
+/* Match the product gallery height to the food gallery and remove desktop dead space */
+@media(min-width:701px){
+  .work .product-gallery{
+    display:grid;
+    grid-template-rows:minmax(0,1fr) minmax(0,1fr);
+    height:100%;
+    gap:18px;
+  }
+  .work .product-gallery > .product-set{
+    min-height:0;
+    height:100%;
+  }
+}
+@media(max-width:700px){
+  .work .product-gallery{
+    display:flex;
+    flex-direction:column;
+    height:auto;
+  }
+}
