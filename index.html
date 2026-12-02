@@ -79,6 +79,10 @@
     .featured-brands-list{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:20px;margin:0;padding:0}
     .featured-brands-list li{flex:0 1 calc(25% - 15px);min-width:0;font-family:var(--sans);font-size:clamp(18px,2.1vw,28px);font-weight:600;letter-spacing:-.035em;color:var(--olive);line-height:1.2}
     @media(max-width:700px){.featured-brands-list{row-gap:24px}.featured-brands-list li{flex-basis:calc(50% - 10px)}.featured-brands .eyebrow{margin-bottom:22px}}
+    .featured-brands-list a{color:inherit;text-decoration:none;transition:color .2s ease}
+    .featured-brands-list a:hover,.featured-brands-list a:focus-visible{color:var(--accent)}
+    .featured-brands-list a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+    @media(prefers-reduced-motion:reduce){.featured-brands-list a{transition:none}}
   </style>
 </head>
 <body>
@@ -198,13 +202,13 @@
     <section class="featured-brands" id="featured-brands" aria-labelledby="featured-brands-title">
       <h2 class="eyebrow" id="featured-brands-title">SELECTED BRANDS IN MY WORK</h2>
       <ul class="featured-brands-list">
-        <li>Keychron</li>
-        <li>NuPhy</li>
-        <li>Chilkey</li>
-        <li>LeleLab</li>
-        <li>Alpaka</li>
-        <li>K&amp;F Concept</li>
-        <li>NiSi</li>
+        <li><a href="https://www.keychron.com/" target="_blank" rel="noopener noreferrer">Keychron</a></li>
+        <li><a href="https://nuphy.com/" target="_blank" rel="noopener noreferrer">NuPhy</a></li>
+        <li><a href="https://chilkey.com/" target="_blank" rel="noopener noreferrer">Chilkey</a></li>
+        <li><a href="https://www.lelelab.store/" target="_blank" rel="noopener noreferrer">LeleLab</a></li>
+        <li><a href="https://alpakagear.com/" target="_blank" rel="noopener noreferrer">Alpaka</a></li>
+        <li><a href="https://au.kfconcept.com/" target="_blank" rel="noopener noreferrer">K&amp;F Concept</a></li>
+        <li><a href="https://en.nisioptics.com/" target="_blank" rel="noopener noreferrer">NiSi</a></li>
       </ul>
     </section>
 
