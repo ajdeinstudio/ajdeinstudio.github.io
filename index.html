@@ -63,13 +63,17 @@
     .motion-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;transition:transform .55s ease}
     .motion-load>svg,.motion-load>span{position:relative;z-index:2}
     .motion-load>.motion-number,.motion-load>.motion-provider{position:absolute}
-    .motion-load.has-cover::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#0005,#0002 45%,#0008)}
+    .motion-load.has-cover::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.04),rgba(0,0,0,.10) 45%,rgba(0,0,0,.23))}
     .motion-load.has-cover .motion-number,.motion-load.has-cover .motion-provider{color:#FFFBF1}
     .motion-stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--muted)}
     .motion-stats[hidden],.motion-stat[hidden],.motion-updated[hidden]{display:none}
     .motion-updated{font-size:10px;color:var(--muted)}
     @media(hover:hover) and (pointer:fine){.motion-load:hover .motion-cover{transform:scale(1.045)}}
     @media(prefers-reduced-motion:reduce){.motion-cover{transition:none}}
+    .motion-load.has-cover>svg{filter:drop-shadow(0 2px 5px #0009)}
+    .motion-load.has-cover>span{text-shadow:0 1px 5px #000b}
+    .motion-stat{display:inline-flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
+    .motion-stat svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.5;fill:none;stroke-linejoin:round;stroke-linecap:round;flex:none}
   </style>
 </head>
 <body>
@@ -152,37 +156,34 @@
         <article class="motion-card">
           <div class="motion-player" data-reel="DV38dFoCen-">
             <button type="button" class="motion-load" aria-label="Load Instagram Reel 1">
-              <span class="motion-number">FILM 01</span>
               <svg viewBox="0 0 56 56" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="28" cy="28" r="26"/><path d="m23 17 17 11-17 11z" fill="currentColor" stroke="none"/></svg>
               <span>PLAY REEL</span>
               <span class="motion-provider">INSTAGRAM</span>
             </button>
           </div>
-          <div class="motion-stats" hidden><span class="motion-stat" data-metric="views" hidden></span><span class="motion-stat" data-metric="likes" hidden></span></div>
+          <div class="motion-stats" hidden><span class="motion-stat" data-metric="views" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span class="motion-stat-value"></span></span><span class="motion-stat" data-metric="likes" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><span class="motion-stat-value"></span></span></div>
           <a class="text-link motion-link" href="https://www.instagram.com/reel/DV38dFoCen-/" target="_blank" rel="noopener noreferrer">VIEW ON INSTAGRAM <span>↗</span></a>
         </article>
         <article class="motion-card">
           <div class="motion-player" data-reel="DShnGFKkhaz">
             <button type="button" class="motion-load" aria-label="Load Instagram Reel 2">
-              <span class="motion-number">FILM 02</span>
               <svg viewBox="0 0 56 56" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="28" cy="28" r="26"/><path d="m23 17 17 11-17 11z" fill="currentColor" stroke="none"/></svg>
               <span>PLAY REEL</span>
               <span class="motion-provider">INSTAGRAM</span>
             </button>
           </div>
-          <div class="motion-stats" hidden><span class="motion-stat" data-metric="views" hidden></span><span class="motion-stat" data-metric="likes" hidden></span></div>
+          <div class="motion-stats" hidden><span class="motion-stat" data-metric="views" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span class="motion-stat-value"></span></span><span class="motion-stat" data-metric="likes" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><span class="motion-stat-value"></span></span></div>
           <a class="text-link motion-link" href="https://www.instagram.com/reel/DShnGFKkhaz/" target="_blank" rel="noopener noreferrer">VIEW ON INSTAGRAM <span>↗</span></a>
         </article>
         <article class="motion-card">
           <div class="motion-player" data-reel="DUQI7U2Ec1R">
             <button type="button" class="motion-load" aria-label="Load Instagram Reel 3">
-              <span class="motion-number">FILM 03</span>
               <svg viewBox="0 0 56 56" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="28" cy="28" r="26"/><path d="m23 17 17 11-17 11z" fill="currentColor" stroke="none"/></svg>
               <span>PLAY REEL</span>
               <span class="motion-provider">INSTAGRAM</span>
             </button>
           </div>
-          <div class="motion-stats" hidden><span class="motion-stat" data-metric="views" hidden></span><span class="motion-stat" data-metric="likes" hidden></span></div>
+          <div class="motion-stats" hidden><span class="motion-stat" data-metric="views" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span class="motion-stat-value"></span></span><span class="motion-stat" data-metric="likes" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><span class="motion-stat-value"></span></span></div>
           <a class="text-link motion-link" href="https://www.instagram.com/reel/DUQI7U2Ec1R/" target="_blank" rel="noopener noreferrer">VIEW ON INSTAGRAM <span>↗</span></a>
         </article>
       </div>
@@ -470,6 +471,7 @@
       const cards = section.querySelectorAll('.motion-card');
       const stamp = section.querySelector('.motion-updated');
       const format = new Intl.NumberFormat('en-AU');
+      const compact = new Intl.NumberFormat('en-AU', {notation:'compact',maximumFractionDigits:1});
       const endpoint = 'https://ajd-instagram-api.ajdeinss.workers.dev/';
       let busy = false;
       let lastSuccess = 0;
@@ -492,7 +494,17 @@
               const key = metric.dataset.metric;
               const value = reel[key];
               metric.hidden = !(Number.isSafeInteger(value) && value >= 0);
-              metric.textContent = metric.hidden ? '' : format.format(value) + ' ' + key;
+              metric.querySelector('.motion-stat-value').textContent = metric.hidden ? '' : (value < 1000 ? format.format(value) : compact.format(value));
+              if (!metric.hidden) {
+                const label = format.format(value) + ' ' + key;
+                metric.title = label;
+                metric.setAttribute('role', 'img');
+                metric.setAttribute('aria-label', label);
+              } else {
+                metric.removeAttribute('title');
+                metric.removeAttribute('aria-label');
+                metric.removeAttribute('role');
+              }
             }
             stats.hidden = !Array.from(stats.children).some(el => !el.hidden);
             hasStats = hasStats || !stats.hidden;
