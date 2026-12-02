@@ -137,7 +137,7 @@
     <button class="lightbox-nav lightbox-next" type="button" aria-label="Next photo">›</button>
     <p class="lightbox-counter" aria-live="polite"></p>
   </dialog>
-  <footer class="footer"><a class="wordmark" href="index.html#top">AJD<span>STUDIO</span></a><p>PHOTOGRAPHY · VISUAL STORYTELLING</p><p>© <span id="year"></span> AJD Studio</p></footer>
+  <footer class="footer"><a class="wordmark" href="index.html#top">AJD<span>STUDIO</span></a><p>PHOTOGRAPHY · VISUAL STORYTELLING</p><p>Est. 2024</p></footer>
   <script>
     (() => {
       const toggle = document.querySelector(".menu-toggle");
@@ -146,7 +146,6 @@
         const open = nav.classList.toggle("open");
         toggle.setAttribute("aria-expanded", String(open));
       });
-      document.getElementById("year").textContent = new Date().getFullYear();
       const dialog = document.querySelector(".image-lightbox");
       const enlarged = dialog.querySelector(".lightbox-image");
       const counter = dialog.querySelector(".lightbox-counter");
