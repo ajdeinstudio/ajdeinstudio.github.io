@@ -148,6 +148,11 @@
       #work .product-gallery > .product-set:nth-child(1) .product-set-grid {height:auto;aspect-ratio:2/1}
       #work .product-gallery > .product-set:nth-child(2) .product-set-grid {height:auto;aspect-ratio:8/3}
     }
+      /* Clickable creator partnership service row. */
+    .services .service-collaboration{color:inherit;text-decoration:none;transition:color .2s ease}
+    .services .service-collaboration:hover h3,.services .service-collaboration:focus-visible h3,.services .service-collaboration:hover b{color:var(--accent)}
+    .services .service-collaboration:focus-visible{outline:2px solid var(--olive);outline-offset:4px}
+    @media(prefers-reduced-motion:reduce){.services .service-collaboration{transition:none}}
   </style>
 </head>
 <body>
@@ -285,6 +290,7 @@
       <div class="service-row"><span>01</span><h3>Food photography</h3><p>Appetising imagery for cafés, restaurants and food brands, designed for menus, websites and social media.</p><b>↗</b></div>
       <div class="service-row"><span>02</span><h3>Product photography</h3><p>Thoughtfully styled product imagery that highlights design, texture and detail for online stores and campaigns.</p><b>↗</b></div>
       <div class="service-row"><span>03</span><h3>Short-form video</h3><p>Engaging, brand-focused videos for product launches, social media and digital campaigns.</p><b>↗</b></div>
+      <a class="service-row service-collaboration" href="collaborations/index.html"><span>04</span><h3>Collaborations</h3><p>Creator-led brand partnerships through ajd.techspace, featuring cinematic Reels, social media carousels and cross-platform campaigns.</p><b aria-hidden="true">↗</b></a>
     </section>
 
     <section class="contact" id="contact">
