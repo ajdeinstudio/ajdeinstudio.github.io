@@ -831,3 +831,65 @@ body{background:var(--paper);color:var(--ink)}
 .enquiry-field :focus-visible{outline-color:var(--accent)}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline-color:var(--accent)}
 .archive-grid{scrollbar-color:var(--line) transparent}
+
+/* AJD Studio — warm editorial blend */
+:root{
+  --brand-olive:#34392C;
+  --brand-olive-dark:#292E25;
+  --brand-espresso:#211C19;
+  --brand-cocoa:#342B25;
+  --brand-linen:#EDE2D3;
+  --brand-copper:#BC825D;
+  --brand-sage:#A6AD98;
+}
+body.homepage{
+  color-scheme:light;
+  --paper:#F5F0E7;
+  --ink:#34392C;
+  --muted:#655E53;
+  --line:#D6C9B8;
+  --accent:#89563C;
+  --ivory:#E9E0D2;
+  --fox:#89563C;
+  --olive:#34392C;
+  --surface:#E9E0D2;
+  background:var(--paper);
+  color:var(--ink);
+}
+.homepage .hero-art-stack{background:var(--brand-cocoa)}
+.homepage .hero-photo-card{background:var(--brand-cocoa);border-color:#BBA990}
+.homepage .hero-note,.homepage .hero-art-caption{color:var(--brand-linen)}
+.homepage .work .product-gallery > .product-set,
+.homepage .work .visual-food > .photo-frame,
+.homepage .work .product-set-grid > .photo-frame,
+.homepage .work .project-visual .product-set-grid{background:var(--paper)}
+.homepage .statement,.homepage .contact{
+  color-scheme:dark;
+  --paper:#211C19;
+  --ink:#EDE2D3;
+  --muted:#C4BBAE;
+  --line:#67574B;
+  --accent:#BC9973;
+  --fox:#BC9973;
+  --surface:#342B25;
+  --olive:#292E25;
+}
+.homepage .statement{background:var(--brand-olive-dark)}
+.homepage .statement .eyebrow,.homepage .statement-bottom p{color:#BEC4B2}
+.homepage .contact{background:var(--brand-espresso)}
+.homepage .contact .enquiry-field input,
+.homepage .contact .enquiry-field select,
+.homepage .contact .enquiry-field textarea{background:var(--brand-cocoa)}
+.homepage .contact .enquiry-field :focus-visible,
+.homepage .contact button:focus-visible{outline-color:var(--accent)}
+.homepage .motion-player{background:var(--brand-espresso)}
+.homepage .motion-load{background:linear-gradient(155deg,#504137,var(--brand-olive-dark) 60%,var(--brand-espresso));color:var(--brand-linen)}
+.homepage .motion-load:hover{background:var(--brand-cocoa)}
+.homepage .motion-player iframe{background:var(--paper)}
+.homepage .featured-brands-list li{color:var(--brand-olive)}
+body.collaboration-page .package.featured{background:var(--brand-olive-dark);border-color:#BC9973;color:var(--brand-linen)}
+body.collaboration-page .package.featured .eyebrow{color:var(--brand-sage)}
+body.collaboration-page .package.featured ul{border-color:#59604F}
+body.collaboration-page .collab-contact{background:var(--brand-olive-dark)}
+body.collaboration-page .collab-contact .eyebrow,body.collaboration-page .collab-contact p{color:#BEC4B2}
+body.product-archive .archive-collection:nth-of-type(-n+2) .archive-grid{background:var(--brand-olive-dark);border-color:#59604F}
