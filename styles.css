@@ -790,18 +790,18 @@
 .footer-social:hover{text-decoration:underline}
 @media(max-width:700px){.enquiry-fields{grid-template-columns:1fr;gap:14px}.enquiry-form{margin-top:24px}.enquiry-field input,.enquiry-field select,.enquiry-field textarea{font-size:16px}.footer-social{display:inline-block}}
 
-/* AJD Studio — Dark Olive identity */
+/* AJD Studio — Dark Espresso identity */
 :root{
   color-scheme:dark;
-  --paper:#1C201A;
-  --ink:#E9E3D5;
-  --muted:#A6AD98;
-  --line:#41483B;
-  --accent:#BC9973;
-  --ivory:#292E25;
-  --fox:#BC9973;
-  --olive:#292E25;
-  --surface:#292E25;
+  --paper:#211C19;
+  --ink:#EDE2D3;
+  --muted:#AFA092;
+  --line:#504137;
+  --accent:#BC825D;
+  --ivory:#342B25;
+  --fox:#BC825D;
+  --olive:#342B25;
+  --surface:#342B25;
 }
 body{background:var(--paper);color:var(--ink)}
 ::selection{background:var(--accent);color:var(--paper)}
@@ -823,7 +823,7 @@ body{background:var(--paper);color:var(--ink)}
 .statement .text-link{color:var(--ink)}
 .statement .text-link span,.period,.text-link span{color:var(--accent)}
 .contact-link,.enquiry-form .contact-link{background:var(--accent);color:var(--paper)}
-.contact-link:hover,.enquiry-form .contact-link:hover{background:#D3B592;color:var(--paper)}
+.contact-link:hover,.enquiry-form .contact-link:hover{background:#D7A17B;color:var(--paper)}
 .enquiry-field input,.enquiry-field select,.enquiry-field textarea{
   background:var(--paper);color:var(--ink);border-color:var(--line);
 }
