@@ -7,6 +7,8 @@ on:
     paths:
       - ".github/workflows/optimize-images.yml"
       - "images/**/*.JPG"
+      - "images/**/*.jpg"
+      - "scripts/optimize_images.py"
   workflow_dispatch:
 
 permissions:
