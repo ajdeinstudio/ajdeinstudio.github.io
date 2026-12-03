@@ -789,3 +789,45 @@
 .footer-social{color:var(--ink);text-decoration:none;margin-left:12px;white-space:nowrap}
 .footer-social:hover{text-decoration:underline}
 @media(max-width:700px){.enquiry-fields{grid-template-columns:1fr;gap:14px}.enquiry-form{margin-top:24px}.enquiry-field input,.enquiry-field select,.enquiry-field textarea{font-size:16px}.footer-social{display:inline-block}}
+
+/* AJD Studio — Dark Olive identity */
+:root{
+  color-scheme:dark;
+  --paper:#1C201A;
+  --ink:#E9E3D5;
+  --muted:#A6AD98;
+  --line:#41483B;
+  --accent:#BC9973;
+  --ivory:#292E25;
+  --fox:#BC9973;
+  --olive:#292E25;
+  --surface:#292E25;
+}
+body{background:var(--paper);color:var(--ink)}
+::selection{background:var(--accent);color:var(--paper)}
+.site-header,.footer{border-color:var(--line)}
+.wordmark,.wordmark.brand-lockup,.nav a,.text-link,.footer-social,.menu-toggle{color:var(--ink)}
+.nav a:hover,.text-link:hover,.footer-social:hover{color:var(--accent)}
+.hero-intro,.contact>p:not(.eyebrow),.contact small{color:var(--muted)}
+.hero-art,.hero-art-stack{background:var(--surface)}
+.hero-photo-card{background:var(--surface);border-color:var(--line);box-shadow:0 12px 32px #0003}
+.hero-note,.hero-art-caption{color:var(--ink)}
+.work .visual-food,.work .project-visual.visual-product,.visual-product,.visual-food{background:var(--surface)}
+.work .product-gallery > .product-set,.work .visual-food > .photo-frame,.work .product-set-grid > .photo-frame,.archive-grid > .photo-frame{
+  background:var(--surface);border-color:var(--line);box-shadow:none;
+}
+.work .project-visual .product-set-grid,.work .visual-food > .photo-frame img,.archive-grid > .photo-frame img{background:var(--surface)}
+.work .product-set-heading{border-color:var(--line)}
+.statement,.contact{background:var(--surface);color:var(--ink)}
+.statement .eyebrow,.statement-bottom p,.enquiry-form .enquiry-note{color:var(--muted)}
+.statement .text-link{color:var(--ink)}
+.statement .text-link span,.period,.text-link span{color:var(--accent)}
+.contact-link,.enquiry-form .contact-link{background:var(--accent);color:var(--paper)}
+.contact-link:hover,.enquiry-form .contact-link:hover{background:#D3B592;color:var(--paper)}
+.enquiry-field input,.enquiry-field select,.enquiry-field textarea{
+  background:var(--paper);color:var(--ink);border-color:var(--line);
+}
+.enquiry-field input::placeholder,.enquiry-field textarea::placeholder{color:var(--muted);opacity:1}
+.enquiry-field :focus-visible{outline-color:var(--accent)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline-color:var(--accent)}
+.archive-grid{scrollbar-color:var(--line) transparent}
