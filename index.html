@@ -178,6 +178,30 @@
     #work .product-gallery .product-set-grid > .photo-frame > img {
       background:#292E25;
     }
+
+    /* Espresso motion section */
+    #motion.motion.section {
+      color-scheme:dark;
+      --paper:#211C19;
+      --ink:#EDE2D3;
+      --muted:#C4BBAE;
+      --line:#67574B;
+      --accent:#BC9973;
+      --fox:#BC9973;
+      --olive:#292E25;
+      background:#211C19;
+      color:var(--ink);
+      padding-top:64px;
+      padding-bottom:64px;
+    }
+    #motion .section-heading h2 {color:var(--ink)}
+    #motion .motion-player {border-color:var(--line)}
+    #motion .motion-link {color:var(--ink)}
+    #motion .motion-link:hover,#motion .motion-link:focus-visible {color:var(--accent)}
+    #motion .motion-grid {scrollbar-color:var(--line) transparent}
+    @media(max-width:700px){
+      #motion.motion.section {padding-top:44px;padding-bottom:44px}
+    }
   </style>
 </head>
 <body class="homepage">
