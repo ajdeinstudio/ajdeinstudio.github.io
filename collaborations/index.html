@@ -1041,6 +1041,18 @@ body.collaboration-page :is(#builder-top-total,#builder-total,#builder-floating-
 #builder-total {min-width:4.4ch;text-align:right}
 #builder-top-total {display:inline-block;min-width:4.4ch;text-align:right}
 #builder-floating-total {min-width:4.4ch;text-align:right}
+
+/* Animated native disclosure panels. Height is released after each transition. */
+body.collaboration-page details.dd-accordion {box-sizing:border-box}
+body.collaboration-page details.dd-accordion.dd-animating {overflow:hidden;overflow:clip;overflow-anchor:none}
+body.collaboration-page details.dd-accordion.dd-closing>summary:after {content:"+";background:transparent}
+body.collaboration-page details.dd-accordion>summary:after {transition:background-color 220ms ease,border-color 220ms ease,color 220ms ease}
+@media(hover:hover) and (pointer:fine) {
+ body.collaboration-page details.dd-accordion>summary:hover:after {border-color:#89563C;background:#E9E0D2}
+}
+@media(prefers-reduced-motion:reduce) {
+ body.collaboration-page details.dd-accordion>summary:after {transition:none}
+}
 </style><link rel="stylesheet" href="../studio-refinements.css?v=20261204-5">
 <script type="application/ld+json">
 {
@@ -1695,5 +1707,63 @@ function createPriceAnimator({request,cancel,now,paint,announce,instant,format,d
   image.addEventListener('load',()=>{portrait.hidden=false});
   image.addEventListener('error',()=>{portrait.hidden=true});
   if(image.complete)portrait.hidden=!image.naturalWidth;
+})();
+</script><script>
+(() => {
+  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  if(!window.Element?.prototype.animate)return;
+  const controllers=[];
+  function connect(details){
+    const summary=details.querySelector(':scope > summary');
+    const body=details.querySelector(':scope > .dd-body');
+    if(!summary||!body)return;
+    let animation=null,target=details.open;
+    const restore=()=>{
+      const running=animation;animation=null;
+      details.open=target;
+      if(running)running.cancel();
+      details.classList.remove('dd-animating','dd-closing');
+      body.inert=false;
+      summary.removeAttribute('aria-expanded');
+    };
+    const toggle=()=>{
+      const height=details.getBoundingClientRect().height;
+      target=!target;
+      if(animation){const previous=animation;animation=null;previous.cancel()}
+      if(!target&&body.contains(document.activeElement))summary.focus({preventScroll:true});
+      if(motion.matches||document.hidden){restore();return}
+      details.open=true;
+      body.inert=!target;
+      summary.setAttribute('aria-expanded',String(target));
+      details.classList.toggle('dd-closing',!target);
+      details.classList.add('dd-animating');
+      // Measure the natural destination after cancelling the previous animation.
+      const end=target?details.getBoundingClientRect().height:
+        summary.getBoundingClientRect().height+
+        (parseFloat(getComputedStyle(details).borderTopWidth)||0)+
+        (parseFloat(getComputedStyle(details).borderBottomWidth)||0);
+      if(Math.abs(height-end)<1){restore();return}
+      const running=details.animate(
+        [{height:height+'px'},{height:end+'px'}],
+        {duration:target?320:260,easing:'cubic-bezier(.22,.75,.25,1)',fill:'both'}
+      );
+      animation=running;
+      running.onfinish=()=>{if(animation===running)restore()};
+      running.oncancel=()=>{if(animation===running)restore()};
+    };
+    summary.addEventListener('click',event=>{
+      if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return;
+      // Native summary activation includes keyboard Enter and Space.
+      event.preventDefault();toggle();
+    });
+    details.addEventListener('toggle',()=>{if(!animation)target=details.open});
+    controllers.push(()=>{if(animation)restore()});
+  }
+  document.querySelectorAll('details.dd-accordion').forEach(connect);
+  const finishAll=()=>controllers.forEach(finish=>finish());
+  if(motion.addEventListener)motion.addEventListener('change',finishAll);else motion.addListener?.(finishAll);
+  window.addEventListener('resize',finishAll,{passive:true});
+  window.addEventListener('pagehide',finishAll);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)finishAll()});
 })();
 </script></body></html>
