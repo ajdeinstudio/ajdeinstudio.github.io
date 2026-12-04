@@ -58,17 +58,19 @@
    const links=[...nav.querySelectorAll('a')],sections=links.map(a=>({a,el:a.getAttribute('href')?.startsWith('#')?document.getElementById(a.getAttribute('href').slice(1)):null})).filter(x=>x.el);
    const indicator=document.createElement('span');indicator.className='nav-indicator';indicator.setAttribute('aria-hidden','true');nav.append(indicator);nav.classList.add('nav-motion-ready');
    let active=null,over=null,frame=0,compact=false;
-   function draw(a){if(!a||!a.getClientRects().length){indicator.style.opacity='0';return}const r=a.getBoundingClientRect(),n=nav.getBoundingClientRect();indicator.style.width=r.width+'px';indicator.style.transform='translateX('+(r.left-n.left)+'px)';indicator.style.opacity='1'}
-   function refresh(){frame=0;const y=window.scrollY;if(!compact&&y>120){compact=true;header.classList.add('is-compact')}else if(compact&&y<50){compact=false;header.classList.remove('is-compact')}
-     const scrollRange=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
-     fill.style.transform='scaleX('+(scrollRange?Math.max(0,Math.min(1,y/scrollRange)):0)+')';
+   let indicatorKey='';
+   function draw(a){if(mobile.matches||!a||!a.getClientRects().length){if(indicatorKey!=='hidden'){indicator.style.opacity='0';indicatorKey='hidden'}return}const r=a.getBoundingClientRect(),n=nav.getBoundingClientRect();const width=Math.round(r.width*10)/10,x=Math.round((r.left-n.left)*10)/10,key=width+':'+x;if(key===indicatorKey)return;indicatorKey=key;indicator.style.width=width+'px';indicator.style.transform='translateX('+x+'px)';indicator.style.opacity='1'}
+   function refresh(){frame=0;const y=window.scrollY,viewport=window.innerHeight,docHeight=document.documentElement.scrollHeight;
+     const scrollRange=Math.max(0,docHeight-viewport);
      const editing=document.activeElement?.matches('input,textarea,select,[contenteditable=true]');
-     const showTop=y>Math.max(480,window.innerHeight*.8)&&!editing;
-     topButton.classList.toggle('is-visible',showTop);topButton.tabIndex=showTop?0:-1;
-     let next=null;const threshold=header.getBoundingClientRect().bottom+Math.min(140,window.innerHeight*.2);
+     const showTop=y>Math.max(480,viewport*.8)&&!editing;
+     let next=null;const threshold=header.getBoundingClientRect().bottom+Math.min(140,viewport*.2);
      for(const {a,el} of sections)if(el.getBoundingClientRect().top<=threshold)next=a;
-     if(sections.length&&window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-8)next=sections[sections.length-1].a;
+     if(sections.length&&viewport+y>=docHeight-8)next=sections[sections.length-1].a;
      if(!sections.length&&document.body.classList.contains('product-archive'))next=links[0];
+     if(!compact&&y>120){compact=true;header.classList.add('is-compact')}else if(compact&&y<50){compact=false;header.classList.remove('is-compact')}
+     fill.style.transform='scaleX('+(scrollRange?Math.max(0,Math.min(1,y/scrollRange)):0)+')';
+     topButton.classList.toggle('is-visible',showTop);topButton.tabIndex=showTop?0:-1;
      if(next!==active){active=next;links.forEach(a=>{a.classList.toggle('is-current',a===active);if(a===active&&sections.some(x=>x.a===a))a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}
      draw(over||active);
    }

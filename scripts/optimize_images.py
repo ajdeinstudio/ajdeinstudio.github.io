@@ -67,8 +67,12 @@ for page_name in ("index.html", "product-work.html"):
         attrs = ' data-full="' + entry["original"] + '"'
         if not hero:
             attrs += ' data-screen="' + entry["screen"] + '"'
+        if not hero or "hero-highlight-front" in tag:
             if entry["small_width"] < entry["thumb_width"]:
-                sizes = "(max-width: 700px) 82vw, 34vw" if page_name == "product-work.html" else "(max-width: 700px) 31vw, 16vw"
+                if hero:
+                    sizes = "(max-width: 700px) 68vw, 32vw"
+                else:
+                    sizes = "(max-width: 700px) 82vw, 34vw" if page_name == "product-work.html" else "(max-width: 700px) 31vw, 16vw"
                 attrs += (' srcset="' + entry["small"] + ' ' + str(entry["small_width"]) + 'w, '
                           + entry["thumb"] + ' ' + str(entry["thumb_width"]) + 'w" sizes="' + sizes + '"')
         return tag[:-1] + attrs + ">"
