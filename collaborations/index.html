@@ -1053,6 +1053,10 @@ body.collaboration-page details.dd-accordion>summary:after {transition:backgroun
 @media(prefers-reduced-motion:reduce) {
  body.collaboration-page details.dd-accordion>summary:after {transition:none}
 }
+
+/* Floating estimate: restrained composited entrance and exit. */
+body.collaboration-page .cb-floating {opacity:1;transform:translate(-50%,0)}
+body.collaboration-page .cb-floating.cb-floating-inactive {pointer-events:none}
 </style><link rel="stylesheet" href="../studio-refinements.css?v=20261204-5">
 <script type="application/ld+json">
 {
@@ -1302,6 +1306,29 @@ function createPriceAnimator({request,cancel,now,paint,announce,instant,format,d
    };
    return {set,finish};
  }
+function createFloatingMotion({element,instant,read,onVisibility,onInteractive,blurFocus}){
+   let desired=false,animation=null;
+   const cancel=()=>{const old=animation;animation=null;if(old)old.cancel()};
+   function finish(){
+     cancel();element.hidden=!desired;
+     onVisibility(desired);onInteractive(desired);
+   }
+   function set(visible,immediate=false){
+     visible=!!visible;
+     if(visible===desired){if(immediate&&animation)finish();return}
+     const from=element.hidden?{opacity:'0',transform:'translate(-50%, 10px)'}:read();
+     desired=visible;cancel();
+     if(!visible){blurFocus();onInteractive(false)}
+     if(immediate||instant()||typeof element.animate!=='function'){finish();return}
+     element.hidden=false;onVisibility(true);onInteractive(visible);
+     const to={opacity:visible?'1':'0',transform:visible?'translate(-50%, 0px)':'translate(-50%, 10px)'};
+     const running=element.animate([from,to],{duration:visible?240:180,easing:'cubic-bezier(.22,.75,.25,1)',fill:'both'});
+     animation=running;
+     running.onfinish=()=>{if(animation===running)finish()};
+     running.oncancel=()=>{if(animation===running)finish()};
+   }
+   return {set,finish};
+ }
  const root=document.getElementById('deliverables'), selector=document.getElementById('builder-base'), service=document.getElementById('service');
  const start=document.getElementById('builder-start'), summary=document.getElementById('builder-summary'), formPreview=document.getElementById('builder-form-preview');
  const extrasInputs=[...root.querySelectorAll('[data-extra]')], rightsInputs=[...root.querySelectorAll('[data-license]')];
@@ -1324,14 +1351,27 @@ function createPriceAnimator({request,cancel,now,paint,announce,instant,format,d
  let base=null;
  const floating=document.getElementById('builder-floating'),upgrade=document.getElementById('builder-upgrade'),storageNote=document.getElementById('builder-storage-note');
  let currentRecommendation=null,visibilityFrame=0,storageAvailable=true;
- const enquiry=document.getElementById('enquiry');
+ const enquiry=document.getElementById('enquiry'),floatingReview=document.getElementById('builder-floating-review');
+ const floatingMotion=createFloatingMotion({
+   element:floating,
+   instant:()=>priceMotion.matches||document.hidden,
+   read:()=>{const style=getComputedStyle(floating);return {opacity:style.opacity,transform:style.transform}},
+   onVisibility:visible=>document.body.classList.toggle('cb-floating-visible',visible),
+   onInteractive:active=>{floating.inert=!active;floatingReview.tabIndex=active?0:-1;floating.classList.toggle('cb-floating-inactive',!active);if(active)floating.removeAttribute('aria-hidden');else floating.setAttribute('aria-hidden','true')},
+   blurFocus:()=>{if(floating.contains(document.activeElement))document.getElementById('builder-summary-title').focus({preventScroll:true})}
+ });
+ const finishFloating=()=>floatingMotion.finish();
+ if(priceMotion.addEventListener)priceMotion.addEventListener('change',finishFloating);else priceMotion.addListener?.(finishFloating);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)finishFloating();else scheduleFloating()});
+ window.addEventListener('pagehide',finishFloating);
  function updateFloating(){
    visibilityFrame=0;
    const viewport=window.visualViewport?.height||window.innerHeight;
    const rect=summary.getBoundingClientRect(),focused=document.activeElement;
    const editing=focused?.matches('input:not([type=checkbox]):not([type=radio]),textarea,select,[contenteditable=true]');
-   const visible=!!base&&rect.top>=viewport-12&&!editing&&!document.querySelector('.ajd-mobile-menu.open,.image-lightbox[open]')&&enquiry.getBoundingClientRect().top>=viewport;
-   floating.hidden=!visible;document.body.classList.toggle('cb-floating-visible',visible);
+   const overlay=!!document.querySelector('.ajd-mobile-menu.open,dialog[open],.image-lightbox[open]');
+   const visible=!!base&&rect.top>=viewport-12&&!editing&&!overlay&&enquiry.getBoundingClientRect().top>=viewport;
+   floatingMotion.set(visible,!!editing||overlay||!base);
  }
  const scheduleFloating=()=>{if(!visibilityFrame)visibilityFrame=requestAnimationFrame(updateFloating)};
  function saveSelection(values,rights){
@@ -1440,7 +1480,7 @@ function createPriceAnimator({request,cancel,now,paint,announce,instant,format,d
  document.addEventListener('focusin',scheduleFloating);document.addEventListener('focusout',scheduleFloating);document.addEventListener('click',scheduleFloating);
  root.addEventListener('toggle',scheduleFloating,true);
  if('ResizeObserver'in window)new ResizeObserver(scheduleFloating).observe(root);
- start.hidden=false;summary.hidden=false;if(!restoreSelection())choose(service.value,false);
+ floatingMotion.finish();start.hidden=false;summary.hidden=false;if(!restoreSelection())choose(service.value,false);
 })();
 </script>
 <script>
