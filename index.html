@@ -236,16 +236,10 @@
     #featured-brands .featured-brands-copy {display:none}
     #featured-brands.is-marquee .featured-brands-viewport {overflow:hidden}
     #featured-brands.is-marquee .featured-brands-copy {display:flex}
-    #featured-brands.is-marquee .featured-brands-track {animation:ajd-brand-scroll 48s linear infinite;will-change:transform}
-    @keyframes ajd-brand-scroll {from{transform:translateX(0)}to{transform:translateX(-50%)}}
-    #featured-brands.is-marquee.is-paused .featured-brands-track,
-    #featured-brands.is-marquee .featured-brands-viewport:focus-within .featured-brands-track {animation-play-state:paused}
-    @media(hover:hover){
-      #featured-brands.is-marquee .featured-brands-viewport:hover .featured-brands-track {animation-play-state:paused}
-    }
-    #featured-brands.is-marquee:has(.featured-brands-list:not(.featured-brands-copy) a:focus-visible) .featured-brands-viewport {overflow-x:auto}
-    #featured-brands.is-marquee:has(.featured-brands-list:not(.featured-brands-copy) a:focus-visible) .featured-brands-track {animation:none;transform:none}
-    #featured-brands.is-marquee:has(.featured-brands-list:not(.featured-brands-copy) a:focus-visible) .featured-brands-copy {display:none}
+    #featured-brands.is-marquee .featured-brands-track {will-change:transform}
+    #featured-brands.is-marquee.is-keyboard .featured-brands-viewport {overflow-x:auto}
+    #featured-brands.is-marquee.is-keyboard .featured-brands-track {transform:none!important;will-change:auto}
+    #featured-brands.is-marquee.is-keyboard .featured-brands-copy {display:none}
     #featured-brands .featured-brands-pause {
       display:inline-block;border:0;background:transparent;color:var(--muted);font:inherit;
       font-size:9px;letter-spacing:.08em;margin:14px 0 0;padding:6px 10px;cursor:pointer;
@@ -254,7 +248,7 @@
     #featured-brands .featured-brands-pause:hover{color:var(--accent)}
     #featured-brands .featured-brands-pause:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     @media(prefers-reduced-motion:reduce){
-      #featured-brands.is-marquee .featured-brands-track {animation:none;transform:none;will-change:auto}
+      #featured-brands.is-marquee .featured-brands-track {transform:none!important;will-change:auto}
       #featured-brands.is-marquee .featured-brands-copy,#featured-brands .featured-brands-pause{display:none}
       #featured-brands.is-marquee .featured-brands-viewport{overflow-x:auto}
     }
@@ -765,17 +759,92 @@
       if (!section) return;
       const pause = section.querySelector('.featured-brands-pause');
       const viewport = section.querySelector('.featured-brands-viewport');
-      if (!pause || !viewport) return;
+      const track = section.querySelector('.featured-brands-track');
+      const original = track?.querySelector('.featured-brands-list:not(.featured-brands-copy)');
+      if (!pause || !viewport || !track || !original) return;
+      const links = [...track.querySelectorAll('a')];
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      let pointer = null, offset = 0, width = 0, rate = 1, last = 0, frame = 0;
+      let paused = false, keyboard = false, visible = true;
+      const measure = () => {
+        const next = original.getBoundingClientRect().width;
+        if (next > 0) { if (width > 0) offset = offset / width * next; width = next; }
+      };
+      const shouldRun = () => !reduced.matches && !keyboard && visible && !document.hidden;
+      const tick = now => {
+        frame = 0;
+        if (!shouldRun()) { last = 0; return; }
+        const dt = last ? Math.min((now - last) / 1000, .05) : 0;
+        last = now;
+        let target = paused ? 0 : 1;
+        if (!paused && pointer) {
+          let distance = Infinity;
+          for (const link of links) {
+            const rect = link.getBoundingClientRect();
+            const dx = Math.max(rect.left - pointer.x, 0, pointer.x - rect.right);
+            const dy = Math.max(rect.top - pointer.y, 0, pointer.y - rect.bottom);
+            distance = Math.min(distance, Math.hypot(dx, dy));
+          }
+          // Within 100px, smoothly ease toward 8% of normal speed.
+          const t = Math.min(1, distance / 100);
+          target = .08 + .92 * t * t * (3 - 2 * t);
+        }
+        rate += (target - rate) * (1 - Math.exp(-dt / .24));
+        if (paused && rate < .001) rate = 0;
+        if (width > 0) {
+          offset = (offset + width / 48 * rate * dt) % width;
+          track.style.transform = 'translate3d(' + (-offset) + 'px,0,0)';
+        }
+        frame = requestAnimationFrame(tick);
+      };
+      const sync = () => {
+        if (!shouldRun()) { if (frame) cancelAnimationFrame(frame); frame = 0; last = 0; return; }
+        if (!frame) frame = requestAnimationFrame(tick);
+      };
       section.classList.add('is-marquee');
       pause.hidden = false;
+      measure();
+      if ('ResizeObserver' in window) new ResizeObserver(measure).observe(original);
+      else window.addEventListener('resize', measure);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(entries => { visible = entries[0].isIntersecting; sync(); }).observe(section);
+      }
+      section.addEventListener('pointermove', e => {
+        if (e.pointerType === 'mouse' || e.pointerType === 'pen') pointer = {x:e.clientX,y:e.clientY};
+      });
+      section.addEventListener('pointerleave', () => { pointer = null; });
+      window.addEventListener('blur', () => { pointer = null; });
+      window.addEventListener('scroll', () => { pointer = null; }, {passive:true});
       pause.addEventListener('click', () => {
-        const paused = section.classList.toggle('is-paused');
+        paused = !paused;
+        section.classList.toggle('is-paused', paused);
         pause.setAttribute('aria-pressed', String(paused));
         pause.textContent = paused ? 'Resume scrolling' : 'Pause scrolling';
       });
-      viewport.addEventListener('focusout', event => {
-        if (!viewport.contains(event.relatedTarget)) viewport.scrollLeft = 0;
+      viewport.addEventListener('focusin', e => {
+        if (!original.contains(e.target) || !e.target.matches(':focus-visible')) return;
+        keyboard = true;
+        section.classList.add('is-keyboard');
+        sync();
+        e.target.scrollIntoView({block:'nearest',inline:'nearest'});
       });
+      viewport.addEventListener('focusout', e => {
+        if (viewport.contains(e.relatedTarget)) return;
+        keyboard = false;
+        section.classList.remove('is-keyboard');
+        viewport.scrollLeft = 0;
+        sync();
+      });
+      const motionPreference = () => {
+        pointer = null;
+        if (reduced.matches) track.style.transform = '';
+        else { viewport.scrollLeft = 0; measure(); }
+        sync();
+      };
+      if (reduced.addEventListener) reduced.addEventListener('change', motionPreference);
+      else reduced.addListener(motionPreference);
+      document.addEventListener('visibilitychange', sync);
+      sync();
     })();
   </script>
 </body>
