@@ -266,6 +266,23 @@ body.collaboration-page .package::before {
   .collaboration-page .creator-stat-number {font-size:clamp(30px,8vw,46px)}
 }
 @media(max-width:360px){.collaboration-page .creator-statistics-grid{grid-template-columns:1fr}}
+
+/* Follower demographics — display only verified API data */
+#audience-demographics {padding-bottom:clamp(28px,4vw,56px)}
+#audience-demographics[hidden],#audience-demographics [hidden] {display:none!important}
+.audience-heading {margin-bottom:25px}
+.audience-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.audience-card {padding:clamp(20px,3vw,34px);background:var(--ajd-gradient-sand);border:1px solid var(--line);border-radius:var(--ajd-radius-panel);corner-shape:squircle;min-width:0}
+.audience-card h3 {font-family:var(--serif);font-weight:400;font-size:clamp(23px,2.6vw,32px);margin:0 0 20px}
+.audience-row {margin:0 0 16px}
+.audience-row:last-child {margin-bottom:0}
+.audience-row-label {display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;color:var(--ink);margin-bottom:7px}
+.audience-row-label span:last-child {font-variant-numeric:tabular-nums;flex-shrink:0}
+.audience-bar {height:6px;background:#D6C9B8;border-radius:10px;overflow:hidden}
+.audience-bar-fill {height:100%;background:linear-gradient(90deg,#34392C,#747C62);border-radius:10px}
+.audience-note {margin:18px 0 0}
+#audience-demographics:not([hidden]) + #packages {padding-top:clamp(28px,4vw,56px)}
+@media(max-width:700px){.audience-grid {grid-template-columns:1fr}}
 </style></head><body class="collaboration-page">
 <header class="collab-header"><a class="collab-brand" href="../"><img src="../logo-olive.svg?v=1" alt="" width="120" height="80"><span>AJD STUDIO</span></a><nav aria-label="Collaboration navigation"><a href="../#work">MY WORKS</a><a href="#packages">PACKAGES</a><a href="#enquiry">CONTACT</a></nav></header>
 <main><section class="collab-wrap collab-hero"><div><p class="eyebrow">AJD.TECHSPACE / CREATOR PARTNERSHIPS</p><h1>Let's create<br><em>something together.</em></h1><p>Cinematic storytelling, thoughtful product showcases and authentic tech content. Crafted for brands that value visual quality.</p><a class="text-link" href="#packages">EXPLORE COLLABORATION PACKAGES <span>↘</span></a></div><aside class="creator-note"><p class="eyebrow">THE CREATOR</p><a href="https://www.instagram.com/ajd.techspace/" rel="noopener noreferrer" target="_blank">@ajd.techspace ↗</a><p>Technology · Lifestyle · Desk setups<br>Instagram / TikTok / YouTube</p></aside></section>
@@ -284,6 +301,16 @@ body.collaboration-page .package::before {
     <p class="creator-statistics-note" role="status" aria-live="polite">Loading Instagram statistics…</p>
     <noscript><p class="creator-statistics-note">Visit the Instagram profile to explore recent content.</p></noscript>
   </div>
+</section>
+<section class="collab-wrap audience-demographics" id="audience-demographics" aria-labelledby="audience-title" hidden>
+  <div class="audience-heading"><p class="eyebrow">AJD.TECHSPACE / AUDIENCE INSIGHTS</p><h2 id="audience-title">Meet my audience.</h2><p class="subcopy">Instagram follower demographics, based on available Meta insights.</p></div>
+  <div class="audience-grid">
+    <article class="audience-card" data-dimension="country" hidden><h3>Top countries</h3><div class="audience-rows"></div></article>
+    <article class="audience-card" data-dimension="age" hidden><h3>Age groups</h3><div class="audience-rows"></div></article>
+    <article class="audience-card" data-dimension="gender" hidden><h3>Gender</h3><div class="audience-rows"></div></article>
+    <article class="audience-card" data-dimension="city" hidden><h3>Top cities</h3><div class="audience-rows"></div></article>
+  </div>
+  <p class="fine audience-note"></p>
 </section>
 <section class="collab-wrap" id="packages"><p class="eyebrow">01 — WORK TOGETHER</p><h2>Collaboration packages.</h2><p class="subcopy">Thoughtfully crafted content, tailored to your brand.</p><div class="package-grid"><article class="package"><p class="eyebrow">01 / THE ESSENTIALS</p><h3>Essential</h3><p class="price">$400 <small>USD</small></p><ul><li>Choice of 1 cinematic Instagram Reel or 1 Instagram carousel post (5–8 slides)</li><li>Complimentary Instagram Stories</li><li>90-day organic usage</li><li>1 round of minor revisions</li></ul><a class="choose" href="#enquiry" data-package="Essential — $400 USD">ENQUIRE ↗</a><button class="package-select" type="button" aria-label="Highlight Essential package" aria-pressed="false" hidden></button></article><article class="package featured" data-default-package="true"><span class="package-popular-banner">MOST POPULAR</span><p class="eyebrow">02 / COMPLETE SHOWCASE</p><h3>Signature</h3><p class="price">$550 <small>USD</small></p><ul><li>1 cinematic Instagram Reel</li><li>1 Instagram carousel (5–8 slides)</li><li>Complimentary Instagram Stories</li><li>90-day organic usage</li><li>1 round of minor revisions</li></ul><a class="choose" href="#enquiry" data-package="Signature — $550 USD">ENQUIRE ↗</a><button class="package-select" type="button" aria-label="Highlight Signature package" aria-pressed="true" hidden></button></article><article class="package"><p class="eyebrow">03 / CROSS-PLATFORM</p><h3>Full Campaign</h3><p class="price">$700 <small>USD</small></p><ul><li>1 cinematic Instagram Reel</li><li>1 Instagram carousel (5–8 slides)</li><li>TikTok & YouTube Shorts cross-posting</li><li>Complimentary Instagram Stories</li><li>90-day organic usage</li><li>1 round of minor revisions</li></ul><a class="choose" href="#enquiry" data-package="Full Campaign — $700 USD">ENQUIRE ↗</a><button class="package-select" type="button" aria-label="Highlight Full Campaign package" aria-pressed="false" hidden></button></article></div><p class="fine">No upfront payment required. Additional licensing is quoted separately.</p></section>
 <section class="collab-wrap details-section"><p class="eyebrow">02 — TAILOR YOUR COLLABORATION</p><h2>Deliverables &amp; details.</h2>
@@ -447,4 +474,64 @@ body.collaboration-page .package::before {
   window.addEventListener('online',update);
 })();
 </script>
-</body></html>
+<script>
+(() => {
+  const section = document.getElementById('audience-demographics');
+  if (!section) return;
+  const endpoint = 'https://ajd-instagram-api.ajdeinss.workers.dev/audience';
+  const dimensions = ['country','age','gender','city'];
+  const number = new Intl.NumberFormat('en-AU',{maximumFractionDigits:1});
+  const countries = typeof Intl.DisplayNames === 'function' ? new Intl.DisplayNames(['en-AU'],{type:'region'}) : null;
+  let busy = false, lastSuccess = 0;
+  const formatLabel = (dimension,label) => {
+    if (dimension === 'country' && countries && /^[A-Z]{2}$/.test(label)) {try{return countries.of(label)||label}catch{}}
+    if (dimension === 'gender') return ({M:'Male',F:'Female',U:'Unspecified'})[label] || label;
+    return label;
+  };
+  function render(dimension, input) {
+    const card = section.querySelector('[data-dimension="'+dimension+'"]');
+    const rows = card.querySelector('.audience-rows');
+    const items = Array.isArray(input) ? input.filter(row=>row && typeof row.label==='string' && row.label.length>0 && row.label.length<=160 && Number.isSafeInteger(row.count) && row.count>=0) : [];
+    const sum = items.reduce((total,row)=>total+row.count,0);
+    if (!Number.isSafeInteger(sum) || sum<=0) {card.hidden=true;rows.replaceChildren();return false}
+    const selected = [...items].sort((a,b)=>b.count-a.count).slice(0,dimension==='country'||dimension==='city'?5:20);
+    if (dimension==='age') selected.sort((a,b)=>parseInt(a.label,10)-parseInt(b.label,10));
+    const fragment = document.createDocumentFragment();
+    for (const item of selected) {
+      const percent = item.count/sum*100;
+      const row = document.createElement('div');row.className='audience-row';
+      const title = document.createElement('div');title.className='audience-row-label';
+      const label = document.createElement('span');label.textContent=formatLabel(dimension,item.label);
+      const value = document.createElement('span');value.textContent=number.format(percent)+'%';
+      const bar = document.createElement('div');bar.className='audience-bar';bar.setAttribute('aria-hidden','true');
+      const fill=document.createElement('div');fill.className='audience-bar-fill';fill.style.width=percent+'%';
+      title.append(label,value);bar.append(fill);row.append(title,bar);fragment.append(row);
+    }
+    rows.replaceChildren(fragment);card.hidden=false;return true;
+  }
+  async function update() {
+    if(busy||document.hidden)return;
+    busy=true;
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),12000);
+    try {
+      const response=await fetch(endpoint,{credentials:'omit',signal:controller.signal});
+      if(!response.ok)throw Error('Audience unavailable');
+      const data=await response.json();
+      if(!data.connected||data.metric!=='follower_demographics'||!data.breakdowns)throw Error('Invalid audience response');
+      const results=dimensions.map(key=>render(key,data.breakdowns[key]));
+      section.hidden=!results.some(Boolean);
+      if(!section.hidden){
+        const date=new Date(data.updated_at);
+        const timeframe=({last_30_days:'Last 30 days',this_month:'This month'})[data.timeframe]||'';
+        section.querySelector('.audience-note').textContent='Percentages are shares of the demographic counts returned by Meta for each breakdown, not necessarily all followers. Country and city charts show up to five of the reported groups.'+(timeframe?' · '+timeframe:'')+(data.updated_at&&Number.isFinite(date.getTime())?' · Updated '+date.toLocaleDateString('en-AU',{timeZone:'Australia/Sydney',day:'numeric',month:'short',year:'numeric'}):'');
+      }
+      lastSuccess=Date.now();
+    }catch{}finally{clearTimeout(timeout);busy=false}
+  }
+  update();
+  setInterval(update,3600000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastSuccess>=3600000)update()});
+  window.addEventListener('online',update);
+})();
+</script></body></html>
