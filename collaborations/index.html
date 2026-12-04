@@ -113,6 +113,18 @@ body.collaboration-page .package .choose {
   outline-offset:4px;
 }
 .collaboration-page .package .choose {position:relative;z-index:2}
+/* Selected package enquiry only */
+.collaboration-page .package-grid.is-selectable .package:not(.featured) .choose {
+  visibility:hidden;
+  opacity:0;
+  pointer-events:none;
+}
+.collaboration-page .package-grid.is-selectable .package.featured .choose {
+  visibility:visible;
+  opacity:1;
+  pointer-events:auto;
+}
+
 @media(hover:hover) {
   body.collaboration-page .package:not(.featured):hover {border-color:#A28C72;box-shadow:0 5px 18px rgba(52,43,37,.07)}
 }
@@ -157,6 +169,14 @@ body.collaboration-page .package .choose {
       const active = card === selected;
       card.classList.toggle('featured',active);
       card.querySelector('.package-select').setAttribute('aria-pressed',String(active));
+      const enquiry = card.querySelector('[data-package]');
+      if (active) {
+        enquiry.removeAttribute('tabindex');
+        enquiry.removeAttribute('aria-hidden');
+      } else {
+        enquiry.setAttribute('tabindex','-1');
+        enquiry.setAttribute('aria-hidden','true');
+      }
     });
     if (preselect && service) service.value = selected.querySelector('[data-package]').dataset.package;
   };
@@ -166,6 +186,9 @@ body.collaboration-page .package .choose {
     control.addEventListener('click',() => activate(card));
     card.querySelector('[data-package]').addEventListener('click',() => activate(card));
   });
+  const initial = cards.find(card => card.classList.contains('featured')) || cards[0];
+  activate(initial,false);
+  initial.closest('.package-grid').classList.add('is-selectable');
   service?.addEventListener('change',() => {
     const card = cards.find(item => item.querySelector('[data-package]').dataset.package === service.value);
     if (card) activate(card,false);
