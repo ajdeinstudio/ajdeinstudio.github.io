@@ -369,7 +369,7 @@ body.collaboration-page .package::before {
     <article class="audience-card" data-dimension="country" hidden><h3>Top countries</h3><div class="audience-rows"></div></article>
     <article class="audience-card" data-dimension="age" hidden><h3>Age groups</h3><div class="audience-rows"></div></article>
     <article class="audience-card" data-dimension="gender" hidden><h3>Gender</h3><div class="audience-rows"></div></article>
-    <article class="audience-card" data-dimension="city" hidden><h3>Top cities</h3><div class="audience-rows"></div></article>
+    <article class="audience-card" data-dimension="city" hidden><h3>Top cities by country</h3><div class="audience-rows"></div></article>
   </div>
   <p class="fine audience-note"></p>
 </section>
@@ -587,14 +587,61 @@ body.collaboration-page .package::before {
     const label=document.createElement('small');label.textContent=formatLabel(dimension,dominant.label);
     center.append(percent,label);chart.append(svg,center);rows.replaceChildren(chart,legend);
   }
-  function render(dimension, input) {
+  // Meta returns city and country breakdowns separately. Use known
+  // region-to-country mappings; do not guess unfamiliar or ambiguous labels.
+  const regionGroups = {
+    PH:'Metro Manila|National Capital Region|Calabarzon|Central Luzon|Central Visayas|Western Visayas|Eastern Visayas|Northern Mindanao|Davao Region|Ilocos Region|Cagayan Valley|Bicol Region|Mimaropa|Soccsksargen|Caraga|Cordillera Administrative Region|Zamboanga Peninsula|Bangsamoro|Negros Island Region',
+    US:'New York|California|Texas|Florida|Illinois|Massachusetts|Washington|Oregon|Pennsylvania|Ohio|Michigan|Arizona|Nevada|Colorado|New Jersey|Virginia|North Carolina|South Carolina|Tennessee|Indiana|Wisconsin|Minnesota|Maryland|Connecticut|Alabama|Alaska|Arkansas|Delaware|Hawaii|Idaho|Iowa|Kansas|Kentucky|Louisiana|Maine|Mississippi|Missouri|Montana|Nebraska|New Hampshire|New Mexico|North Dakota|Oklahoma|Rhode Island|South Dakota|Utah|Vermont|West Virginia|Wyoming|District of Columbia',
+    IN:'Tamil Nadu|Maharashtra|Karnataka|Delhi|New Delhi|Telangana|Kerala|Gujarat|Rajasthan|Punjab|Uttar Pradesh|Madhya Pradesh|West Bengal|Bihar|Odisha|Haryana|Andhra Pradesh|Assam|Goa|Jharkhand|Chhattisgarh|Uttarakhand|Himachal Pradesh|Chandigarh|Jammu and Kashmir',
+    CN:'Guangdong|Zhejiang|Beijing|Shanghai|Jiangsu|Shandong|Sichuan|Fujian|Henan|Hebei|Hubei|Hunan|Anhui|Jiangxi|Liaoning|Jilin|Heilongjiang|Shaanxi|Shanxi|Yunnan|Guizhou|Gansu|Qinghai|Hainan|Chongqing|Tianjin|Guangxi|Inner Mongolia|Ningxia|Xinjiang|Tibet',
+    GB:'England|Scotland|Wales|Northern Ireland',
+    AU:'New South Wales|Victoria|Queensland|South Australia|Western Australia|Tasmania|Northern Territory|Australian Capital Territory',
+    CA:'Ontario|Quebec|British Columbia|Alberta|Manitoba|Saskatchewan|Nova Scotia|New Brunswick|Newfoundland and Labrador|Prince Edward Island',
+    MA:'Grand Casablanca|Marrakesh-Tensift-El Haouz|Casablanca-Settat|Marrakesh-Safi|Rabat-Salé-Kénitra',
+    VN:'Ho Chi Minh City|Hanoi|Da Nang',
+    BD:'Dhaka Division|Chittagong Division',
+    PK:'Sindh|Islamabad Capital Territory|Khyber Pakhtunkhwa',
+    IR:'Tehran Province',
+    TR:'Istanbul Province',
+    YE:"Sana'a Governorate",
+    TH:'Bangkok',
+    CL:'Santiago Metropolitan Region',
+    DZ:'Algiers Province',
+    SG:'Singapore',
+    BR:'São Paulo (state)|SÃ£o Paulo (state)|Rio de Janeiro (state)'
+  };
+  const regionCountry = new Map();
+  for (const [code,regions] of Object.entries(regionGroups)) {
+    for (const region of regions.split('|')) {
+      const key=region.trim().toLowerCase();
+      if (!regionCountry.has(key)) regionCountry.set(key,code);
+      else if (regionCountry.get(key)!==code) regionCountry.set(key,null);
+    }
+  }
+  function selectCountryCities(cityItems,countryItems) {
+    const topCountries=(Array.isArray(countryItems)?countryItems:[])
+      .filter(item=>item && typeof item.label==='string' && /^[A-Z]{2}$/i.test(item.label) && Number.isSafeInteger(item.count) && item.count>0)
+      .sort((a,b)=>b.count-a.count).slice(0,5);
+    const bestByCountry=new Map();
+    for (const item of cityItems) {
+      const parts=item.label.split(',').map(part=>part.trim());
+      if (parts.length<2||item.count<=0) continue;
+      const code=regionCountry.get(parts[parts.length-1].toLowerCase());
+      if(!code) continue;
+      const previous=bestByCountry.get(code);
+      if(!previous||item.count>previous.count) bestByCountry.set(code,{...item,city:parts[0],country:code});
+    }
+    return topCountries.map(item=>bestByCountry.get(item.label.toUpperCase())).filter(Boolean);
+  }
+  function render(dimension, input, countryInput) {
     const card = section.querySelector('[data-dimension="'+dimension+'"]');
     const rows = card.querySelector('.audience-rows');
     const items = Array.isArray(input) ? input.filter(row=>row && typeof row.label==='string' && row.label.length>0 && row.label.length<=160 && Number.isSafeInteger(row.count) && row.count>=0) : [];
     const sum = items.reduce((total,row)=>total+row.count,0);
     if (!Number.isSafeInteger(sum) || sum<=0) {card.hidden=true;rows.replaceChildren();return false}
-    const selected = [...items].sort((a,b)=>b.count-a.count);
-    if (dimension==='country'||dimension==='city') selected.splice(5);
+    const selected = dimension==='city'?selectCountryCities(items,countryInput):[...items].sort((a,b)=>b.count-a.count);
+    if (dimension==='country') selected.splice(5);
+    if (!selected.length) {card.hidden=true;rows.replaceChildren();return false}
     if (dimension==='age') {
       const mainGroups=['18-24','25-34','35-44','45-54'];
       const counts=new Map();
@@ -615,7 +662,9 @@ body.collaboration-page .package::before {
       const percent = item.count/sum*100;
       const row = document.createElement('div');row.className='audience-row';
       const title = document.createElement('div');title.className='audience-row-label';
-      const label = document.createElement('span');label.textContent=formatLabel(dimension,item.label);
+      const label = document.createElement('span');
+      label.textContent=dimension==='city'?item.city+' · '+item.country:formatLabel(dimension,item.label);
+      if(dimension==='city') label.title=item.label+' — '+formatLabel('country',item.country);
       const value = document.createElement('span');value.textContent=number.format(percent)+'%';
       const bar = document.createElement('div');bar.className='audience-bar';bar.setAttribute('aria-hidden','true');
       const fill=document.createElement('div');fill.className='audience-bar-fill';fill.style.width=percent+'%';
@@ -633,12 +682,12 @@ body.collaboration-page .package::before {
       if(!response.ok)throw Error('Audience unavailable');
       const data=await response.json();
       if(!data.connected||data.metric!=='follower_demographics'||!data.breakdowns)throw Error('Invalid audience response');
-      const results=dimensions.map(key=>render(key,data.breakdowns[key]));
+      const results=dimensions.map(key=>render(key,data.breakdowns[key],data.breakdowns.country));
       section.hidden=!results.some(Boolean);
       if(!section.hidden){
         const date=new Date(data.updated_at);
         const timeframe=({last_30_days:'Last 30 days',this_month:'This month'})[data.timeframe]||'';
-        section.querySelector('.audience-note').textContent='Percentages are shares of the demographic counts returned by Meta for each breakdown, not necessarily all followers. Country and city charts show up to five of the reported groups. Age groups outside 18–54 are combined into Others.'+(timeframe?' · '+timeframe:'')+(data.updated_at&&Number.isFinite(date.getTime())?' · Updated '+date.toLocaleDateString('en-AU',{timeZone:'Australia/Sydney',day:'numeric',month:'short',year:'numeric'}):'');
+        section.querySelector('.audience-note').textContent='Percentages are shares of the demographic counts returned by Meta for each breakdown, not necessarily all followers. Countries show the five largest reported groups. Cities show one highest-reported, identifiable city per top country where available; city percentages use all reported city counts. Age groups outside 18–54 are combined into Others.'+(timeframe?' · '+timeframe:'')+(data.updated_at&&Number.isFinite(date.getTime())?' · Updated '+date.toLocaleDateString('en-AU',{timeZone:'Australia/Sydney',day:'numeric',month:'short',year:'numeric'}):'');
       }
       lastSuccess=Date.now();
     }catch{}finally{clearTimeout(timeout);busy=false}
