@@ -1,0 +1,92 @@
+
+/* AJD Studio — final cross-page visual audit.
+   Preserve page-specific content, gallery geometry, rates and state logic. */
+:root {
+ --ajd-gutter:6.2vw;
+ --ajd-nav-height:82px;
+ --ajd-nav-compact:66px;
+ --ajd-heading-size:clamp(34px,4.2vw,58px);
+ --ajd-section-space:clamp(40px,5.5vw,76px);
+ --ajd-copy-size:13px;
+ --ajd-button-letter:.75px;
+}
+body:is(.homepage,.product-archive,.collaboration-page) :is(.site-header,.collab-header) {
+ box-sizing:border-box;min-height:var(--ajd-nav-height);height:var(--ajd-nav-height);padding:0 var(--ajd-gutter);
+ background:rgba(245,240,231,.96);color-scheme:light;
+ --paper:#F5F0E7;--ink:#34392C;--muted:#655E53;--line:#D6C9B8;--accent:#89563C;
+ --menu-surface:rgba(245,240,231,.96);--menu-ink:#34392C;--menu-line:#CDBFAE;
+ border-bottom:1px solid #D6C9B8;
+}
+body:is(.homepage,.product-archive,.collaboration-page) :is(.site-header,.collab-header).is-compact {
+ height:var(--ajd-nav-compact);min-height:var(--ajd-nav-compact);padding-block:0;background:rgba(245,240,231,.93)
+}
+body:is(.homepage,.product-archive,.collaboration-page) :is(.site-header,.collab-header) :is(.brand-lockup,.collab-brand) {color:#34392C}
+body:is(.homepage,.product-archive,.collaboration-page) :is(.site-header,.collab-header) :is(.brand-lockup,.collab-brand) img {width:55px;height:auto;filter:none;opacity:1}
+body:is(.homepage,.product-archive,.collaboration-page) :is(.site-header,.collab-header).is-compact :is(.brand-lockup,.collab-brand) img {width:42px}
+body:is(.homepage,.product-archive,.collaboration-page) :is(.site-header,.collab-header) nav {gap:clamp(15px,2.2vw,32px)}
+body:is(.homepage,.product-archive,.collaboration-page) :is(.site-header,.collab-header) nav a {font:600 10px/1.4 var(--sans);letter-spacing:1px;color:#34392C}
+body:is(.homepage,.product-archive,.collaboration-page) :is(.site-header,.collab-header) nav a:hover,
+body:is(.homepage,.product-archive,.collaboration-page) :is(.site-header,.collab-header) nav a.is-current {color:#89563C}
+body:is(.homepage,.product-archive,.collaboration-page) .nav-indicator {background:#89563C}
+body:is(.homepage,.product-archive,.collaboration-page) .ajd-unified-footer {
+ box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(16px,3vw,32px);
+ padding:28px var(--ajd-gutter);background:#211C19;color:#EDE2D3;border-top:1px solid #504137;
+ --ink:#EDE2D3;--muted:#C4BBAE;--line:#67574B;--accent:#BC9973;
+ font:400 10px/1.6 var(--sans);letter-spacing:.65px;
+}
+body:is(.homepage,.product-archive,.collaboration-page) .ajd-unified-footer .brand-lockup {
+ display:inline-flex;align-items:center;gap:10px;color:#EDE2D3;text-decoration:none;white-space:nowrap
+}
+body:is(.homepage,.product-archive,.collaboration-page) .ajd-unified-footer .brand-lockup img {display:block;width:43px;height:auto;filter:brightness(0) invert(1);opacity:.9}
+body:is(.homepage,.product-archive,.collaboration-page) .ajd-unified-footer .brand-lockup span {font:600 10px/1.3 var(--sans);letter-spacing:1.8px}
+.ajd-footer-middle,.ajd-footer-location {display:flex;flex-direction:column;gap:5px;color:#C4BBAE}
+.ajd-footer-location {text-align:right}
+body:is(.homepage,.product-archive,.collaboration-page) .ajd-unified-footer .footer-social {margin:0;color:#EDE2D3;align-self:flex-start;font-weight:500;text-decoration:none}
+body:is(.homepage,.product-archive,.collaboration-page) .ajd-unified-footer .footer-social:hover {color:#BC9973;text-decoration:underline}
+body.homepage :is(.section,.statement,.contact) {padding-block:var(--ajd-section-space)}
+body.homepage :is(.section-heading,.services .section-heading) {margin-bottom:clamp(18px,2.7vw,36px)}
+body.homepage :is(.section h2,.statement h2,.contact h2) {font-size:var(--ajd-heading-size);letter-spacing:-.045em;line-height:1.13}
+body.homepage :is(.section-description,.statement-bottom p) {font-size:var(--ajd-copy-size);line-height:1.7}
+body.collaboration-page .collab-wrap h2 {line-height:1.15;letter-spacing:-.035em}
+body:is(.homepage,.collaboration-page) .enquiry-form .contact-link {
+ min-height:48px;box-sizing:border-box;background:#BC9973;color:#211C19;
+ border-radius:var(--ajd-radius-control);corner-shape:squircle;letter-spacing:var(--ajd-button-letter);
+ font:600 11px/1.4 var(--sans)
+}
+body:is(.homepage,.collaboration-page) .enquiry-form .contact-link:hover {background:#D3B592;color:#211C19}
+body:is(.homepage,.collaboration-page) .enquiry-form :is(input,select,textarea) {border-radius:var(--ajd-radius-control);corner-shape:squircle}
+body:is(.homepage,.product-archive) .portfolio-action {letter-spacing:var(--ajd-button-letter)}
+/* Product archive retains the dark gallery backdrop, but light cards receive their own readable palette. */
+body.product-archive .archive-collection-index a,
+body.product-archive .archive-contact-cta {
+ color-scheme:light;--paper:#F5F0E7;--ink:#34392C;--muted:#655E53;--line:#CDBFAE;--accent:#89563C;
+ color:var(--ink);border-color:var(--line)
+}
+body.product-archive .archive-collection-index a>span {color:#89563C}
+body.product-archive .archive-contact-cta .portfolio-action:not(.portfolio-action-primary) {color:#34392C;border-color:#A98C6B}
+body.product-archive .archive-contact-cta .portfolio-action-primary {color:#F5F0E7}
+body.product-archive .archive-intro-actions .portfolio-action:not(.portfolio-action-primary) {border-color:#AFA092;color:#EDE2D3}
+body.product-archive .archive-intro-actions .portfolio-action-primary {background:#BC9973;border-color:#BC9973;color:#211C19}
+body.product-archive .archive-intro-actions .portfolio-action:hover {background:#D3B592;color:#211C19;border-color:#D3B592}
+body.product-archive .archive-gallery-hint {color:#C4BBAE}
+body.product-archive .archive-heading span,body.product-archive .archive-scroll-position {color:#C4BBAE}
+body.product-archive .archive-grid>.photo-frame {border:0;box-shadow:none}
+body.product-archive .archive-collection .archive-grid {padding:0;gap:12px;border:0;box-shadow:none;background:transparent;border-radius:0;scroll-padding-inline:0}
+body.product-archive .archive-grid>.photo-frame img {border-radius:inherit;corner-shape:inherit}
+@media(max-width:900px) and (min-width:701px) {
+ body.collaboration-page .collab-header-identity {gap:10px}
+ body.collaboration-page .collab-page-identifier {font-size:9px;letter-spacing:.5px}
+ body:is(.homepage,.product-archive,.collaboration-page) :is(.site-header,.collab-header) nav {gap:14px}
+}
+@media(max-width:700px) {
+ :root {--ajd-gutter:6vw;--ajd-nav-height:72px;--ajd-nav-compact:62px;--ajd-heading-size:clamp(32px,8vw,44px);--ajd-section-space:38px}
+ body:is(.homepage,.product-archive,.collaboration-page) :is(.site-header,.collab-header) :is(.brand-lockup,.collab-brand) img {width:47px}
+ body:is(.homepage,.product-archive,.collaboration-page) :is(.site-header,.collab-header) nav.ajd-mobile-menu {gap:0}
+ body:is(.homepage,.product-archive,.collaboration-page) :is(.site-header,.collab-header) nav.ajd-mobile-menu a {min-height:48px;color:#34392C}
+ body:is(.homepage,.product-archive,.collaboration-page) .ajd-unified-footer {grid-template-columns:1fr;gap:14px;padding-block:22px}
+ .ajd-footer-location {text-align:left}
+ body.product-archive .archive-collection .archive-grid {gap:8px}
+}
+@media(prefers-reduced-motion:reduce) {
+ body:is(.homepage,.product-archive,.collaboration-page) :is(.site-header,.collab-header) {transition:none}
+}
