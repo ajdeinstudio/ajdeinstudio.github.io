@@ -502,6 +502,74 @@ body.collaboration-page .package::before {
 }
 @media(max-width:360px){.collaboration-page .case-card {display:flex}.collaboration-page .case-image {aspect-ratio:16/10;min-height:0}}
 @media(prefers-reduced-motion:reduce){.collaboration-page .case-image img {transition:none;transform:none!important}}
+
+/* Glass package selection — layered reflections, depth and explicit select affordance. */
+.collaboration-page #packages .package-grid {
+  gap:clamp(14px,2vw,24px);
+  padding-block:8px;
+  background:
+    radial-gradient(ellipse at 12% 25%,rgba(188,153,115,.13),transparent 58%),
+    radial-gradient(ellipse at 90% 80%,rgba(116,124,98,.14),transparent 56%);
+}
+.collaboration-page #packages .package-depth {
+  display:flex;min-width:0;
+  border-radius:var(--ajd-radius-card);
+  filter:drop-shadow(0 3px 3px rgba(52,43,37,.08)) drop-shadow(0 10px 14px rgba(52,43,37,.09));
+  transition:transform var(--ajd-select) var(--ajd-ease),filter var(--ajd-select) var(--ajd-ease);
+}
+body.collaboration-page #packages .package {
+  flex:1;min-width:0;width:100%;
+  background:
+    linear-gradient(150deg,rgba(255,255,255,.83) 0%,rgba(255,255,255,.27) 29%,rgba(255,255,255,0) 49%),
+    linear-gradient(145deg,rgba(245,240,231,.86),rgba(233,224,210,.86));
+  border-color:#CDBCA6;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.94),inset 1px 0 0 rgba(255,255,255,.55),inset 0 -2px 5px rgba(137,86,60,.06);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  transform:none;
+}
+body.collaboration-page #packages .package::before {
+  background:
+    linear-gradient(150deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.045) 30%,transparent 51%),
+    radial-gradient(ellipse at 85% 5%,rgba(188,153,115,.19),transparent 55%),
+    linear-gradient(145deg,#414A36,#292E25 72%);
+}
+body.collaboration-page #packages .package.featured {
+  border-color:#BC9973;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 1px 0 0 rgba(255,255,255,.12),inset 0 -2px 6px rgba(0,0,0,.16);
+  transform:none;
+}
+.collaboration-page #packages .package-depth:has(.package.featured) {
+  filter:drop-shadow(0 5px 5px rgba(41,46,37,.16)) drop-shadow(0 16px 20px rgba(41,46,37,.20));
+}
+.collaboration-page #packages .package-continuous-outline path {stroke:#CDBCA6}
+.collaboration-page #packages .package.featured .package-continuous-outline path {stroke:#BC9973;stroke-width:1.8}
+.collaboration-page #packages .package-select-cue {
+  position:absolute;left:clamp(20px,3vw,36px);right:clamp(20px,3vw,36px);bottom:clamp(20px,3vw,36px);
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  min-height:39px;padding:11px 8px;box-sizing:border-box;
+  border:1px solid rgba(137,86,60,.55);border-radius:var(--ajd-radius-control);
+  background:linear-gradient(145deg,rgba(255,255,255,.55),rgba(233,224,210,.42));
+  color:#65442F;font:600 10px/1.4 var(--sans);letter-spacing:1.2px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8);
+  transition:background var(--ajd-fast) var(--ajd-ease),color var(--ajd-fast) var(--ajd-ease);
+}
+.collaboration-page #packages .package.featured .package-select-cue {display:none}
+.collaboration-page #packages .package-select-cue span {font-size:13px;line-height:1}
+.collaboration-page #packages .package .choose {box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 2px 5px rgba(0,0,0,.14)}
+@media(hover:hover) and (pointer:fine){
+ .collaboration-page #packages .package-depth:hover {transform:translateY(-5px);filter:drop-shadow(0 5px 6px rgba(52,43,37,.12)) drop-shadow(0 15px 20px rgba(52,43,37,.16))}
+ .collaboration-page #packages .package:not(.featured):hover .package-select-cue {background:#BC9973;color:#211C19}
+}
+@media(min-width:701px){
+ .collaboration-page #packages .package-depth:has(.package.featured) {transform:translateY(-5px)}
+}
+@media(max-width:700px){
+ .collaboration-page #packages .package-select-cue {left:24px;right:24px;bottom:24px}
+}
+@media(prefers-reduced-motion:reduce){
+ .collaboration-page #packages .package-depth,.collaboration-page #packages .package-select-cue {transition:none;transform:none!important}
+}
 </style></head><body class="collaboration-page">
 <header class="collab-header"><a class="collab-brand" href="../"><img src="../logo-olive.svg?v=1" alt="" width="120" height="80"><span>AJD STUDIO</span></a><nav aria-label="Collaboration navigation"><a href="../#work">MY WORKS</a><a href="#packages">PACKAGES</a><a href="#enquiry">CONTACT</a></nav></header>
 <main><section class="collab-wrap collab-hero"><div><p class="eyebrow">AJD.TECHSPACE / CREATOR PARTNERSHIPS</p><h1>Let's create<br><em>something together.</em></h1><div class="media-kit-intro"><p class="media-kit-greeting">Hello there! Glad you found my media kit.</p><p class="media-kit-body">I’m AJ Deinla, a content creator who enjoys bringing tech and products to life through my own creative style. I’d love the chance to work with you!<br>Feel free to explore my work and get to know my audience below.</p></div><a class="text-link" href="#packages">EXPLORE COLLABORATION PACKAGES <span>↘</span></a></div><aside class="creator-profile"><a class="creator-portrait" id="creator-portrait" href="https://www.instagram.com/ajd.techspace/" target="_blank" rel="noopener noreferrer" aria-label="View AJD.Techspace on Instagram" hidden><img id="creator-portrait-image" width="320" height="320" alt="AJD.Techspace Instagram profile picture" decoding="async"></a><div class="creator-note"><p class="eyebrow">THE CREATOR</p><a href="https://www.instagram.com/ajd.techspace/" rel="noopener noreferrer" target="_blank">@ajd.techspace ↗</a><p>Tech · Lifestyle · Desk setups<br><span class="creator-socials"><a href="https://www.instagram.com/ajd.techspace/" target="_blank" rel="noopener noreferrer">Instagram</a> / <a href="https://www.tiktok.com/@ajd.techspace" target="_blank" rel="noopener noreferrer">TikTok</a> / <a href="https://www.youtube.com/@ajdeins" target="_blank" rel="noopener noreferrer">YouTube</a></span></p></div></aside></section>
@@ -554,7 +622,7 @@ body.collaboration-page .package::before {
     </article>
   </div>
 </section>
-<section class="collab-wrap" id="packages"><p class="eyebrow">01 — WORK TOGETHER</p><h2>Collaboration packages.</h2><p class="subcopy">Thoughtfully crafted content, tailored to your brand.</p><div class="package-grid"><article class="package"><p class="eyebrow">01 / THE ESSENTIALS</p><h3>Essential</h3><p class="price">$400 <small>USD</small></p><ul><li>Choice of 1 cinematic Instagram Reel or 1 Instagram carousel post (5–8 slides)</li><li>Complimentary Instagram Stories</li><li>90-day organic usage</li><li>1 round of minor revisions</li></ul><a class="choose" href="#enquiry" data-package="Essential — $400 USD">ENQUIRE ↗</a><button class="package-select" type="button" aria-label="Highlight Essential package" aria-pressed="false" hidden></button></article><article class="package featured" data-default-package="true"><span class="package-popular-banner">MOST POPULAR</span><p class="eyebrow">02 / COMPLETE SHOWCASE</p><h3>Signature</h3><p class="price">$550 <small>USD</small></p><ul><li>1 cinematic Instagram Reel</li><li>1 Instagram carousel (5–8 slides)</li><li>Complimentary Instagram Stories</li><li>90-day organic usage</li><li>1 round of minor revisions</li></ul><a class="choose" href="#enquiry" data-package="Signature — $550 USD">ENQUIRE ↗</a><button class="package-select" type="button" aria-label="Highlight Signature package" aria-pressed="true" hidden></button></article><article class="package"><p class="eyebrow">03 / CROSS-PLATFORM</p><h3>Full Campaign</h3><p class="price">$700 <small>USD</small></p><ul><li>1 cinematic Instagram Reel</li><li>1 Instagram carousel (5–8 slides)</li><li>TikTok & YouTube Shorts cross-posting</li><li>Complimentary Instagram Stories</li><li>90-day organic usage</li><li>1 round of minor revisions</li></ul><a class="choose" href="#enquiry" data-package="Full Campaign — $700 USD">ENQUIRE ↗</a><button class="package-select" type="button" aria-label="Highlight Full Campaign package" aria-pressed="false" hidden></button></article></div><p class="fine">No upfront payment required. Additional licensing is quoted separately.</p></section>
+<section class="collab-wrap" id="packages"><p class="eyebrow">01 — WORK TOGETHER</p><h2>Collaboration packages.</h2><p class="subcopy">Thoughtfully crafted content, tailored to your brand.</p><div class="package-grid"><div class="package-depth"><article class="package"><p class="eyebrow">01 / THE ESSENTIALS</p><h3>Essential</h3><p class="price">$400 <small>USD</small></p><ul><li>Choice of 1 cinematic Instagram Reel or 1 Instagram carousel post (5–8 slides)</li><li>Complimentary Instagram Stories</li><li>90-day organic usage</li><li>1 round of minor revisions</li></ul><a class="choose" href="#enquiry" data-package="Essential — $400 USD">ENQUIRE ↗</a><button class="package-select" type="button" aria-label="Highlight Essential package" aria-pressed="false" hidden><span class="package-select-cue" aria-hidden="true">SELECT PACKAGE <span>↗</span></span></button></article></div><div class="package-depth"><article class="package featured" data-default-package="true"><span class="package-popular-banner">MOST POPULAR</span><p class="eyebrow">02 / COMPLETE SHOWCASE</p><h3>Signature</h3><p class="price">$550 <small>USD</small></p><ul><li>1 cinematic Instagram Reel</li><li>1 Instagram carousel (5–8 slides)</li><li>Complimentary Instagram Stories</li><li>90-day organic usage</li><li>1 round of minor revisions</li></ul><a class="choose" href="#enquiry" data-package="Signature — $550 USD">ENQUIRE ↗</a><button class="package-select" type="button" aria-label="Highlight Signature package" aria-pressed="true" hidden><span class="package-select-cue" aria-hidden="true">SELECT PACKAGE <span>↗</span></span></button></article></div><div class="package-depth"><article class="package"><p class="eyebrow">03 / CROSS-PLATFORM</p><h3>Full Campaign</h3><p class="price">$700 <small>USD</small></p><ul><li>1 cinematic Instagram Reel</li><li>1 Instagram carousel (5–8 slides)</li><li>TikTok & YouTube Shorts cross-posting</li><li>Complimentary Instagram Stories</li><li>90-day organic usage</li><li>1 round of minor revisions</li></ul><a class="choose" href="#enquiry" data-package="Full Campaign — $700 USD">ENQUIRE ↗</a><button class="package-select" type="button" aria-label="Highlight Full Campaign package" aria-pressed="false" hidden><span class="package-select-cue" aria-hidden="true">SELECT PACKAGE <span>↗</span></span></button></article></div></div><p class="fine">No upfront payment required. Additional licensing is quoted separately.</p></section>
 <section class="collab-wrap collaboration-process" id="collaboration-process" aria-labelledby="collaboration-process-title">
   <div class="process-heading">
     <p class="eyebrow">FROM CONCEPT TO DELIVERY</p>
