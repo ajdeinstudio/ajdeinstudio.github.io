@@ -384,12 +384,12 @@ body.collaboration-page .package::before {
       </div>
       <p class="creator-statistics-note account-statistics-note" role="status"></p>
     </div>
-    <div class="creator-statistics-grid" hidden>
+    <div class="creator-statistics-grid" id="reel-statistics-grid" hidden>
       <article class="creator-stat-card" data-stat="views" hidden><p class="eyebrow">SELECTED REEL VIEWS</p><p class="creator-stat-number"></p><p class="creator-stat-context"></p></article>
       <article class="creator-stat-card" data-stat="likes" hidden><p class="eyebrow">SELECTED REEL LIKES</p><p class="creator-stat-number"></p><p class="creator-stat-context"></p></article>
       <article class="creator-stat-card" data-stat="reels" hidden><p class="eyebrow">FEATURED REELS</p><p class="creator-stat-number"></p><p class="creator-stat-context">Reels with available performance data</p></article>
     </div>
-    <p class="creator-statistics-note" role="status" aria-live="polite">Loading Instagram statistics…</p>
+    <p class="creator-statistics-note" id="reel-statistics-note" role="status" aria-live="polite">Loading selected Reel statistics…</p>
     <noscript><p class="creator-statistics-note">Visit the Instagram profile to explore recent content.</p></noscript>
   </div>
 </section>
@@ -511,8 +511,9 @@ body.collaboration-page .package::before {
 (() => {
   const section = document.getElementById('creator-statistics');
   if (!section) return;
-  const grid = section.querySelector('.creator-statistics-grid');
-  const note = section.querySelector('.creator-statistics-note[role="status"]');
+  const grid = document.getElementById('reel-statistics-grid');
+  const note = document.getElementById('reel-statistics-note');
+  if (!grid || !note) return;
   const endpoint = 'https://ajd-instagram-api.ajdeinss.workers.dev/';
   const featured = ['DV38dFoCen-','DShnGFKkhaz','DUQI7U2Ec1R'];
   const format = new Intl.NumberFormat('en-AU');
@@ -556,7 +557,7 @@ body.collaboration-page .package::before {
       lastSuccess = Date.now();
     } catch (error) {
       section.dataset.apiState = 'unavailable';
-      note.textContent = lastLabel ? lastLabel+' · Latest refresh unavailable.' : 'Instagram statistics are temporarily unavailable. Explore the latest content on Instagram.';
+      note.textContent = lastLabel ? lastLabel+' · Latest refresh unavailable.' : 'Selected Reel statistics are temporarily unavailable. Explore the latest content on Instagram.';
     } finally {clearTimeout(timeout);busy=false;}
   }
   update();
