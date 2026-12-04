@@ -483,6 +483,7 @@ body.homepage #work.work.section,body.homepage #motion.motion.section {padding-b
 }
 @media(prefers-reduced-motion:reduce){body.homepage .services .service-row,body.homepage .services .service-row b{transition:none}body.homepage .services .service-row:hover b{transform:none}}
 </style>
+<link rel="stylesheet" href="portfolio-polish.css?v=20261204-1">
 </head>
 <body class="homepage">
   <a class="ajd-skip-link" href="#top">Skip to content</a>
@@ -513,7 +514,7 @@ body.homepage #work.work.section,body.homepage #motion.motion.section {padding-b
         <div class="hero-motion-controls" aria-label="Featured photographs" hidden>
           <button type="button" class="hero-motion-prev" aria-label="Previous featured photograph">‹</button>
           <div class="hero-motion-status"><span class="hero-motion-count" aria-live="off">01 / 24</span><span class="hero-motion-track" aria-hidden="true"><span class="hero-motion-progress"></span></span></div>
-          <button type="button" class="hero-motion-next" aria-label="Next featured photograph">›</button>
+          <button type="button" class="hero-motion-next" aria-label="Next featured photograph">›</button><button type="button" class="hero-motion-pause" aria-label="Pause featured photographs" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
         </div>
       </div>
     </section>
@@ -630,11 +631,11 @@ body.homepage #work.work.section,body.homepage #motion.motion.section {padding-b
     <section class="statement" id="about">
       <p class="eyebrow">A LITTLE ABOUT THE STUDIO</p>
       <h2>Your brand has a story.<br><em>I bring it into focus.</em></h2>
-      <div class="statement-bottom"><p>AJD Studio is an independent creative studio specialising in food and product photography and short-form video. I focus on light, detail and composition to create imagery that reflects your brand, showcases what makes it different and helps you connect with your audience.</p><a class="text-link" href="#contact">LET'S WORK TOGETHER <span>↘</span></a></div>
+      <div class="statement-bottom"><p>AJD Studio is an independent creative studio specialising in food and product photography and short-form video. I focus on light, detail and composition to create imagery that reflects your brand, showcases what makes it different and helps you connect with your audience.</p><a class="portfolio-action portfolio-action-primary" href="#contact">LET'S WORK TOGETHER <span aria-hidden="true">↘</span></a></div>
     </section>
 
     <section class="services section" id="services" aria-labelledby="services-title">
-      <div class="section-heading"><div><p class="eyebrow">WHAT I CREATE</p><h2 id="services-title">Made for your brand<span class="period">.</span></h2></div><p class="section-description">Choose the service that fits your project.</p></div>
+      <div class="section-heading"><div><p class="eyebrow">WHAT I CREATE</p><h2 id="services-title">Made for your brand<span class="period">.</span></h2></div><p class="section-description">Photography and video for businesses, plus creator-led campaigns through ajd.techspace.</p></div>
       <a class="service-row" href="#contact" data-service-choice="Food photography"><span>01</span><h3>Food photography</h3><p>Appetising imagery for cafés, restaurants and food brands, designed for menus, websites and social media.</p><b aria-hidden="true">↗</b></a>
       <a class="service-row" href="#contact" data-service-choice="Product photography"><span>02</span><h3>Product photography</h3><p>Thoughtfully styled product imagery that highlights design, texture and detail for online stores and campaigns.</p><b aria-hidden="true">↗</b></a>
       <a class="service-row" href="#contact" data-service-choice="Commercial videography"><span>03</span><h3>Commercial videography</h3><p>Purposefully crafted videos for businesses, brand campaigns and digital marketing.</p><b aria-hidden="true">↗</b></a>
@@ -683,7 +684,7 @@ body.homepage #work.work.section,body.homepage #motion.motion.section {padding-b
   </dialog>
 
   <footer class="footer"><a class="wordmark brand-lockup" href="#top" aria-label="AJD Studio home"><img src="logo-olive.svg?v=1" width="120" height="80" alt=""><span>AJD STUDIO</span></a><p>PHOTOGRAPHY · VISUAL STORYTELLING <a class="footer-social" href="https://www.instagram.com/ajd.techspace/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a></p><p>BASED IN WAGGA WAGGA, NSW 2650, AUSTRALIA<br>Est. 2024</p></footer>
-  <script src="studio-refinements.js?v=20261204-6"></script>
+  <script src="studio-refinements.js?v=20261204-portfolio7"></script>
   
   <script>
     (() => {
@@ -701,14 +702,17 @@ body.homepage #work.work.section,body.homepage #motion.motion.section {padding-b
       order.unshift(library[initial<0?0:initial]);
       const reduce=matchMedia('(prefers-reduced-motion: reduce)');
       const interval=6000, hover=matchMedia('(hover: hover) and (pointer: fine)');
-      let index=0,requested=0,request=0,visible=true,timer=0,loading=false,progressAnimation=null;
+      let index=0,requested=0,request=0,visible=true,timer=0,loading=false,progressAnimation=null,paused=false;
       const count=controls.querySelector('.hero-motion-count'),progress=controls.querySelector('.hero-motion-progress');
       const fade=document.createElement('div');fade.className='hero-fade-layer';fade.setAttribute('aria-hidden','true');front.parentElement.appendChild(fade);
       const full=path=>path.replace('-thumb.webp',path.includes('images/food/group-02/')?'.jpg':'.JPG');
-      const runAllowed=()=>!loading&&!reduce.matches&&!document.hidden&&visible&&!art.querySelector(':focus-visible')&&!(hover.matches&&art.matches(':hover'))&&!document.querySelector('.image-lightbox')?.open;
+      const runAllowed=()=>!paused&&!loading&&!reduce.matches&&!document.hidden&&visible&&!art.querySelector(':focus-visible')&&!(hover.matches&&art.matches(':hover'))&&!document.querySelector('.image-lightbox')?.open;
       const resetTimer=()=>{clearTimeout(timer);timer=0;progressAnimation?.cancel();progressAnimation=null;progress.style.transform='scaleX(0)'};
       const schedule=()=>{resetTimer();if(!runAllowed())return;progressAnimation=progress.animate?.([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:interval,easing:'linear',fill:'forwards'});timer=setTimeout(()=>{if(runAllowed())go(index+1);else schedule()},interval)};
       const updateCount=()=>{count.textContent=String(index+1).padStart(2,'0')+' / '+String(order.length).padStart(2,'0')};
+      const pause=controls.querySelector('.hero-motion-pause');
+      const syncPause=()=>{pause.setAttribute('aria-pressed',String(paused||reduce.matches));pause.setAttribute('aria-label',reduce.matches?'Automatic rotation disabled by reduced-motion preference':paused?'Resume featured photographs':'Pause featured photographs');pause.disabled=reduce.matches;pause.firstElementChild.textContent=paused||reduce.matches?'▶':'Ⅱ';controls.classList.toggle('is-paused',paused||reduce.matches)};
+      pause.addEventListener('click',()=>{paused=!paused;syncPause();if(paused)front.getAnimations?.().forEach(a=>a.cancel());schedule()});
       const go=async n=>{
         resetTimer();requested=(n+order.length)%order.length;const target=requested,token=++request;
         const path=order[target];loading=true;if(target===index){loading=false;schedule();return}
@@ -721,10 +725,10 @@ body.homepage #work.work.section,body.homepage #motion.motion.section {padding-b
         fade.style.backgroundImage='url("'+previous+'")';
         fade.style.opacity='0';
         front.getAnimations?.().forEach(a=>a.cancel());
-        back.src=oldMiddle;middle.src=small(order[index]);front.sizes=heroSizes;front.srcset=variants[path];front.src=path;front.dataset.full=full(path);
+        back.src=oldMiddle;middle.src=small(order[index]);front.sizes=heroSizes;front.srcset=variants[path];front.src=path;front.dataset.full=full(path);front.alt=path.includes('/food/')?'Selected food photography by AJD Studio':path.includes('group-01/')?'Keychron Q11 Ultra product photography':path.includes('group-02/')?'Keychron G3 product photography':path.includes('group-03/')?'NuPhy Node 75 product photography':'Chilkey ND104 product photography';front.setAttribute('aria-label','View larger: '+front.alt);
         if(!reduce.matches&&fade.animate){
-          fade.animate([{opacity:1},{opacity:0}],{duration:850,easing:'cubic-bezier(.2,.65,.3,1)'});
-          front.animate([{transform:'scale(1)'},{transform:'scale(1.045)'}],{duration:interval,easing:'ease-out',fill:'forwards'});
+          fade.animate([{opacity:1},{opacity:0}],{duration:500,easing:'cubic-bezier(.2,.65,.3,1)'});
+          if(!paused)front.animate([{transform:'scale(1)'},{transform:'scale(1.035)'}],{duration:interval,easing:'ease-out',fill:'forwards'});
         }
         const tone=path.includes('/food/')?'#BC997366':path.includes('group-03')?'#8196A36B':'#A9B09866';
         art.style.setProperty('--hero-glow',tone);
@@ -732,14 +736,14 @@ body.homepage #work.work.section,body.homepage #motion.motion.section {padding-b
       };
       controls.querySelector('.hero-motion-prev').addEventListener('click',()=>go(requested-1));
       controls.querySelector('.hero-motion-next').addEventListener('click',()=>go(requested+1));
-      const onReduce=()=>{front.getAnimations?.().forEach(a=>a.cancel());fade.getAnimations?.().forEach(a=>a.cancel());schedule()};
+      const onReduce=()=>{front.getAnimations?.().forEach(a=>a.cancel());fade.getAnimations?.().forEach(a=>a.cancel());syncPause();schedule()};
       reduce.addEventListener?.('change',onReduce);
       if('IntersectionObserver'in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;schedule()},{threshold:.1}).observe(art);
       document.addEventListener('visibilitychange',schedule);
       art.addEventListener('pointerenter',schedule);art.addEventListener('pointerleave',schedule);
       art.addEventListener('focusin',schedule);art.addEventListener('focusout',()=>requestAnimationFrame(schedule));
       document.querySelector('.image-lightbox')?.addEventListener('close',()=>requestAnimationFrame(schedule));
-      controls.hidden=false;updateCount();schedule();
+      controls.hidden=false;syncPause();updateCount();schedule();
     })();
 
 
@@ -792,21 +796,28 @@ body.homepage #work.work.section,body.homepage #motion.motion.section {padding-b
     })();
   </script>
   <script>
-    document.querySelectorAll('.motion-load').forEach(button => {
-      button.addEventListener('click', () => {
-        const player = button.closest('.motion-player');
-        const id = player.dataset.reel;
-        const iframe = document.createElement('iframe');
-        iframe.src = 'https://www.instagram.com/reel/' + id + '/embed/';
-        iframe.title = 'Instagram Reel ' + id;
-        iframe.style.colorScheme = 'dark';
-        iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-        iframe.allowFullscreen = true;
-        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-        player.replaceChildren(iframe);
-      }, { once: true });
-    });
-  </script>
+(() => {
+ document.querySelectorAll('.motion-load').forEach(button=>{
+   const player=button.closest('.motion-player'),id=player.dataset.reel;
+   const status=document.createElement('div');status.className='motion-load-status';status.setAttribute('role','status');status.hidden=true;
+   const close=document.createElement('button');close.type='button';close.className='motion-close';close.textContent='Close reel ×';close.hidden=true;
+   const retry=document.createElement('button');retry.type='button';retry.className='motion-retry';retry.textContent='TRY AGAIN';retry.hidden=true;
+   const direct=document.createElement('a');direct.className='motion-fallback';direct.href='https://www.instagram.com/reel/'+id+'/';direct.target='_blank';direct.rel='noopener noreferrer';direct.textContent='OPEN ON INSTAGRAM ↗';direct.hidden=true;
+   const message=document.createElement('span');status.append(message,retry,direct);player.append(status,close);
+   let iframe=null,timer=0,generation=0;
+   function reset(focus=false){generation++;clearTimeout(timer);iframe?.remove();iframe=null;status.hidden=true;close.hidden=true;button.hidden=false;player.classList.remove('is-reel-loading','is-reel-open');player.removeAttribute('aria-busy');if(focus)button.focus({preventScroll:true})}
+   function load(){
+     reset();const token=++generation;button.hidden=true;status.hidden=false;message.textContent='Loading Instagram reel…';retry.hidden=true;direct.hidden=false;close.hidden=false;player.classList.add('is-reel-loading');player.setAttribute('aria-busy','true');
+     const frame=document.createElement('iframe');iframe=frame;frame.title='Instagram Reel '+id;frame.style.colorScheme='dark';frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';frame.hidden=true;
+     function failure(){if(token!==generation)return;generation++;clearTimeout(timer);frame.remove();iframe=null;player.removeAttribute('aria-busy');message.textContent='The embedded reel could not be loaded. Try again or open it on Instagram.';retry.hidden=false;direct.hidden=false}
+     frame.addEventListener('load',()=>{if(token!==generation)return;clearTimeout(timer);frame.hidden=false;status.hidden=true;player.classList.remove('is-reel-loading');player.classList.add('is-reel-open');player.removeAttribute('aria-busy')});
+     frame.addEventListener('error',failure);timer=setTimeout(failure,15000);
+     frame.src='https://www.instagram.com/reel/'+id+'/embed/';player.append(frame);close.focus({preventScroll:true});
+   }
+   button.addEventListener('click',load);retry.addEventListener('click',load);close.addEventListener('click',()=>reset(true));
+ });
+})();
+</script>
 
   <script>
     (() => {
