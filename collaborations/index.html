@@ -443,6 +443,34 @@ body.collaboration-page .package::before {
 .collaboration-page .creator-note .creator-socials a:hover,
 .collaboration-page .creator-note .creator-socials a:focus-visible {color:#89563C;text-decoration-color:currentColor}
 .collaboration-page .creator-note .creator-socials a:focus-visible {outline:1px solid #89563C;outline-offset:4px;border-radius:2px}
+
+/* Compact four-step collaboration process */
+.collaboration-page .collaboration-process {padding-top:0;padding-bottom:clamp(32px,4vw,56px)}
+.collaboration-page .process-heading {margin-bottom:18px}
+.collaboration-page .process-heading h2 {font-size:clamp(29px,3.3vw,44px);margin:8px 0 0}
+.collaboration-page .process-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
+.collaboration-page .process-card {
+  display:flex;flex-direction:column;align-items:flex-start;min-width:0;
+  padding:clamp(16px,2vw,24px);border:1px solid var(--process-border);
+  border-radius:var(--ajd-radius-panel);corner-shape:squircle;
+  background:var(--process-bg);color:var(--process-ink);
+}
+.collaboration-page .process-card:nth-child(1) {--process-bg:var(--ajd-gradient-sand,linear-gradient(145deg,#F5F0E7,#E9E0D2));--process-border:#D6C9B8;--process-ink:#34392C;--process-muted:#5B584D}
+.collaboration-page .process-card:nth-child(2) {--process-bg:var(--ajd-gradient-olive,linear-gradient(145deg,#34392C,#292E25));--process-border:#59604F;--process-ink:#F5F0E7;--process-muted:#D7DDCC}
+.collaboration-page .process-card:nth-child(3) {--process-bg:linear-gradient(145deg,#BC9973,#A98562);--process-border:#CBAE8B;--process-ink:#211C19;--process-muted:#342B25}
+.collaboration-page .process-card:nth-child(4) {--process-bg:linear-gradient(145deg,#342B25,#211C19);--process-border:#59463A;--process-ink:#F5F0E7;--process-muted:#EDE2D3}
+.collaboration-page .process-number {font:500 11px/1.2 var(--sans);letter-spacing:.13em;color:var(--process-muted);margin:0 0 20px}
+.collaboration-page .process-card h3 {font-family:var(--serif);font-size:clamp(20px,2vw,27px);font-weight:400;line-height:1.2;letter-spacing:-.025em;margin:0 0 10px;color:var(--process-ink)}
+.collaboration-page .process-card p {font-family:var(--sans);font-size:13px;line-height:1.65;margin:0;color:var(--process-muted)}
+@media(max-width:950px){.collaboration-page .process-grid {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){
+ .collaboration-page .process-grid {gap:8px}
+ .collaboration-page .process-card {padding:13px}
+ .collaboration-page .process-card h3 {font-size:19px}
+ .collaboration-page .process-card p {font-size:12px;line-height:1.55}
+ .collaboration-page .process-number {margin-bottom:14px}
+}
+@media(max-width:340px){.collaboration-page .process-grid {grid-template-columns:1fr}}
 </style></head><body class="collaboration-page">
 <header class="collab-header"><a class="collab-brand" href="../"><img src="../logo-olive.svg?v=1" alt="" width="120" height="80"><span>AJD STUDIO</span></a><nav aria-label="Collaboration navigation"><a href="../#work">MY WORKS</a><a href="#packages">PACKAGES</a><a href="#enquiry">CONTACT</a></nav></header>
 <main><section class="collab-wrap collab-hero"><div><p class="eyebrow">AJD.TECHSPACE / CREATOR PARTNERSHIPS</p><h1>Let's create<br><em>something together.</em></h1><div class="media-kit-intro"><p class="media-kit-greeting">Hello there! Glad you found my media kit.</p><p class="media-kit-body">I’m AJ Deinla, a content creator who enjoys bringing tech and products to life through my own creative style. I’d love the chance to work with you!<br>Feel free to explore my work and get to know my audience below.</p></div><a class="text-link" href="#packages">EXPLORE COLLABORATION PACKAGES <span>↘</span></a></div><aside class="creator-profile"><a class="creator-portrait" id="creator-portrait" href="https://www.instagram.com/ajd.techspace/" target="_blank" rel="noopener noreferrer" aria-label="View AJD.Techspace on Instagram" hidden><img id="creator-portrait-image" width="320" height="320" alt="AJD.Techspace Instagram profile picture" decoding="async"></a><div class="creator-note"><p class="eyebrow">THE CREATOR</p><a href="https://www.instagram.com/ajd.techspace/" rel="noopener noreferrer" target="_blank">@ajd.techspace ↗</a><p>Tech · Lifestyle · Desk setups<br><span class="creator-socials"><a href="https://www.instagram.com/ajd.techspace/" target="_blank" rel="noopener noreferrer">Instagram</a> / <a href="https://www.tiktok.com/@ajd.techspace" target="_blank" rel="noopener noreferrer">TikTok</a> / <a href="https://www.youtube.com/@ajdeins" target="_blank" rel="noopener noreferrer">YouTube</a></span></p></div></aside></section>
@@ -476,6 +504,18 @@ body.collaboration-page .package::before {
   <p class="fine audience-note"></p>
 </section>
 <section class="collab-wrap" id="packages"><p class="eyebrow">01 — WORK TOGETHER</p><h2>Collaboration packages.</h2><p class="subcopy">Thoughtfully crafted content, tailored to your brand.</p><div class="package-grid"><article class="package"><p class="eyebrow">01 / THE ESSENTIALS</p><h3>Essential</h3><p class="price">$400 <small>USD</small></p><ul><li>Choice of 1 cinematic Instagram Reel or 1 Instagram carousel post (5–8 slides)</li><li>Complimentary Instagram Stories</li><li>90-day organic usage</li><li>1 round of minor revisions</li></ul><a class="choose" href="#enquiry" data-package="Essential — $400 USD">ENQUIRE ↗</a><button class="package-select" type="button" aria-label="Highlight Essential package" aria-pressed="false" hidden></button></article><article class="package featured" data-default-package="true"><span class="package-popular-banner">MOST POPULAR</span><p class="eyebrow">02 / COMPLETE SHOWCASE</p><h3>Signature</h3><p class="price">$550 <small>USD</small></p><ul><li>1 cinematic Instagram Reel</li><li>1 Instagram carousel (5–8 slides)</li><li>Complimentary Instagram Stories</li><li>90-day organic usage</li><li>1 round of minor revisions</li></ul><a class="choose" href="#enquiry" data-package="Signature — $550 USD">ENQUIRE ↗</a><button class="package-select" type="button" aria-label="Highlight Signature package" aria-pressed="true" hidden></button></article><article class="package"><p class="eyebrow">03 / CROSS-PLATFORM</p><h3>Full Campaign</h3><p class="price">$700 <small>USD</small></p><ul><li>1 cinematic Instagram Reel</li><li>1 Instagram carousel (5–8 slides)</li><li>TikTok & YouTube Shorts cross-posting</li><li>Complimentary Instagram Stories</li><li>90-day organic usage</li><li>1 round of minor revisions</li></ul><a class="choose" href="#enquiry" data-package="Full Campaign — $700 USD">ENQUIRE ↗</a><button class="package-select" type="button" aria-label="Highlight Full Campaign package" aria-pressed="false" hidden></button></article></div><p class="fine">No upfront payment required. Additional licensing is quoted separately.</p></section>
+<section class="collab-wrap collaboration-process" id="collaboration-process" aria-labelledby="collaboration-process-title">
+  <div class="process-heading">
+    <p class="eyebrow">FROM CONCEPT TO DELIVERY</p>
+    <h2 id="collaboration-process-title">How we'll work together.</h2>
+  </div>
+  <ol class="process-grid">
+    <li class="process-card"><span class="process-number" aria-hidden="true">01</span><h3>Let's connect.</h3><p>Tell me about your brand, product and what you have in mind.</p></li>
+    <li class="process-card"><span class="process-number" aria-hidden="true">02</span><h3>Creative direction.</h3><p>We agree on the concept, deliverables and timeline.</p></li>
+    <li class="process-card"><span class="process-number" aria-hidden="true">03</span><h3>Bring it to life.</h3><p>I'll handle the production, filming, photography and editing.</p></li>
+    <li class="process-card"><span class="process-number" aria-hidden="true">04</span><h3>Ready to share.</h3><p>Final review, delivery and publishing as agreed.</p></li>
+  </ol>
+</section>
 <section class="collab-wrap details-section"><p class="eyebrow">02 — TAILOR YOUR COLLABORATION</p><h2>Deliverables &amp; details.</h2>
 <details><summary><span><small>01</small>Individual sponsored content</span></summary><div class="detail"><div class="table-wrap"><table><thead><tr><th scope="col">Deliverable</th><th scope="col">USD</th></tr></thead><tbody><tr><th scope="row">Cinematic Instagram Reel · 30–60 sec</th><td>$400</td></tr><tr><th scope="row">Instagram carousel · 5–8 slides</th><td>$250</td></tr><tr><th scope="row">Instagram Story coverage</th><td>Complimentary</td></tr></tbody></table></div><h3>Cinematic Reel inclusions</h3><p>Creative concept, product styling, cinematic lighting and macro shots, editing, color grading, sound design or ASMR, custom cover, caption, brand tagging, Instagram publication, complimentary Stories and one round of minor revisions.</p><h3>Instagram carousel inclusions</h3><p>5–8 curated and edited social media slides, creative direction, styling, image editing, color grading, layout and typography where applicable, caption, brand tagging, Instagram publication, complimentary Stories and one round of minor revisions.</p></div></details>
 <details><summary><span><small>02</small>Content creation only</span></summary><div class="detail"><div class="table-wrap"><table><thead><tr><th scope="col">Deliverable</th><th scope="col">USD</th></tr></thead><tbody><tr><th scope="row">Cinematic product video · 30–60 sec</th><td>$300</td></tr><tr><th scope="row">Social media carousel · 5 slides</th><td>$175</td></tr><tr><th scope="row">Social media carousel · 10 slides</th><td>$300</td></tr><tr><th scope="row">Short product teaser · 10–15 sec</th><td>$150</td></tr><tr><th scope="row">Additional carousel slide</th><td>$30</td></tr><tr><th scope="row">Additional video variation</th><td>$75</td></tr></tbody></table></div><p>Content delivered to the brand without publication on ajd.techspace. Includes 90 days of organic social media usage with credit. Carousel pricing is for finished social media slides, not standalone product photography, RAW files or high-resolution image galleries.</p></div></details>
