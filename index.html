@@ -195,17 +195,24 @@
       padding-top:64px;
       padding-bottom:64px;
     }
-    /* Continuous espresso portfolio */
-    #work.work.section {padding-top:86px;padding-bottom:48px}
+    /* Distinct editorial accents: olive photography, espresso motion */
+    #work.work.section {
+      --paper:#292E25;
+      --muted:#BEC4B2;
+      --line:#59604F;
+      background:#292E25;
+      padding-top:86px;
+      padding-bottom:64px;
+    }
     #work .section-heading h2,#work .project-meta h3,
     #motion .section-heading h2 {color:var(--ink)}
     #work .project-meta p,#work .project-meta > span {color:var(--muted)}
     #work .project-meta a,#work .product-more-link {color:var(--ink)}
     #work .project-meta a:hover,#work .product-more-link:hover {color:var(--accent)}
     #work .project-meta {border-color:var(--line)}
-    #motion.motion.section {padding-top:32px}
+    #motion.motion.section {padding-top:64px}
     @media(max-width:700px){
-      #work.work.section {padding-top:48px;padding-bottom:32px}
+      #work.work.section {padding-top:48px;padding-bottom:44px}
     }
     #motion .motion-player {border-color:var(--line)}
     #motion .motion-link {color:var(--ink)}
