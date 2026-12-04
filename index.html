@@ -323,7 +323,10 @@ html {scroll-padding-top:100px}
 .homepage .hero-motion-controls {position:absolute;z-index:4;bottom:-6px;right:12%;display:flex;align-items:center;gap:7px;color:#655E53}
 .homepage .hero-motion-controls[hidden]{display:none}
 .homepage .hero-motion-controls button {display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid #CDBCA6;background:#F5F0E7;color:#34392C;font:500 17px/1 var(--sans);cursor:pointer;transition:background var(--ajd-fast),color var(--ajd-fast),transform var(--ajd-fast)}
-.homepage .hero-motion-controls .hero-motion-toggle {font-size:11px}
+.homepage .hero-motion-status {display:flex;flex-direction:column;align-items:center;gap:4px}
+.homepage .hero-motion-track {display:block;width:100%;height:2px;background:#CDBCA680;border-radius:2px;overflow:hidden}
+.homepage .hero-motion-progress {display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left;background:#89563C;border-radius:2px}
+@media(prefers-reduced-motion:reduce){.homepage .hero-motion-track{display:none}}
 .homepage .hero-motion-count {font-size:9px;font-variant-numeric:tabular-nums;letter-spacing:1px}
 .homepage .hero-motion-controls button:hover,.homepage .hero-motion-controls button:focus-visible {background:#34392C;color:#F5F0E7}
 .homepage .hero-motion-controls button:active {transform:scale(.94)}
@@ -398,11 +401,10 @@ html {scroll-padding-top:100px}
           <div class="hero-note">A VISUAL<br>POINT OF VIEW</div>
           <div class="hero-art-caption">SELECTED WORK<br>BY AJD STUDIO</div>
         </div>
-        <div class="hero-motion-controls" aria-label="Featured photographs and homepage motion" hidden>
+        <div class="hero-motion-controls" aria-label="Featured photographs" hidden>
           <button type="button" class="hero-motion-prev" aria-label="Previous featured photograph">‹</button>
-          <span class="hero-motion-count" aria-live="off">01 / 24</span>
+          <div class="hero-motion-status"><span class="hero-motion-count" aria-live="off">01 / 24</span><span class="hero-motion-track" aria-hidden="true"><span class="hero-motion-progress"></span></span></div>
           <button type="button" class="hero-motion-next" aria-label="Next featured photograph">›</button>
-          <button type="button" class="hero-motion-toggle" aria-label="Pause homepage motion" aria-pressed="false">Ⅱ</button>
         </div>
       </div>
     </section>
@@ -583,29 +585,31 @@ html {scroll-padding-top:100px}
       for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
       order.unshift(library[initial<0?0:initial]);
       const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-      let index=0,requested=0,request=0,paused=reduce.matches,visible=true,timer=0;
-      const count=controls.querySelector('.hero-motion-count'),toggle=controls.querySelector('.hero-motion-toggle');
+      const interval=6000, hover=matchMedia('(hover: hover) and (pointer: fine)');
+      let index=0,requested=0,request=0,visible=true,timer=0,loading=false,progressAnimation=null;
+      const count=controls.querySelector('.hero-motion-count'),progress=controls.querySelector('.hero-motion-progress');
       const fade=document.createElement('div');fade.className='hero-fade-layer';fade.setAttribute('aria-hidden','true');front.parentElement.appendChild(fade);
       const full=path=>path.replace('-thumb.webp',path.includes('images/food/group-02/')?'.jpg':'.JPG');
-      const runAllowed=()=>!paused&&!reduce.matches&&!document.hidden&&visible&&!art.matches(':focus-within')&&!art.matches(':hover')&&!document.querySelector('.image-lightbox')?.open;
-      const schedule=()=>{clearTimeout(timer);if(!paused&&!reduce.matches&&!document.hidden&&visible)timer=setTimeout(()=>{if(runAllowed())go(index+1);else schedule()},4800)};
-      const sync=()=>{toggle.textContent=paused?'▶':'Ⅱ';toggle.setAttribute('aria-label',paused?'Play homepage motion':'Pause homepage motion');toggle.setAttribute('aria-pressed',String(paused));document.body.classList.toggle('motion-paused',paused);document.dispatchEvent(new Event('ajd-motion-change'));schedule()};
+      const runAllowed=()=>!loading&&!reduce.matches&&!document.hidden&&visible&&!art.querySelector(':focus-visible')&&!(hover.matches&&art.matches(':hover'))&&!document.querySelector('.image-lightbox')?.open;
+      const resetTimer=()=>{clearTimeout(timer);timer=0;progressAnimation?.cancel();progressAnimation=null;progress.style.transform='scaleX(0)'};
+      const schedule=()=>{resetTimer();if(!runAllowed())return;progressAnimation=progress.animate?.([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:interval,easing:'linear',fill:'forwards'});timer=setTimeout(()=>{if(runAllowed())go(index+1);else schedule()},interval)};
       const updateCount=()=>{count.textContent=String(index+1).padStart(2,'0')+' / '+String(order.length).padStart(2,'0')};
       const go=async n=>{
-        requested=(n+order.length)%order.length;const target=requested,token=++request;
-        const path=order[target];if(target===index){schedule();return}
+        resetTimer();requested=(n+order.length)%order.length;const target=requested,token=++request;
+        const path=order[target];loading=true;if(target===index){loading=false;schedule();return}
         const img=new Image();img.src=path;
-        try{await img.decode()}catch{if(token===request){requested=index;schedule()}return}
+        try{await img.decode()}catch{if(token===request){loading=false;requested=index;schedule()}return}
         if(token!==request)return;
+        loading=false;
         const previous=front.getAttribute('src'),oldMiddle=middle.getAttribute('src');
         fade.getAnimations?.().forEach(a=>a.cancel());
         fade.style.backgroundImage='url("'+previous+'")';
         fade.style.opacity='0';
         front.getAnimations?.().forEach(a=>a.cancel());
         back.src=oldMiddle;middle.src=previous;front.src=path;front.dataset.full=full(path);
-        if(!reduce.matches&&!paused&&fade.animate){
+        if(!reduce.matches&&fade.animate){
           fade.animate([{opacity:1},{opacity:0}],{duration:850,easing:'cubic-bezier(.2,.65,.3,1)'});
-          front.animate([{transform:'scale(1)'},{transform:'scale(1.045)'}],{duration:4800,easing:'ease-out',fill:'forwards'});
+          front.animate([{transform:'scale(1)'},{transform:'scale(1.045)'}],{duration:interval,easing:'ease-out',fill:'forwards'});
         }
         const tone=path.includes('/food/')?'#BC997366':path.includes('group-03')?'#8196A36B':'#A9B09866';
         art.style.setProperty('--hero-glow',tone);
@@ -613,12 +617,14 @@ html {scroll-padding-top:100px}
       };
       controls.querySelector('.hero-motion-prev').addEventListener('click',()=>go(requested-1));
       controls.querySelector('.hero-motion-next').addEventListener('click',()=>go(requested+1));
-      toggle.addEventListener('click',()=>{paused=!paused;if(paused){front.getAnimations?.().forEach(a=>a.cancel());fade.getAnimations?.().forEach(a=>a.cancel())}sync()});
-      const onReduce=()=>{paused=reduce.matches;front.getAnimations?.().forEach(a=>a.cancel());fade.getAnimations?.().forEach(a=>a.cancel());sync()};
+      const onReduce=()=>{front.getAnimations?.().forEach(a=>a.cancel());fade.getAnimations?.().forEach(a=>a.cancel());schedule()};
       reduce.addEventListener?.('change',onReduce);
       if('IntersectionObserver'in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;schedule()},{threshold:.1}).observe(art);
       document.addEventListener('visibilitychange',schedule);
-      controls.hidden=false;updateCount();sync();
+      art.addEventListener('pointerenter',schedule);art.addEventListener('pointerleave',schedule);
+      art.addEventListener('focusin',schedule);art.addEventListener('focusout',()=>requestAnimationFrame(schedule));
+      document.querySelector('.image-lightbox')?.addEventListener('close',()=>requestAnimationFrame(schedule));
+      controls.hidden=false;updateCount();schedule();
     })();
 
     (() => {
