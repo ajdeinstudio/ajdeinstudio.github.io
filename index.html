@@ -248,13 +248,17 @@
     #featured-brands .featured-brands-copy {display:none}
     #featured-brands.is-marquee .featured-brands-viewport {overflow:hidden}
     #featured-brands.is-marquee .featured-brands-copy {display:flex}
+    #featured-brands .featured-brands-copy[data-native-copy] {display:none}
+    #featured-brands.is-marquee.is-native .featured-brands-copy[data-native-copy] {display:flex}
     #featured-brands.is-marquee .featured-brands-track {will-change:transform}
     #featured-brands.is-marquee.is-keyboard .featured-brands-viewport {overflow-x:auto}
     #featured-brands.is-marquee.is-keyboard .featured-brands-track {transform:none!important;will-change:auto}
     #featured-brands.is-marquee.is-keyboard .featured-brands-copy {display:none}
+    #featured-brands.is-marquee.is-native.is-keyboard .featured-brands-copy[data-native-copy] {display:none}
     @media(prefers-reduced-motion:reduce){
       #featured-brands.is-marquee .featured-brands-track {transform:none!important;will-change:auto}
       #featured-brands.is-marquee .featured-brands-copy{display:none}
+      #featured-brands.is-marquee.is-native .featured-brands-copy[data-native-copy]{display:none}
       #featured-brands.is-marquee .featured-brands-viewport{overflow-x:auto}
     }
 
@@ -540,14 +544,10 @@ body.homepage #work .project-meta {border:0;box-shadow:none;background:transpare
 <link rel="stylesheet" href="visual-audit.css?v=20261205-mobile">
 <style>
 /* Native horizontal browsing on mobile and coarse-pointer touch devices. */
-#featured-brands .featured-brands-swipe-hint {display:none}
 @media (max-width: 700px), (hover: none) and (pointer: coarse) {
-  body.homepage #featured-brands .eyebrow {margin-bottom:8px}
-  body.homepage #featured-brands .featured-brands-swipe-hint {display:block;margin:0 0 12px;color:var(--muted);font:500 10px/1.4 var(--sans);letter-spacing:.9px}
   body.homepage #featured-brands .featured-brands-viewport {overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;scroll-padding-inline:6vw;scrollbar-width:thin}
   body.homepage #featured-brands .featured-brands-track {transform:none!important;will-change:auto}
-  body.homepage #featured-brands .featured-brands-list:not(.featured-brands-copy) {min-width:100%;box-sizing:border-box;justify-content:flex-start;gap:32px;padding:8px 6vw 12px}
-  body.homepage #featured-brands .featured-brands-copy {display:none}
+  body.homepage #featured-brands .featured-brands-list {box-sizing:border-box;justify-content:flex-start;gap:32px;padding:8px 6vw 12px}
   body.homepage #featured-brands .featured-brands-list a {display:inline-flex;align-items:center;min-height:44px}
 }
 </style>
@@ -671,7 +671,6 @@ body.homepage #work .project-meta {border:0;box-shadow:none;background:transpare
 
     <section class="featured-brands" id="featured-brands" aria-labelledby="featured-brands-title">
       <h2 class="eyebrow" id="featured-brands-title">SELECTED BRANDS IN MY WORK</h2>
-      <p class="featured-brands-swipe-hint">SWIPE TO EXPLORE <span aria-hidden="true">↔</span></p>
       <div class="featured-brands-viewport">
         <div class="featured-brands-track">
           <ul class="featured-brands-list">
@@ -987,19 +986,40 @@ body.homepage #work .project-meta {border:0;box-shadow:none;background:transpare
       if (!viewport || !track || !original) return;
       const links = [...track.querySelectorAll('a')];
       const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-      const manualSwipe = matchMedia('(max-width: 700px), (hover: none) and (pointer: coarse)');
+      const nativeScroll = matchMedia('(max-width: 700px), (hover: none) and (pointer: coarse)');
+      const nativeCopy = track.querySelector('.featured-brands-copy').cloneNode(true);
+      nativeCopy.dataset.nativeCopy = '';
+      track.append(nativeCopy);
       let pointer = null, offset = 0, width = 0, rate = 1, last = 0, frame = 0;
       let keyboard = false, visible = true, heading = 1;
+      let touching = false, scrollIdle = 0, nativeOffset = 0, lastScroll = 0;
+      const setNativeScroll = position => {
+        nativeOffset = position;
+        viewport.scrollLeft = position;
+        lastScroll = viewport.scrollLeft;
+      };
       const measure = () => {
         const next = original.getBoundingClientRect().width;
         if (next > 0) { if (width > 0) offset = offset / width * next; width = next; }
       };
-      const shouldRun = () => !manualSwipe.matches && !reduced.matches && !document.body.classList.contains('motion-paused') && !keyboard && visible && !document.hidden;
+      const shouldRun = () => !reduced.matches && !document.body.classList.contains('motion-paused') && !keyboard && visible && !document.hidden
+        && !(nativeScroll.matches && (touching || scrollIdle));
       const tick = now => {
         frame = 0;
         if (!shouldRun()) { last = 0; return; }
         const dt = last ? Math.min((now - last) / 1000, .05) : 0;
         last = now;
+        if (nativeScroll.matches) {
+          // Check before writing too, in case the browser has yet to deliver a scroll event.
+          if (readNativeScroll()) return;
+          if (width > 0) {
+            const phase = (nativeOffset % width + width) % width;
+            const next = phase + width / 48 * dt;
+            setNativeScroll(width + next % width);
+          }
+          frame = requestAnimationFrame(tick);
+          return;
+        }
         let target = 1;
         if (pointer) {
           let distance = Infinity;
@@ -1036,15 +1056,45 @@ body.homepage #work .project-meta {border:0;box-shadow:none;background:transpare
         if (!shouldRun()) { if (frame) cancelAnimationFrame(frame); frame = 0; last = 0; return; }
         if (!frame) frame = requestAnimationFrame(tick);
       };
-      const updateMode = () => {
-        const manual = manualSwipe.matches;
-        section.classList.toggle('is-marquee', !manual);
-        if (manual) { pointer = null; track.style.transform = ''; }
-        else { viewport.scrollLeft = 0; measure(); }
+      const waitForScrollIdle = () => {
+        clearTimeout(scrollIdle);
+        // Native fling scrolling can continue after touchend or touchcancel.
+        scrollIdle = setTimeout(() => { scrollIdle = 0; sync(); }, 160);
         sync();
       };
-      if (manualSwipe.addEventListener) manualSwipe.addEventListener('change', updateMode);
-      else manualSwipe.addListener(updateMode);
+      const readNativeScroll = () => {
+        if (!nativeScroll.matches || viewport.scrollLeft === lastScroll) return false;
+        lastScroll = nativeOffset = viewport.scrollLeft;
+        waitForScrollIdle();
+        return true;
+      };
+      viewport.addEventListener('scroll', readNativeScroll, {passive:true});
+      viewport.addEventListener('touchstart', () => {
+        if (!nativeScroll.matches) return;
+        touching = true;
+        sync();
+      }, {passive:true});
+      const endTouch = e => {
+        if (!touching || e.touches.length) return;
+        touching = false;
+        waitForScrollIdle();
+      };
+      window.addEventListener('touchend', endTouch, {passive:true});
+      window.addEventListener('touchcancel', endTouch, {passive:true});
+      const updateMode = () => {
+        section.classList.add('is-marquee');
+        section.classList.toggle('is-native', nativeScroll.matches);
+        pointer = null;
+        touching = false;
+        clearTimeout(scrollIdle);
+        scrollIdle = 0;
+        track.style.transform = '';
+        setNativeScroll(0);
+        measure();
+        sync();
+      };
+      if (nativeScroll.addEventListener) nativeScroll.addEventListener('change', updateMode);
+      else nativeScroll.addListener(updateMode);
       updateMode();
       measure();
       if ('ResizeObserver' in window) new ResizeObserver(measure).observe(original);
@@ -1069,12 +1119,12 @@ body.homepage #work .project-meta {border:0;box-shadow:none;background:transpare
         if (viewport.contains(e.relatedTarget)) return;
         keyboard = false;
         section.classList.remove('is-keyboard');
-        if (!manualSwipe.matches) viewport.scrollLeft = 0;
+        if (!nativeScroll.matches) viewport.scrollLeft = 0;
         sync();
       });
       const motionPreference = () => {
         pointer = null;
-        if (manualSwipe.matches || reduced.matches) track.style.transform = '';
+        if (nativeScroll.matches || reduced.matches) track.style.transform = '';
         else { viewport.scrollLeft = 0; measure(); }
         sync();
       };
