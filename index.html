@@ -549,8 +549,11 @@ body.homepage #work .project-meta {border:0;box-shadow:none;background:transpare
   body.homepage #featured-brands .featured-brands-list {box-sizing:border-box;justify-content:flex-start;gap:32px;padding:8px 6vw 12px}
   body.homepage #featured-brands .featured-brands-list a {display:inline-flex;align-items:center;min-height:44px}
 }
-.contact-links {display:flex;flex-wrap:wrap;justify-content:center;column-gap:24px;row-gap:12px;margin-top:22px}
-.contact-links a[href^="mailto:"] {text-transform:none;letter-spacing:normal;overflow-wrap:anywhere}
+.contact-links {display:flex;justify-content:center;gap:16px;margin-top:22px}
+.contact-icon {display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;color:inherit;border:1px solid currentColor;border-radius:50%;transition:color .2s ease,background-color .2s ease}
+.contact-icon svg {display:block;width:21px;height:21px}
+.contact-icon:hover {color:var(--brand-espresso,#211c19);background:#D3B592;border-color:#D3B592}
+.contact-icon:focus-visible {outline:2px solid #D3B592;outline-offset:5px}
 </style>
 </head>
 <body class="homepage">
@@ -726,9 +729,16 @@ body.homepage #work .project-meta {border:0;box-shadow:none;background:transpare
         <p class="enquiry-note">Your details will only be used to respond to your project enquiry.</p>
         <p class="enquiry-feedback" id="enquiry-feedback" role="status" aria-live="polite" hidden></p>
       </form>
-      <div class="contact-links">
-        <a class="text-link" href="mailto:ajdeinss@gmail.com">ajdeinss@gmail.com <span aria-hidden="true">↗</span></a>
-        <a class="text-link" href="https://www.instagram.com/ajd.techspace/" target="_blank" rel="noopener noreferrer">CONNECT ON INSTAGRAM <span aria-hidden="true">↗</span></a>
+      <div class="contact-links" role="group" aria-label="Contact and social profiles">
+        <a class="contact-icon" href="mailto:ajdeinss@gmail.com" aria-label="Email AJD Studio" title="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+        </a>
+        <a class="contact-icon" href="https://www.instagram.com/ajd.techspace/" target="_blank" rel="noopener noreferrer" aria-label="AJD Techspace on Instagram" title="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a class="contact-icon" href="https://www.tiktok.com/@ajd.techspace" target="_blank" rel="noopener noreferrer" aria-label="AJD Techspace on TikTok" title="TikTok">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 2c.3 2.6 1.7 4.2 4.4 4.4v3.1a8.3 8.3 0 0 1-4.4-1.3v7.1a6.6 6.6 0 1 1-5.7-6.5v3.3a3.3 3.3 0 1 0 2.4 3.2V2z"/></svg>
+        </a>
       </div>
       </div>
       <div class="enquiry-confirmation" id="enquiry-confirmation" role="region" aria-labelledby="confirmation-title" tabindex="-1" hidden>
