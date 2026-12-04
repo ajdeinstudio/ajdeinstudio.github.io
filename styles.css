@@ -893,3 +893,97 @@ body.collaboration-page .package.featured ul{border-color:#59604F}
 body.collaboration-page .collab-contact{background:var(--brand-olive-dark)}
 body.collaboration-page .collab-contact .eyebrow,body.collaboration-page .collab-contact p{color:#BEC4B2}
 body.product-archive .archive-collection:nth-of-type(-n+2) .archive-grid{background:var(--brand-olive-dark);border-color:#59604F}
+
+/* AJD Studio — shared design system */
+:root {
+  --ajd-ease:cubic-bezier(.2,.65,.3,1);
+  --ajd-fast:200ms;
+  --ajd-page:300ms;
+  --ajd-crossfade:350ms;
+  --ajd-select:400ms;
+  --ajd-hover:500ms;
+  --ajd-reveal:600ms;
+  --ajd-radius-card:32px;
+  --ajd-radius-panel:20px;
+  --ajd-radius-frame:10px;
+  --ajd-radius-control:12px;
+  --ajd-gradient-olive:radial-gradient(ellipse at 12% 8%,rgba(106,113,82,.16),transparent 66%),linear-gradient(155deg,#34392C 0%,#292E25 54%,#25271F 100%);
+  --ajd-gradient-motion:radial-gradient(ellipse at 86% 18%,rgba(143,98,69,.12),transparent 65%),linear-gradient(155deg,#25271F 0%,#302720 48%,#211C19 100%);
+  --ajd-gradient-espresso:radial-gradient(ellipse at 80% 0%,rgba(143,98,69,.12),transparent 65%),linear-gradient(145deg,#342B25 0%,#29221E 55%,#211C19 100%);
+  --ajd-gradient-sand:linear-gradient(150deg,#FAF6EF,#EDE5D9);
+  --ajd-gradient-panel:linear-gradient(145deg,#404637 0%,#34392C 58%,#2C3027 100%);
+}
+@media(max-width:700px) {
+  :root {--ajd-radius-card:26px;--ajd-radius-panel:16px;--ajd-radius-frame:8px}
+}
+/* Fixed frame geometry; round the photo itself without changing its crop or
+   imposing clipping on the existing overflow-style product hover. */
+body.homepage .hero-art-stack,
+body.homepage .hero-photo-card,
+body.homepage #work .project-visual.visual-product,
+body.homepage #motion .motion-player,
+body.product-archive .archive-collection:nth-of-type(-n+2) .archive-grid {
+  border-radius:var(--ajd-radius-panel);
+  corner-shape:squircle;
+}
+body.homepage #work .product-gallery > .product-set,
+body.homepage #work .product-set-grid,
+body.homepage #work .photo-frame,
+body.homepage #work .photo-frame img,
+body.product-archive .archive-grid > .photo-frame,
+body.product-archive .archive-grid > .photo-frame img {
+  border-radius:var(--ajd-radius-frame);
+  corner-shape:squircle;
+}
+body.homepage #motion .motion-player {overflow:hidden}
+body.product-archive .archive-collection:nth-of-type(-n+2) .archive-grid {background:var(--ajd-gradient-panel)}
+body.homepage #work .project-visual img,
+body.homepage #work .product-set-grid > .photo-frame img,
+body.product-archive .archive-grid > .photo-frame img {
+  transition:transform var(--ajd-hover) var(--ajd-ease);
+}
+@media(hover:hover) and (pointer:fine) {
+  body.homepage #work .product-set-grid > .photo-frame:hover img,
+  body.homepage #work .visual-food > .photo-frame:hover img,
+  body.product-archive .archive-grid > .photo-frame:hover img {transform:scale(1.04)}
+}
+.hero-photo-card img,.hero-highlight-image {transition:opacity var(--ajd-crossfade) var(--ajd-ease)}
+.hero-photo-card {transition:transform var(--ajd-reveal) var(--ajd-ease),filter var(--ajd-reveal) ease}
+.contact-link,.enquiry-field input,.enquiry-field select,.enquiry-field textarea,.lightbox-nav {
+  border-radius:var(--ajd-radius-control);
+  corner-shape:squircle;
+}
+.contact-link,.choose,.text-link,.nav a,.collab-header nav a,.lightbox-nav,.lightbox-close {
+  transition:background-color var(--ajd-fast) ease,color var(--ajd-fast) ease,border-color var(--ajd-fast) ease;
+}
+.enquiry-field input,.enquiry-field select,.enquiry-field textarea {
+  transition:border-color var(--ajd-fast) ease,background-color var(--ajd-fast) ease;
+}
+.image-lightbox {
+  border-radius:var(--ajd-radius-panel);
+  corner-shape:squircle;
+  transition:opacity var(--ajd-page) var(--ajd-ease),transform var(--ajd-page) var(--ajd-ease),overlay var(--ajd-page) allow-discrete,display var(--ajd-page) allow-discrete;
+}
+.image-lightbox::backdrop {transition:background-color var(--ajd-page) ease}
+@media(max-width:700px) {.image-lightbox {border-radius:0;corner-shape:round}}
+@media(prefers-reduced-motion:no-preference) {
+  @view-transition {navigation:auto}
+  ::view-transition-old(root),::view-transition-new(root) {animation-duration:var(--ajd-page);animation-timing-function:var(--ajd-ease)}
+  @supports (animation-timeline:view()) {
+    @keyframes ajd-heading-arrival {from{opacity:.7;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    .homepage .section-heading,.homepage .statement .eyebrow,.homepage .contact .eyebrow,
+    .collaboration-page #packages > h2,.collaboration-page .details-section > h2,.product-archive .archive-heading {
+      animation:ajd-heading-arrival var(--ajd-reveal) var(--ajd-ease) both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 80%;
+    }
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  html,.archive-grid {scroll-behavior:auto!important}
+  .hero-photo-card,.hero-photo-card img,.hero-highlight-image,
+  body.homepage #work .project-visual img,body.homepage #work .product-set-grid > .photo-frame img,
+  body.product-archive .archive-grid > .photo-frame img,
+  .contact-link,.choose,.text-link,.nav a,.collab-header nav a,.lightbox-nav,.lightbox-close,
+  .enquiry-field input,.enquiry-field select,.enquiry-field textarea,.image-lightbox,.image-lightbox::backdrop {transition:none}
+}
