@@ -344,6 +344,28 @@ body.collaboration-page .package::before {
   #audience-demographics .audience-donut {max-width:100px}
   #audience-demographics .audience-donut-center strong {font-size:20px}
 }
+
+/* Compact account-wide Instagram metrics */
+.collaboration-page .creator-statistics-inner {padding-block:clamp(26px,3.5vw,46px)}
+.collaboration-page .creator-statistics-heading {margin-bottom:18px}
+.collaboration-page .creator-stat-card {padding:clamp(13px,1.8vw,22px)}
+.collaboration-page .creator-stat-number {font-size:clamp(27px,3.5vw,46px);margin:9px 0 5px}
+.collaboration-page .creator-statistics-grid {gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#account-statistics:not([hidden]) {margin-bottom:15px}
+#account-statistics .creator-stat-card {background:rgba(237,226,211,.085)}
+#account-statistics .account-statistics-note {margin-top:8px}
+.collaboration-page .creator-stat-card[data-stat="reels"] {grid-column:auto}
+@media(max-width:600px) {
+ .collaboration-page .creator-statistics-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .collaboration-page .creator-stat-card {padding:10px 8px}
+ .collaboration-page .creator-stat-card .eyebrow {font-size:9px;letter-spacing:.04em;overflow-wrap:anywhere}
+ .collaboration-page .creator-stat-context {font-size:10px}
+ .collaboration-page .creator-stat-number {font-size:clamp(21px,5.5vw,32px)}
+}
+@media(max-width:350px) {
+ .collaboration-page .creator-statistics-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .collaboration-page .creator-stat-card:last-child:nth-child(odd):not([hidden]) {grid-column:1/-1}
+}
 </style></head><body class="collaboration-page">
 <header class="collab-header"><a class="collab-brand" href="../"><img src="../logo-olive.svg?v=1" alt="" width="120" height="80"><span>AJD STUDIO</span></a><nav aria-label="Collaboration navigation"><a href="../#work">MY WORKS</a><a href="#packages">PACKAGES</a><a href="#enquiry">CONTACT</a></nav></header>
 <main><section class="collab-wrap collab-hero"><div><p class="eyebrow">AJD.TECHSPACE / CREATOR PARTNERSHIPS</p><h1>Let's create<br><em>something together.</em></h1><p>Cinematic storytelling, thoughtful product showcases and authentic tech content. Crafted for brands that value visual quality.</p><a class="text-link" href="#packages">EXPLORE COLLABORATION PACKAGES <span>↘</span></a></div><aside class="creator-note"><p class="eyebrow">THE CREATOR</p><a href="https://www.instagram.com/ajd.techspace/" rel="noopener noreferrer" target="_blank">@ajd.techspace ↗</a><p>Technology · Lifestyle · Desk setups<br>Instagram / TikTok / YouTube</p></aside></section>
@@ -351,8 +373,16 @@ body.collaboration-page .package::before {
 <section class="creator-statistics" id="creator-statistics" aria-labelledby="creator-statistics-title">
   <div class="collab-wrap creator-statistics-inner">
     <div class="creator-statistics-heading">
-      <div><p class="eyebrow">AJD.TECHSPACE / INSTAGRAM</p><h2 id="creator-statistics-title">Content in numbers.</h2><p class="creator-statistics-copy">A look at the performance of selected Reels from my portfolio.</p></div>
+      <div><p class="eyebrow">AJD.TECHSPACE / INSTAGRAM</p><h2 id="creator-statistics-title">Content in numbers.</h2><p class="creator-statistics-copy">Instagram account performance and selected highlights from my portfolio.</p></div>
       <a class="text-link creator-statistics-profile" href="https://www.instagram.com/ajd.techspace/" target="_blank" rel="noopener noreferrer">VIEW INSTAGRAM PROFILE ↗</a>
+    </div>
+    <div id="account-statistics" hidden>
+      <div class="creator-statistics-grid account-statistics-grid">
+        <article class="creator-stat-card" data-account-stat="followers" hidden><p class="eyebrow">FOLLOWERS</p><p class="creator-stat-number"></p><p class="creator-stat-context">Current Instagram followers</p></article>
+        <article class="creator-stat-card" data-account-stat="views" hidden><p class="eyebrow">TOTAL VIEWS</p><p class="creator-stat-number"></p><p class="creator-stat-context">Last 30 days</p></article>
+        <article class="creator-stat-card" data-account-stat="reach" hidden><p class="eyebrow">ACCOUNTS REACHED</p><p class="creator-stat-number"></p><p class="creator-stat-context">Last 30 days · Unique accounts</p></article>
+      </div>
+      <p class="creator-statistics-note account-statistics-note" role="status"></p>
     </div>
     <div class="creator-statistics-grid" hidden>
       <article class="creator-stat-card" data-stat="views" hidden><p class="eyebrow">SELECTED REEL VIEWS</p><p class="creator-stat-number"></p><p class="creator-stat-context"></p></article>
@@ -694,6 +724,51 @@ body.collaboration-page .package::before {
   }
   update();
   setInterval(update,3600000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastSuccess>=3600000)update()});
+  window.addEventListener('online',update);
+})();
+</script><script>
+(() => {
+  const section=document.getElementById('account-statistics');
+  if(!section)return;
+  const endpoint='https://ajd-instagram-api.ajdeinss.workers.dev/account';
+  const exact=new Intl.NumberFormat('en-AU');
+  const compact=new Intl.NumberFormat('en-AU',{notation:'compact',maximumFractionDigits:1});
+  const valid=n=>Number.isSafeInteger(n)&&n>=0;
+  const dateFormat=new Intl.DateTimeFormat('en-AU',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+  const note=section.querySelector('.account-statistics-note');
+  let busy=false,lastSuccess=0,lastLabel='';
+  function dateLabel(value){const d=new Date(value);return value&&Number.isFinite(d.getTime())?dateFormat.format(d):''}
+  async function update(){
+    if(busy||document.hidden)return;
+    busy=true;
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),12000);
+    try{
+      const response=await fetch(endpoint,{credentials:'omit',signal:controller.signal});
+      if(!response.ok)throw Error('Account data unavailable');
+      const data=await response.json();
+      if(!data.connected||!data.metrics||data.period_days!==30)throw Error('Unexpected account response');
+      const start=dateLabel(data.since);
+      const end=dateLabel(data.through);
+      const metrics={followers:data.metrics.followers,views:start&&end?data.metrics.views:null,reach:start&&end?data.metrics.reach:null};
+      if(!Object.values(metrics).some(valid))throw Error('No account metrics');
+      for(const [key,value] of Object.entries(metrics)){
+        const card=section.querySelector('[data-account-stat="'+key+'"]');
+        card.hidden=!valid(value);
+        const number=card.querySelector('.creator-stat-number');
+        number.textContent=card.hidden?'':compact.format(value);
+        if(!card.hidden){number.title=exact.format(value);number.setAttribute('aria-label',exact.format(value))}
+        else{number.removeAttribute('title');number.removeAttribute('aria-label')}
+      }
+      const period=(valid(metrics.views)||valid(metrics.reach))?'30-day reporting period: '+start+' – '+end+'. ':'';
+      const updated=data.updated_at&&Number.isFinite(new Date(data.updated_at).getTime())?new Date(data.updated_at).toLocaleDateString('en-AU',{timeZone:'Australia/Sydney',day:'numeric',month:'short',year:'numeric'}):'';
+      lastLabel=period+'Source: Instagram Insights'+(updated?' · Updated '+updated:'');
+      note.textContent=lastLabel;section.hidden=false;lastSuccess=Date.now();
+    }catch{if(lastLabel)note.textContent=lastLabel+' · Latest refresh unavailable.'}
+    finally{clearTimeout(timeout);busy=false}
+  }
+  update();setInterval(update,3600000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastSuccess>=3600000)update()});
   window.addEventListener('online',update);
 })();
