@@ -551,7 +551,7 @@ body.collaboration-page .package::before {
   };
   const chartColors = {
     gender:{M:'#34392C',F:'#BC9973',U:'#9EA58F'},
-    age:{'13-17':'#A88B70','18-24':'#778367','25-34':'#34392C','35-44':'#BC9973','45-54':'#80614C','55-64':'#B2BBA3','65+':'#D3C5B3'}
+    age:{'18-24':'#778367','25-34':'#34392C','35-44':'#BC9973','45-54':'#80614C',Others:'#A9B098'}
   };
   function renderDonut(dimension, items, sum, rows) {
     const ns='http://www.w3.org/2000/svg';
@@ -595,7 +595,18 @@ body.collaboration-page .package::before {
     if (!Number.isSafeInteger(sum) || sum<=0) {card.hidden=true;rows.replaceChildren();return false}
     const selected = [...items].sort((a,b)=>b.count-a.count);
     if (dimension==='country'||dimension==='city') selected.splice(5);
-    if (dimension==='age') selected.sort((a,b)=>parseInt(a.label,10)-parseInt(b.label,10));
+    if (dimension==='age') {
+      const mainGroups=['18-24','25-34','35-44','45-54'];
+      const counts=new Map();
+      let others=0;
+      for (const item of selected) {
+        const label=item.label.trim().replace(/[–—]/g,'-');
+        if (mainGroups.includes(label)) counts.set(label,(counts.get(label)||0)+item.count);
+        else others+=item.count;
+      }
+      selected.splice(0,selected.length,...mainGroups.filter(label=>counts.has(label)).map(label=>({label,count:counts.get(label)})));
+      if (others>0) selected.push({label:'Others',count:others});
+    }
     if (dimension==='age'||dimension==='gender') {
       renderDonut(dimension,selected,sum,rows);card.hidden=false;return true;
     }
@@ -627,7 +638,7 @@ body.collaboration-page .package::before {
       if(!section.hidden){
         const date=new Date(data.updated_at);
         const timeframe=({last_30_days:'Last 30 days',this_month:'This month'})[data.timeframe]||'';
-        section.querySelector('.audience-note').textContent='Percentages are shares of the demographic counts returned by Meta for each breakdown, not necessarily all followers. Country and city charts show up to five of the reported groups.'+(timeframe?' · '+timeframe:'')+(data.updated_at&&Number.isFinite(date.getTime())?' · Updated '+date.toLocaleDateString('en-AU',{timeZone:'Australia/Sydney',day:'numeric',month:'short',year:'numeric'}):'');
+        section.querySelector('.audience-note').textContent='Percentages are shares of the demographic counts returned by Meta for each breakdown, not necessarily all followers. Country and city charts show up to five of the reported groups. Age groups outside 18–54 are combined into Others.'+(timeframe?' · '+timeframe:'')+(data.updated_at&&Number.isFinite(date.getTime())?' · Updated '+date.toLocaleDateString('en-AU',{timeZone:'Australia/Sydney',day:'numeric',month:'short',year:'numeric'}):'');
       }
       lastSuccess=Date.now();
     }catch{}finally{clearTimeout(timeout);busy=false}
