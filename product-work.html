@@ -177,14 +177,68 @@
   ]
 }
 </script>
+<style>
+/* Portfolio design polish: consistent editorial navigation and actionable controls. */
+body:is(.homepage,.product-archive) .portfolio-action {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;box-sizing:border-box;border:1px solid var(--line);border-radius:var(--ajd-radius-control);corner-shape:squircle;padding:10px 15px;color:inherit;text-decoration:none;font:600 10px/1.4 var(--sans);letter-spacing:.7px;transition:background-color var(--ajd-fast) ease,color var(--ajd-fast) ease,border-color var(--ajd-fast) ease}
+body:is(.homepage,.product-archive) .portfolio-action:hover {background:#BC9973;border-color:#BC9973;color:#211C19}
+body:is(.homepage,.product-archive) .portfolio-action:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+body:is(.homepage,.product-archive) .portfolio-action-primary {background:#34392C;border-color:#34392C;color:#F5F0E7}
+body:is(.homepage,.product-archive) .photo-frame:has(img:focus-visible) {outline:2px solid #BC9973;outline-offset:3px}
+body:is(.homepage,.product-archive) .photo-frame:has(img:focus:not(:focus-visible)) {outline:none}
+@media(prefers-reduced-motion:reduce){body:is(.homepage,.product-archive) .portfolio-action {transition:none}}
+
+body.product-archive .archive-intro {padding-block:clamp(48px,6.5vw,82px) 24px}
+body.product-archive .archive-intro h1 {font-size:clamp(46px,6vw,78px)}
+body.product-archive .archive-intro-actions {display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+body.product-archive .archive-collection-index {padding:0 6.2vw 22px}
+body.product-archive .archive-collection-index>div {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+body.product-archive .archive-collection-index a {display:flex;align-items:center;gap:9px;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--ajd-radius-control);corner-shape:squircle;box-sizing:border-box;color:var(--ink);text-decoration:none;background:var(--ajd-gradient-sand);transition:background-color var(--ajd-fast) ease,border-color var(--ajd-fast) ease}
+body.product-archive .archive-collection-index a>span {font-size:10px;color:var(--accent);flex:none}
+body.product-archive .archive-collection-index a>strong {font:500 12px/1.35 var(--sans);flex:1;min-width:0}
+body.product-archive .archive-collection-index a:hover {border-color:#A98C6B;background:#E9E0D2}
+body.product-archive .archive-gallery {padding-block:10px clamp(32px,5vw,65px)}
+body.product-archive .archive-collection {padding:24px 0 28px;scroll-margin-top:95px}
+body.product-archive .archive-heading {align-items:flex-end;gap:14px;margin-bottom:12px}
+body.product-archive .archive-heading h2 {font-size:clamp(23px,2.8vw,34px);line-height:1.2;letter-spacing:-.025em}
+body.product-archive .archive-heading span {flex-shrink:0;font-size:10px;letter-spacing:.8px}
+body.product-archive .archive-collection .archive-grid {padding:12px;gap:12px;background:var(--ajd-gradient-panel);border:1px solid #59604F;border-radius:var(--ajd-radius-card);corner-shape:squircle;scroll-padding-inline:12px;scrollbar-color:#A6AD98 transparent}
+body.product-archive .archive-grid>.photo-frame {padding:0;border:1px solid #747C62;box-shadow:none;overflow:hidden;background:#292E25;border-radius:var(--ajd-radius-frame);corner-shape:squircle}
+body.product-archive .archive-grid>.photo-frame img {display:block;height:auto;max-height:680px;width:100%;object-fit:contain;background:#292E25}
+body.product-archive .archive-gallery-controls[hidden],body.product-archive .archive-scroll-controls[hidden]{display:none!important}
+body.product-archive .archive-gallery-controls {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
+body.product-archive .archive-gallery-hint {font-size:11px;color:var(--muted)}
+body.product-archive .archive-scroll-controls {display:flex;align-items:center;gap:8px}
+body.product-archive .archive-scroll-controls button {width:44px;height:44px;border:1px solid var(--line);background:#F5F0E7;color:#34392C;border-radius:var(--ajd-radius-control);corner-shape:squircle;font:400 24px/1 var(--sans);cursor:pointer}
+body.product-archive .archive-scroll-controls button:hover:not(:disabled) {background:#E9E0D2;border-color:#A98C6B}
+body.product-archive .archive-scroll-controls button:disabled {opacity:.35;cursor:default}
+body.product-archive .archive-scroll-position {font:500 11px/1.3 var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted)}
+body.product-archive .archive-contact-cta {display:flex;align-items:center;justify-content:space-between;gap:24px;margin:0 6.2vw clamp(32px,5vw,66px);padding:clamp(22px,4vw,44px);background:var(--ajd-gradient-sand);border:1px solid var(--line);border-radius:var(--ajd-radius-card);corner-shape:squircle}
+body.product-archive .archive-contact-cta h2 {font:400 clamp(28px,4vw,46px)/1.14 var(--sans);letter-spacing:-.04em;margin:8px 0 12px}
+body.product-archive .archive-contact-cta h2 em {font-family:var(--serif)}
+body.product-archive .archive-contact-cta p:not(.eyebrow) {font-size:13px;line-height:1.6;color:var(--muted);max-width:480px}
+body.product-archive .archive-cta-actions {display:flex;flex-direction:column;align-items:stretch;gap:8px;flex-shrink:0}
+@media(max-width:700px){
+ body.product-archive .archive-collection-index>div {grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.product-archive .archive-collection-index a {padding:8px 9px}
+ body.product-archive .archive-collection-index a>strong {font-size:11px}
+ body.product-archive .archive-collection {padding-block:20px 22px}
+ body.product-archive .archive-heading {align-items:flex-start;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+ body.product-archive .archive-heading span {font-size:9px}
+ body.product-archive .archive-collection .archive-grid {padding:8px;gap:8px;scroll-padding-inline:8px}
+ body.product-archive .archive-grid .photo-frame {flex-basis:76vw;max-width:360px}
+ body.product-archive .archive-grid>.photo-frame img {max-height:520px}
+ body.product-archive .archive-contact-cta {flex-direction:column;align-items:stretch}
+}
+@media(prefers-reduced-motion:reduce){body.product-archive .archive-collection-index a {transition:none}}
+</style>
 </head>
 <body class="product-archive">
   <a class="ajd-skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
-    <a class="wordmark brand-lockup" href="index.html#top" aria-label="AJD Studio home"><img src="logo.svg?v=5" width="120" height="80" alt=""><span>AJD STUDIO</span></a>
+    <a class="wordmark brand-lockup" href="index.html#top" aria-label="AJD Studio home"><img src="logo-olive.svg?v=1" width="120" height="80" alt=""><span>AJD STUDIO</span></a>
     <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
     <nav class="nav" aria-label="Main navigation">
-      <a href="index.html#work">Selected work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a>
+      <a href="index.html#work">MY WORKS</a><a href="index.html#about">ABOUT</a><a href="collaborations/index.html">COLLABORATIONS</a><a href="index.html#contact">CONTACT</a>
     </nav>
   </header>
   <main id="main-content" tabindex="-1">
@@ -192,29 +246,27 @@
       <p class="eyebrow">THE PORTFOLIO / PRODUCT</p>
       <h1>Product <em>work.</em></h1>
       <p>A closer look at selected product shoots, with an emphasis on form, material and the details that make each product distinct.</p>
-      <a class="text-link archive-back" href="index.html#work">↖ BACK TO SELECTED WORK</a>
+      <div class="archive-intro-actions"><a class="portfolio-action" href="index.html#work">↖ BACK TO SELECTED WORK</a><a class="portfolio-action portfolio-action-primary" href="index.html?service=Product%20photography#contact">DISCUSS A PRODUCT SHOOT <span aria-hidden="true">↗</span></a></div>
     </section>
-    <section class="archive-gallery" aria-label="Product photography collections">
-      <article class="archive-collection">
-        <div class="archive-heading"><h2>Keychron Q11 Ultra</h2><span>COLLECTION 01 / 03 IMAGES</span></div>
-        <div class="archive-grid" tabindex="0" role="region" aria-label="Scroll through Keychron Q11 Ultra photographs">
+    <nav class="archive-collection-index" aria-label="Jump to product collection"><p class="eyebrow">04 COLLECTIONS / 18 PHOTOGRAPHS</p><div><a href="#keychron-q11-ultra"><span>01</span><strong>Keychron Q11 Ultra</strong><span aria-hidden="true">↘</span></a><a href="#keychron-g3"><span>02</span><strong>Keychron G3</strong><span aria-hidden="true">↘</span></a><a href="#nuphy-node-75"><span>03</span><strong>NuPhy Node 75</strong><span aria-hidden="true">↘</span></a><a href="#chilkey-nd104"><span>04</span><strong>Chilkey ND104</strong><span aria-hidden="true">↘</span></a></div></nav><section class="archive-gallery" aria-label="Product photography collections">
+      <article class="archive-collection" id="keychron-q11-ultra" aria-labelledby="keychron-q11-ultra-title">
+        <div class="archive-heading"><h2 id="keychron-q11-ultra-title">Keychron Q11 Ultra</h2><span>COLLECTION 01 / 03 IMAGES</span></div>
+        <div class="archive-grid" id="keychron-q11-ultra-gallery" tabindex="0" role="region" aria-label="Scroll through Keychron Q11 Ultra photographs">
           <div class="photo-frame"><img src="images/products/group-01/1-thumb.webp" alt="Keychron Q11 Ultra product photograph, first view" loading="lazy" tabindex="0" decoding="async" data-full="images/products/group-01/1.JPG" data-screen="images/products/group-01/1-screen.webp" srcset="images/products/group-01/1-small.webp 540w, images/products/group-01/1-thumb.webp 1050w" sizes="(max-width: 700px) 82vw, 34vw"></div>
           <div class="photo-frame"><img src="images/products/group-01/2-thumb.webp" alt="Keychron Q11 Ultra product photograph, second view" loading="lazy" tabindex="0" decoding="async" data-full="images/products/group-01/2.JPG" data-screen="images/products/group-01/2-screen.webp" srcset="images/products/group-01/2-small.webp 540w, images/products/group-01/2-thumb.webp 1050w" sizes="(max-width: 700px) 82vw, 34vw"></div>
           <div class="photo-frame"><img src="images/products/group-01/8-thumb.webp" alt="Keychron Q11 Ultra product photograph, third view" loading="lazy" tabindex="0" decoding="async" data-full="images/products/group-01/8.JPG" data-screen="images/products/group-01/8-screen.webp" srcset="images/products/group-01/8-small.webp 540w, images/products/group-01/8-thumb.webp 1050w" sizes="(max-width: 700px) 82vw, 34vw"></div>
-        </div>
-      </article>
-      <article class="archive-collection">
-        <div class="archive-heading"><h2>Keychron G3</h2><span>COLLECTION 02 / 04 IMAGES</span></div>
-        <div class="archive-grid archive-grid-four" tabindex="0" role="region" aria-label="Scroll through Keychron G3 photographs">
+        </div><div class="archive-gallery-controls" hidden><span class="archive-gallery-hint">Select a photograph to view larger.</span><div class="archive-scroll-controls"><button type="button" data-scroll="-1" aria-label="Scroll to previous Keychron Q11 Ultra photographs" aria-controls="keychron-q11-ultra-gallery">‹</button><span class="archive-scroll-position" aria-hidden="true">01 / 03</span><button type="button" data-scroll="1" aria-label="Scroll to next Keychron Q11 Ultra photographs" aria-controls="keychron-q11-ultra-gallery">›</button></div></div></article>
+      <article class="archive-collection" id="keychron-g3" aria-labelledby="keychron-g3-title">
+        <div class="archive-heading"><h2 id="keychron-g3-title">Keychron G3</h2><span>COLLECTION 02 / 04 IMAGES</span></div>
+        <div class="archive-grid archive-grid-four" id="keychron-g3-gallery" tabindex="0" role="region" aria-label="Scroll through Keychron G3 photographs">
           <div class="photo-frame"><img src="images/products/group-02/IMG_4426-thumb.webp" alt="Keychron G3 product photograph, first view" loading="lazy" tabindex="0" decoding="async" data-full="images/products/group-02/IMG_4426.JPG" data-screen="images/products/group-02/IMG_4426-screen.webp" srcset="images/products/group-02/IMG_4426-small.webp 540w, images/products/group-02/IMG_4426-thumb.webp 1050w" sizes="(max-width: 700px) 82vw, 34vw"></div>
           <div class="photo-frame"><img src="images/products/group-02/IMG_4427-thumb.webp" alt="Keychron G3 product photograph, second view" loading="lazy" tabindex="0" decoding="async" data-full="images/products/group-02/IMG_4427.JPG" data-screen="images/products/group-02/IMG_4427-screen.webp" srcset="images/products/group-02/IMG_4427-small.webp 540w, images/products/group-02/IMG_4427-thumb.webp 1050w" sizes="(max-width: 700px) 82vw, 34vw"></div>
           <div class="photo-frame"><img src="images/products/group-02/IMG_4439-thumb.webp" alt="Keychron G3 product photograph, third view" loading="lazy" tabindex="0" decoding="async" data-full="images/products/group-02/IMG_4439.JPG" data-screen="images/products/group-02/IMG_4439-screen.webp" srcset="images/products/group-02/IMG_4439-small.webp 540w, images/products/group-02/IMG_4439-thumb.webp 1050w" sizes="(max-width: 700px) 82vw, 34vw"></div>
           <div class="photo-frame"><img src="images/products/group-02/IMG_4440-thumb.webp" alt="Keychron G3 product photograph, fourth view" loading="lazy" tabindex="0" decoding="async" data-full="images/products/group-02/IMG_4440.JPG" data-screen="images/products/group-02/IMG_4440-screen.webp" srcset="images/products/group-02/IMG_4440-small.webp 720w, images/products/group-02/IMG_4440-thumb.webp 1400w" sizes="(max-width: 700px) 82vw, 34vw"></div>
-        </div>
-      </article>
-      <article class="archive-collection">
-        <div class="archive-heading"><div><h2>NuPhy Node 75</h2><p class="archive-subheading">Featuring LeleLab Ocean Blue Low Profile Keycaps</p></div><span>COLLECTION 03 / 08 IMAGES</span></div>
-        <div class="archive-grid" tabindex="0" role="region" aria-label="Scroll through NuPhy Node 75 photographs">
+        </div><div class="archive-gallery-controls" hidden><span class="archive-gallery-hint">Select a photograph to view larger.</span><div class="archive-scroll-controls"><button type="button" data-scroll="-1" aria-label="Scroll to previous Keychron G3 photographs" aria-controls="keychron-g3-gallery">‹</button><span class="archive-scroll-position" aria-hidden="true">01 / 04</span><button type="button" data-scroll="1" aria-label="Scroll to next Keychron G3 photographs" aria-controls="keychron-g3-gallery">›</button></div></div></article>
+      <article class="archive-collection" id="nuphy-node-75" aria-labelledby="nuphy-node-75-title">
+        <div class="archive-heading"><div><h2 id="nuphy-node-75-title">NuPhy Node 75</h2><p class="archive-subheading">Featuring LeleLab Ocean Blue Low Profile Keycaps</p></div><span>COLLECTION 03 / 08 IMAGES</span></div>
+        <div class="archive-grid" id="nuphy-node-75-gallery" tabindex="0" role="region" aria-label="Scroll through NuPhy Node 75 photographs">
           <div class="photo-frame"><img src="images/products/group-03/DSC07444-thumb.webp" alt="NuPhy Node 75 featuring LeleLab Ocean Blue Low Profile Keycaps photograph, first view" loading="lazy" tabindex="0" decoding="async" data-full="images/products/group-03/DSC07444.JPG" data-screen="images/products/group-03/DSC07444-screen.webp" srcset="images/products/group-03/DSC07444-small.webp 540w, images/products/group-03/DSC07444-thumb.webp 1050w" sizes="(max-width: 700px) 82vw, 34vw"></div>
           <div class="photo-frame"><img src="images/products/group-03/DSC07445-thumb.webp" alt="NuPhy Node 75 featuring LeleLab Ocean Blue Low Profile Keycaps photograph, second view" loading="lazy" tabindex="0" decoding="async" data-full="images/products/group-03/DSC07445.JPG" data-screen="images/products/group-03/DSC07445-screen.webp" srcset="images/products/group-03/DSC07445-small.webp 540w, images/products/group-03/DSC07445-thumb.webp 1049w" sizes="(max-width: 700px) 82vw, 34vw"></div>
           <div class="photo-frame"><img src="images/products/group-03/DSC07448-thumb.webp" alt="NuPhy Node 75 featuring LeleLab Ocean Blue Low Profile Keycaps photograph, third view" loading="lazy" tabindex="0" decoding="async" data-full="images/products/group-03/DSC07448.JPG" data-screen="images/products/group-03/DSC07448-screen.webp" srcset="images/products/group-03/DSC07448-small.webp 540w, images/products/group-03/DSC07448-thumb.webp 1050w" sizes="(max-width: 700px) 82vw, 34vw"></div>
@@ -223,17 +275,16 @@
           <div class="photo-frame"><img src="images/products/group-03/DSC07453-thumb.webp" alt="NuPhy Node 75 featuring LeleLab Ocean Blue Low Profile Keycaps photograph, sixth view" loading="lazy" tabindex="0" decoding="async" data-full="images/products/group-03/DSC07453.JPG" data-screen="images/products/group-03/DSC07453-screen.webp" srcset="images/products/group-03/DSC07453-small.webp 540w, images/products/group-03/DSC07453-thumb.webp 1049w" sizes="(max-width: 700px) 82vw, 34vw"></div>
           <div class="photo-frame"><img src="images/products/group-03/DSC07454-thumb.webp" alt="NuPhy Node 75 featuring LeleLab Ocean Blue Low Profile Keycaps photograph, seventh view" loading="lazy" tabindex="0" decoding="async" data-full="images/products/group-03/DSC07454.JPG" data-screen="images/products/group-03/DSC07454-screen.webp" srcset="images/products/group-03/DSC07454-small.webp 540w, images/products/group-03/DSC07454-thumb.webp 1050w" sizes="(max-width: 700px) 82vw, 34vw"></div>
           <div class="photo-frame"><img src="images/products/group-03/DSC07455-thumb.webp" alt="NuPhy Node 75 featuring LeleLab Ocean Blue Low Profile Keycaps photograph, eighth view" loading="lazy" tabindex="0" decoding="async" data-full="images/products/group-03/DSC07455.JPG" data-screen="images/products/group-03/DSC07455-screen.webp" srcset="images/products/group-03/DSC07455-small.webp 540w, images/products/group-03/DSC07455-thumb.webp 1050w" sizes="(max-width: 700px) 82vw, 34vw"></div>
-        </div>
-      </article>
-      <article class="archive-collection">
-        <div class="archive-heading"><h2>Chilkey ND104</h2><span>COLLECTION 04 / 03 IMAGES</span></div>
-        <div class="archive-grid" tabindex="0" role="region" aria-label="Scroll through Chilkey ND104 photographs">
+        </div><div class="archive-gallery-controls" hidden><span class="archive-gallery-hint">Select a photograph to view larger.</span><div class="archive-scroll-controls"><button type="button" data-scroll="-1" aria-label="Scroll to previous NuPhy Node 75 photographs" aria-controls="nuphy-node-75-gallery">‹</button><span class="archive-scroll-position" aria-hidden="true">01 / 08</span><button type="button" data-scroll="1" aria-label="Scroll to next NuPhy Node 75 photographs" aria-controls="nuphy-node-75-gallery">›</button></div></div></article>
+      <article class="archive-collection" id="chilkey-nd104" aria-labelledby="chilkey-nd104-title">
+        <div class="archive-heading"><h2 id="chilkey-nd104-title">Chilkey ND104</h2><span>COLLECTION 04 / 03 IMAGES</span></div>
+        <div class="archive-grid" id="chilkey-nd104-gallery" tabindex="0" role="region" aria-label="Scroll through Chilkey ND104 photographs">
           <div class="photo-frame"><img src="images/products/group-04/DSC07793-thumb.webp" alt="Chilkey ND104 product photograph, first view" loading="lazy" tabindex="0" decoding="async" data-full="images/products/group-04/DSC07793.JPG" data-screen="images/products/group-04/DSC07793-screen.webp" srcset="images/products/group-04/DSC07793-small.webp 540w, images/products/group-04/DSC07793-thumb.webp 1050w" sizes="(max-width: 700px) 82vw, 34vw"></div>
           <div class="photo-frame"><img src="images/products/group-04/DSC07821-thumb.webp" alt="Chilkey ND104 product photograph, second view" loading="lazy" tabindex="0" decoding="async" data-full="images/products/group-04/DSC07821.JPG" data-screen="images/products/group-04/DSC07821-screen.webp" srcset="images/products/group-04/DSC07821-small.webp 540w, images/products/group-04/DSC07821-thumb.webp 1050w" sizes="(max-width: 700px) 82vw, 34vw"></div>
           <div class="photo-frame"><img src="images/products/group-04/DSC07827-thumb.webp" alt="Chilkey ND104 product photograph, third view" loading="lazy" tabindex="0" decoding="async" data-full="images/products/group-04/DSC07827.JPG" data-screen="images/products/group-04/DSC07827-screen.webp" srcset="images/products/group-04/DSC07827-small.webp 540w, images/products/group-04/DSC07827-thumb.webp 1050w" sizes="(max-width: 700px) 82vw, 34vw"></div>
-        </div>
-      </article>
+        </div><div class="archive-gallery-controls" hidden><span class="archive-gallery-hint">Select a photograph to view larger.</span><div class="archive-scroll-controls"><button type="button" data-scroll="-1" aria-label="Scroll to previous Chilkey ND104 photographs" aria-controls="chilkey-nd104-gallery">‹</button><span class="archive-scroll-position" aria-hidden="true">01 / 03</span><button type="button" data-scroll="1" aria-label="Scroll to next Chilkey ND104 photographs" aria-controls="chilkey-nd104-gallery">›</button></div></div></article>
     </section>
+    <section class="archive-contact-cta" aria-labelledby="archive-contact-title"><div><p class="eyebrow">LET’S CREATE SOMETHING TOGETHER</p><h2 id="archive-contact-title">Bring your product <em>into focus.</em></h2><p>Thoughtfully crafted product imagery for your next launch, online store or brand campaign.</p></div><div class="archive-cta-actions"><a class="portfolio-action portfolio-action-primary" href="index.html?service=Product%20photography#contact">DISCUSS A PRODUCT SHOOT ↗</a><a class="portfolio-action" href="collaborations/index.html">EXPLORE COLLABORATIONS ↗</a></div></section>
   </main>
   <dialog class="image-lightbox" aria-label="Expanded product photograph">
     <button class="lightbox-close" type="button" aria-label="Close enlarged image">×</button>
@@ -243,7 +294,7 @@
     <div class="lightbox-thumbnails" aria-label="Choose a photograph" hidden></div>
     <p class="lightbox-counter" aria-live="polite"></p>
   </dialog>
-  <footer class="footer"><a class="wordmark brand-lockup" href="index.html#top" aria-label="AJD Studio home"><img src="logo.svg?v=5" width="120" height="80" alt=""><span>AJD STUDIO</span></a><p>PHOTOGRAPHY · VISUAL STORYTELLING <a class="footer-social" href="https://www.instagram.com/ajd.techspace/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a></p><p>BASED IN WAGGA WAGGA, NSW 2650, AUSTRALIA<br>Est. 2024</p></footer>
+  <footer class="footer"><a class="wordmark brand-lockup" href="index.html#top" aria-label="AJD Studio home"><img src="logo-olive.svg?v=1" width="120" height="80" alt=""><span>AJD STUDIO</span></a><p>PHOTOGRAPHY · VISUAL STORYTELLING <a class="footer-social" href="https://www.instagram.com/ajd.techspace/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a></p><p>BASED IN WAGGA WAGGA, NSW 2650, AUSTRALIA<br>Est. 2024</p></footer>
   <script src="studio-refinements.js?v=20261204-6"></script>
   <script>
     (() => {
@@ -258,5 +309,45 @@
       });
     })();
   </script>
+<script>
+(() => {
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ function scrollState(positions,left,max){
+   const x=Math.max(0,Math.min(max,left)),epsilon=3;
+   let index=0;for(let i=0;i<positions.length;i++){if(positions[i]<=x+epsilon)index=i}
+   return {index,atStart:x<=epsilon,atEnd:x>=max-epsilon};
+ }
+ document.querySelectorAll('.archive-collection').forEach(collection=>{
+   const grid=collection.querySelector('.archive-grid'),controls=collection.querySelector('.archive-gallery-controls'),scrollControls=controls?.querySelector('.archive-scroll-controls');
+   if(!grid||!scrollControls)return;
+   const frames=[...grid.querySelectorAll('.photo-frame')],prev=controls.querySelector('[data-scroll="-1"]'),next=controls.querySelector('[data-scroll="1"]'),position=controls.querySelector('.archive-scroll-position');
+   let pending=0,positions=[],max=0;
+   function measure(){
+     const start=frames[0]?.offsetLeft||0;positions=frames.map(frame=>frame.offsetLeft-start);max=Math.max(0,grid.scrollWidth-grid.clientWidth);
+   }
+   function render(){
+     pending=0;measure();const state=scrollState(positions,grid.scrollLeft,max);
+     controls.hidden=false;scrollControls.hidden=max<=3;
+     prev.disabled=state.atStart;next.disabled=state.atEnd;
+     const index=state.atEnd&&max>3?frames.length-1:state.index;
+     position.textContent=String(index+1).padStart(2,'0')+' / '+String(frames.length).padStart(2,'0');
+   }
+   const schedule=()=>{if(!pending)pending=requestAnimationFrame(render)};
+   function move(direction){
+     measure();const state=scrollState(positions,grid.scrollLeft,max);
+     const x=direction>0?positions.find(p=>p>grid.scrollLeft+3):[...positions].reverse().find(p=>p<grid.scrollLeft-3);
+     const target=x??(direction>0?max:0);
+     grid.scrollTo({left:Math.max(0,Math.min(max,target)),behavior:reduced.matches?'auto':'smooth'});
+   }
+   prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
+   grid.addEventListener('scroll',schedule,{passive:true});
+   grid.addEventListener('keydown',event=>{if(event.target!==grid)return;if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();move(event.key==='ArrowRight'?1:-1)}});
+   window.addEventListener('resize',schedule,{passive:true});
+   if('ResizeObserver'in window){const observer=new ResizeObserver(schedule);observer.observe(grid);frames.forEach(frame=>observer.observe(frame))}
+   grid.querySelectorAll('img').forEach(img=>img.addEventListener('load',schedule));
+   render();
+ });
+})();
+</script>
 </body>
 </html>
