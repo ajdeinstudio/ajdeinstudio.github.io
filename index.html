@@ -546,7 +546,6 @@ body.homepage #work .project-meta {border:0;box-shadow:none;background:transpare
 /* Native horizontal browsing on mobile and coarse-pointer touch devices. */
 @media (max-width: 700px), (hover: none) and (pointer: coarse) {
   body.homepage #featured-brands .featured-brands-viewport {overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;scroll-padding-inline:6vw;scrollbar-width:thin}
-  body.homepage #featured-brands .featured-brands-track {transform:none!important;will-change:auto}
   body.homepage #featured-brands .featured-brands-list {box-sizing:border-box;justify-content:flex-start;gap:32px;padding:8px 6vw 12px}
   body.homepage #featured-brands .featured-brands-list a {display:inline-flex;align-items:center;min-height:44px}
 }
@@ -995,8 +994,11 @@ body.homepage #work .project-meta {border:0;box-shadow:none;background:transpare
       let touching = false, scrollIdle = 0, nativeOffset = 0, lastScroll = 0;
       const setNativeScroll = position => {
         nativeOffset = position;
-        viewport.scrollLeft = position;
-        lastScroll = viewport.scrollLeft;
+        const pixel = Math.round(position);
+        if (lastScroll !== pixel) {
+          viewport.scrollLeft = pixel;
+          lastScroll = viewport.scrollLeft;
+        }
       };
       const measure = () => {
         const next = original.getBoundingClientRect().width;
@@ -1016,6 +1018,8 @@ body.homepage #work .project-meta {border:0;box-shadow:none;background:transpare
             const phase = (nativeOffset % width + width) % width;
             const next = phase + width / 48 * dt;
             setNativeScroll(width + next % width);
+            // Native scrolling can round to whole pixels. Paint the fraction between them.
+            track.style.transform = 'translate3d(' + (lastScroll - nativeOffset) + 'px,0,0)';
           }
           frame = requestAnimationFrame(tick);
           return;
@@ -1053,7 +1057,13 @@ body.homepage #work .project-meta {border:0;box-shadow:none;background:transpare
         frame = requestAnimationFrame(tick);
       };
       const sync = () => {
-        if (!shouldRun()) { if (frame) cancelAnimationFrame(frame); frame = 0; last = 0; return; }
+        if (!shouldRun()) {
+          if (frame) cancelAnimationFrame(frame);
+          if (nativeScroll.matches) track.style.transform = '';
+          frame = 0;
+          last = 0;
+          return;
+        }
         if (!frame) frame = requestAnimationFrame(tick);
       };
       const waitForScrollIdle = () => {
@@ -1089,6 +1099,7 @@ body.homepage #work .project-meta {border:0;box-shadow:none;background:transpare
         clearTimeout(scrollIdle);
         scrollIdle = 0;
         track.style.transform = '';
+        lastScroll = viewport.scrollLeft;
         setNativeScroll(0);
         measure();
         sync();
