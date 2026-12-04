@@ -56,7 +56,9 @@
     .motion-provider{position:absolute;bottom:18px;color:#AFA092;font-size:9px}
     /* Instagram uses a portrait media panel plus its profile and action rows.
        Size the embed to its own card width, not the entire browser viewport. */
-    .motion-player iframe{display:block;border:0;width:100%;height:530px;height:calc(125cqw + 190px);background:var(--paper)}
+    .motion-player iframe{display:block;border:0;width:100%;height:530px;height:calc(125cqw + 190px);background:#211C19;color-scheme:dark}
+    body.homepage #motion .motion-player:has(iframe){color-scheme:dark;background:#211C19;border-color:#67574B}
+    body.homepage #motion .motion-player iframe{background:#211C19;color-scheme:dark}
     .motion-link{display:inline-block;margin-top:14px}
     .motion-disclosure{font-size:11px;line-height:1.7;color:var(--muted);margin-top:20px}
     @media(max-width:700px){.motion-grid{grid-template-columns:1fr;gap:28px;max-width:420px;margin:0 auto}.motion-load{aspect-ratio:9/16}}
@@ -689,6 +691,7 @@ html {scroll-padding-top:100px}
         const iframe = document.createElement('iframe');
         iframe.src = 'https://www.instagram.com/reel/' + id + '/embed/';
         iframe.title = 'Instagram Reel ' + id;
+        iframe.style.colorScheme = 'dark';
         iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
         iframe.allowFullscreen = true;
         iframe.referrerPolicy = 'strict-origin-when-cross-origin';
