@@ -90,3 +90,27 @@ body.product-archive .archive-grid>.photo-frame img {border-radius:inherit;corne
 @media(prefers-reduced-motion:reduce) {
  body:is(.homepage,.product-archive,.collaboration-page) :is(.site-header,.collab-header) {transition:none}
 }
+
+/* Mobile audit: preserve price typography, keep controls in their bounds,
+   and allow navigation to scroll in short landscape viewports. */
+body.collaboration-page #deliverables :is(.cb-start-total,.cb-total-row) output .cb-animated-price {
+ display:inline;font:inherit;letter-spacing:inherit;color:inherit;margin:0;
+}
+body.collaboration-page #deliverables :is(.cb-start-total,.cb-total-row) {min-width:0;flex-wrap:wrap;gap:4px 12px}
+body.collaboration-page #deliverables :is(.cb-start-total,.cb-total-row) output {max-width:100%}
+body.collaboration-page #deliverables :is(.cb-start-total,.cb-total-row) output .cb-animated-price {white-space:normal;overflow-wrap:anywhere}
+@media(max-width:700px){
+ body:is(.homepage,.product-archive,.collaboration-page) :is(.site-header,.collab-header) nav.ajd-mobile-menu {
+  max-height:calc(100vh - var(--ajd-nav-height) - 24px);max-height:calc(100dvh - var(--ajd-nav-height) - 24px);overflow-y:auto;overscroll-behavior:contain
+ }
+ body.homepage .services .service-row {grid-template-columns:24px minmax(0,1fr) 32px}
+ body.collaboration-page.cb-floating-visible .ajd-back-top {bottom:calc(max(100px,var(--cb-floating-clearance,100px)) + env(safe-area-inset-bottom))}
+ body.collaboration-page #deliverables .cb-qty input {font-size:16px}
+}
+@media(max-width:375px){
+ body.collaboration-page .cb-floating {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}
+ body.collaboration-page .cb-floating-price>strong {font-size:clamp(16px,4.7vw,20px)}
+ body.collaboration-page .cb-floating>a {grid-column:1/-1;min-height:44px}
+ body.collaboration-page .cb-floating-base>span {font-size:9px}
+ body.collaboration-page .cb-floating-base>strong {font-size:13px}
+}

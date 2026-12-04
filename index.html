@@ -105,7 +105,7 @@
     @media(max-width:700px){
       .motion-grid{display:flex;overflow-x:auto;scroll-snap-type:x proximity;max-width:none;gap:14px;padding:2px 2px 12px}
       .motion-card{flex:0 0 min(64vw,240px);scroll-snap-align:start}
-      .motion-card:has(iframe){flex-basis:min(100%,420px)}
+      .motion-card:has(iframe:not([hidden])){flex-basis:min(100%,420px)}
       @supports not (width:1cqw){.motion-player iframe{height:650px}}
       .motion-stats{gap:12px}
       .motion-link{letter-spacing:1px}
@@ -537,7 +537,7 @@ body.homepage #work .project-meta {border:0;box-shadow:none;background:transpare
   body.homepage #work .product-gallery .product-set-grid > .photo-frame:hover > img {transform:none}
 }
 </style>
-<link rel="stylesheet" href="visual-audit.css?v=20261204-1">
+<link rel="stylesheet" href="visual-audit.css?v=20261205-mobile">
 </head>
 <body class="homepage">
   <a class="ajd-skip-link" href="#top">Skip to content</a>

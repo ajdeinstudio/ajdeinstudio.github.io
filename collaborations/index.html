@@ -754,7 +754,7 @@ body.collaboration-page #packages .package-grid {grid-template-columns:repeat(2,
 /* Collaboration estimate builder — native form controls and lightweight live pricing. */
 .cb-start[hidden],.cb-summary[hidden],.cb-form-preview[hidden],.cb-extra-note[hidden],.cb-qty[hidden],#builder-quote[hidden],#builder-empty[hidden] {display:none!important}
 .cb-start {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;background:#E9E0D2;border:1px solid #CDBFAE;border-radius:var(--ajd-radius-panel,20px);padding:18px 20px;margin-bottom:18px;scroll-margin-top:110px}
-.cb-start label,.cb-start-total span {display:block;font-size:11px;font-weight:600;letter-spacing:.4px;color:#655E53;margin-bottom:7px}
+.cb-start label,.cb-start-total>span {display:block;font-size:11px;font-weight:600;letter-spacing:.4px;color:#655E53;margin-bottom:7px}
 .cb-start select {width:100%;min-width:0;border:1px solid #CDBFAE;border-radius:9px;background:#F5F0E7;color:#34392C;padding:11px;font:400 14px/1.4 var(--sans)}
 .cb-start-total {text-align:right}
 .cb-start-total output {font-size:clamp(24px,3vw,35px);color:#34392C;letter-spacing:-.04em;white-space:nowrap}
@@ -786,7 +786,7 @@ body.collaboration-page #packages .package-grid {grid-template-columns:repeat(2,
 .cb-breakdown>div {display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid #747C62;font-size:13px;line-height:1.5}
 .cb-breakdown dd {margin:0;white-space:nowrap;color:#F5F0E7;font-weight:600}
 .cb-total-row {border-top:1px solid #A5AB94;padding-top:18px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.cb-total-row span {font-size:14px;color:#E9E0D2}
+.cb-total-row>span {font-size:14px;color:#E9E0D2}
 .cb-total-row small {font-size:10px;color:#D3B592}
 .cb-total-row output {font:400 clamp(30px,4vw,46px)/1.15 var(--sans);letter-spacing:-.04em}
 .cb-disclaimer,#builder-quote,#builder-empty {font-size:12px;line-height:1.7;color:#E9E0D2;margin:12px 0}
@@ -1161,7 +1161,7 @@ body.collaboration-page .cb-floating.cb-floating-inactive {pointer-events:none}
   ]
 }
 </script>
-<link rel="stylesheet" href="../visual-audit.css?v=20261204-1">
+<link rel="stylesheet" href="../visual-audit.css?v=20261205-mobile">
 </head><body class="collaboration-page">
 <a class="ajd-skip-link" href="#main-content">Skip to content</a>
 <header class="collab-header"><div class="collab-header-identity"><a class="collab-brand" href="../" aria-label="AJD Studio home"><img src="../logo-olive.svg?v=1" alt="" width="120" height="80"><span>AJD STUDIO</span></a><span class="collab-page-identifier" aria-current="page">COLLABORATIONS</span></div><nav aria-label="Collaboration navigation"><a href="../#work">MY WORKS</a><a href="#standalone">COLLABORATE</a><a href="#enquiry">CONTACT</a></nav></header>
@@ -1377,11 +1377,12 @@ function createFloatingMotion({element,instant,read,onVisibility,onInteractive,b
  const floating=document.getElementById('builder-floating'),upgrade=document.getElementById('builder-upgrade'),storageNote=document.getElementById('builder-storage-note');
  let currentRecommendation=null,visibilityFrame=0,storageAvailable=true;
  const enquiry=document.getElementById('enquiry'),floatingReview=document.getElementById('builder-floating-review');
+ const measureFloating=()=>{if(!floating.hidden)document.body.style.setProperty('--cb-floating-clearance',Math.ceil(floating.offsetHeight+24)+'px')};
  const floatingMotion=createFloatingMotion({
    element:floating,
    instant:()=>priceMotion.matches||document.hidden,
    read:()=>{const style=getComputedStyle(floating);return {opacity:style.opacity,transform:style.transform}},
-   onVisibility:visible=>document.body.classList.toggle('cb-floating-visible',visible),
+   onVisibility:visible=>{document.body.classList.toggle('cb-floating-visible',visible);if(visible)measureFloating();else document.body.style.removeProperty('--cb-floating-clearance')},
    onInteractive:active=>{floating.inert=!active;floatingReview.tabIndex=active?0:-1;floating.classList.toggle('cb-floating-inactive',!active);if(active)floating.removeAttribute('aria-hidden');else floating.setAttribute('aria-hidden','true')},
    blurFocus:()=>{if(floating.contains(document.activeElement))document.getElementById('builder-summary-title').focus({preventScroll:true})}
  });
@@ -1534,10 +1535,10 @@ function createFloatingMotion({element,instant,read,onVisibility,onInteractive,b
  document.getElementById('builder-enquire').addEventListener('click',e=>{e.preventDefault();goStep('enquire')});
  document.getElementById('collab-form').addEventListener('reset',()=>{resetOptions();choose('',false)});
  window.addEventListener('pageshow',()=>{if(service.value!==base?.[0])choose(service.value,false);else scheduleFloating()});
- window.addEventListener('scroll',scheduleFloating,{passive:true});window.addEventListener('resize',scheduleFloating);window.visualViewport?.addEventListener('resize',scheduleFloating);
+ window.addEventListener('scroll',scheduleFloating,{passive:true});window.addEventListener('resize',()=>{scheduleFloating();measureFloating()});window.visualViewport?.addEventListener('resize',scheduleFloating);
  document.addEventListener('focusin',scheduleFloating);document.addEventListener('focusout',scheduleFloating);document.addEventListener('click',scheduleFloating);
  root.addEventListener('toggle',scheduleFloating,true);
- if('ResizeObserver'in window)new ResizeObserver(scheduleFloating).observe(root);
+ if('ResizeObserver'in window){new ResizeObserver(scheduleFloating).observe(root);new ResizeObserver(measureFloating).observe(floating)}
  floatingMotion.finish();start.hidden=false;summary.hidden=false;journey.hidden=false;journeyHelp.hidden=false;if(!restoreSelection())choose(service.value,false);
 })();
 </script>
