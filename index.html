@@ -221,6 +221,43 @@
     @media(max-width:700px){
       #motion.motion.section {padding-top:44px;padding-bottom:44px}
     }
+
+    /* Continuous, accessible selected-brands marquee */
+    #featured-brands {overflow:hidden}
+    #featured-brands .featured-brands-viewport {width:100%;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+    #featured-brands .featured-brands-track {display:flex;width:max-content;min-width:100%;align-items:center}
+    #featured-brands .featured-brands-list {
+      display:flex;flex:0 0 auto;flex-wrap:nowrap;align-items:center;justify-content:space-around;
+      min-width:100vw;width:max-content;gap:clamp(36px,5vw,90px);
+      padding:8px clamp(18px,2.5vw,45px);margin:0;
+    }
+    #featured-brands .featured-brands-list li {flex:0 0 auto;white-space:nowrap}
+    #featured-brands .featured-brands-list a {display:inline-block}
+    #featured-brands .featured-brands-copy {display:none}
+    #featured-brands.is-marquee .featured-brands-viewport {overflow:hidden}
+    #featured-brands.is-marquee .featured-brands-copy {display:flex}
+    #featured-brands.is-marquee .featured-brands-track {animation:ajd-brand-scroll 48s linear infinite;will-change:transform}
+    @keyframes ajd-brand-scroll {from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    #featured-brands.is-marquee.is-paused .featured-brands-track,
+    #featured-brands.is-marquee .featured-brands-viewport:focus-within .featured-brands-track {animation-play-state:paused}
+    @media(hover:hover){
+      #featured-brands.is-marquee .featured-brands-viewport:hover .featured-brands-track {animation-play-state:paused}
+    }
+    #featured-brands.is-marquee:has(.featured-brands-list:not(.featured-brands-copy) a:focus-visible) .featured-brands-viewport {overflow-x:auto}
+    #featured-brands.is-marquee:has(.featured-brands-list:not(.featured-brands-copy) a:focus-visible) .featured-brands-track {animation:none;transform:none}
+    #featured-brands.is-marquee:has(.featured-brands-list:not(.featured-brands-copy) a:focus-visible) .featured-brands-copy {display:none}
+    #featured-brands .featured-brands-pause {
+      display:inline-block;border:0;background:transparent;color:var(--muted);font:inherit;
+      font-size:9px;letter-spacing:.08em;margin:14px 0 0;padding:6px 10px;cursor:pointer;
+    }
+    #featured-brands .featured-brands-pause[hidden]{display:none}
+    #featured-brands .featured-brands-pause:hover{color:var(--accent)}
+    #featured-brands .featured-brands-pause:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    @media(prefers-reduced-motion:reduce){
+      #featured-brands.is-marquee .featured-brands-track {animation:none;transform:none;will-change:auto}
+      #featured-brands.is-marquee .featured-brands-copy,#featured-brands .featured-brands-pause{display:none}
+      #featured-brands.is-marquee .featured-brands-viewport{overflow-x:auto}
+    }
   </style>
 </head>
 <body class="homepage">
@@ -336,7 +373,9 @@
 
     <section class="featured-brands" id="featured-brands" aria-labelledby="featured-brands-title">
       <h2 class="eyebrow" id="featured-brands-title">SELECTED BRANDS IN MY WORK</h2>
-      <ul class="featured-brands-list">
+      <div class="featured-brands-viewport">
+        <div class="featured-brands-track">
+          <ul class="featured-brands-list">
         <li><a href="https://www.keychron.com/" target="_blank" rel="noopener noreferrer">Keychron</a></li>
         <li><a href="https://nuphy.com/" target="_blank" rel="noopener noreferrer">NuPhy</a></li>
         <li><a href="https://chilkey.com/" target="_blank" rel="noopener noreferrer">Chilkey</a></li>
@@ -345,6 +384,18 @@
         <li><a href="https://au.kfconcept.com/" target="_blank" rel="noopener noreferrer">K&amp;F Concept</a></li>
         <li><a href="https://en.nisioptics.com/" target="_blank" rel="noopener noreferrer">NiSi</a></li>
       </ul>
+          <ul class="featured-brands-list featured-brands-copy" aria-hidden="true">
+        <li><a tabindex="-1" href="https://www.keychron.com/" target="_blank" rel="noopener noreferrer">Keychron</a></li>
+        <li><a tabindex="-1" href="https://nuphy.com/" target="_blank" rel="noopener noreferrer">NuPhy</a></li>
+        <li><a tabindex="-1" href="https://chilkey.com/" target="_blank" rel="noopener noreferrer">Chilkey</a></li>
+        <li><a tabindex="-1" href="https://www.lelelab.store/" target="_blank" rel="noopener noreferrer">LeleLab</a></li>
+        <li><a tabindex="-1" href="https://alpakagear.com/" target="_blank" rel="noopener noreferrer">Alpaka</a></li>
+        <li><a tabindex="-1" href="https://au.kfconcept.com/" target="_blank" rel="noopener noreferrer">K&amp;F Concept</a></li>
+        <li><a tabindex="-1" href="https://en.nisioptics.com/" target="_blank" rel="noopener noreferrer">NiSi</a></li>
+      </ul>
+        </div>
+      </div>
+      <button class="featured-brands-pause" type="button" aria-pressed="false" hidden>Pause scrolling</button>
     </section>
 
     <section class="statement" id="about">
@@ -706,6 +757,25 @@
         if (!document.hidden && Date.now() - lastSuccess >= 3600000) update();
       });
       window.addEventListener('online', update);
+    })();
+  </script>
+  <script>
+    (() => {
+      const section = document.getElementById('featured-brands');
+      if (!section) return;
+      const pause = section.querySelector('.featured-brands-pause');
+      const viewport = section.querySelector('.featured-brands-viewport');
+      if (!pause || !viewport) return;
+      section.classList.add('is-marquee');
+      pause.hidden = false;
+      pause.addEventListener('click', () => {
+        const paused = section.classList.toggle('is-paused');
+        pause.setAttribute('aria-pressed', String(paused));
+        pause.textContent = paused ? 'Resume scrolling' : 'Pause scrolling';
+      });
+      viewport.addEventListener('focusout', event => {
+        if (!viewport.contains(event.relatedTarget)) viewport.scrollLeft = 0;
+      });
     })();
   </script>
 </body>
