@@ -240,16 +240,9 @@
     #featured-brands.is-marquee.is-keyboard .featured-brands-viewport {overflow-x:auto}
     #featured-brands.is-marquee.is-keyboard .featured-brands-track {transform:none!important;will-change:auto}
     #featured-brands.is-marquee.is-keyboard .featured-brands-copy {display:none}
-    #featured-brands .featured-brands-pause {
-      display:inline-block;border:0;background:transparent;color:var(--muted);font:inherit;
-      font-size:9px;letter-spacing:.08em;margin:14px 0 0;padding:6px 10px;cursor:pointer;
-    }
-    #featured-brands .featured-brands-pause[hidden]{display:none}
-    #featured-brands .featured-brands-pause:hover{color:var(--accent)}
-    #featured-brands .featured-brands-pause:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     @media(prefers-reduced-motion:reduce){
       #featured-brands.is-marquee .featured-brands-track {transform:none!important;will-change:auto}
-      #featured-brands.is-marquee .featured-brands-copy,#featured-brands .featured-brands-pause{display:none}
+      #featured-brands.is-marquee .featured-brands-copy{display:none}
       #featured-brands.is-marquee .featured-brands-viewport{overflow-x:auto}
     }
   </style>
@@ -389,7 +382,6 @@
       </ul>
         </div>
       </div>
-      <button class="featured-brands-pause" type="button" aria-pressed="false" hidden>Pause scrolling</button>
     </section>
 
     <section class="statement" id="about">
@@ -757,15 +749,14 @@
     (() => {
       const section = document.getElementById('featured-brands');
       if (!section) return;
-      const pause = section.querySelector('.featured-brands-pause');
       const viewport = section.querySelector('.featured-brands-viewport');
       const track = section.querySelector('.featured-brands-track');
       const original = track?.querySelector('.featured-brands-list:not(.featured-brands-copy)');
-      if (!pause || !viewport || !track || !original) return;
+      if (!viewport || !track || !original) return;
       const links = [...track.querySelectorAll('a')];
       const reduced = matchMedia('(prefers-reduced-motion: reduce)');
       let pointer = null, offset = 0, width = 0, rate = 1, last = 0, frame = 0;
-      let paused = false, keyboard = false, visible = true;
+      let keyboard = false, visible = true, heading = 1;
       const measure = () => {
         const next = original.getBoundingClientRect().width;
         if (next > 0) { if (width > 0) offset = offset / width * next; width = next; }
@@ -776,8 +767,8 @@
         if (!shouldRun()) { last = 0; return; }
         const dt = last ? Math.min((now - last) / 1000, .05) : 0;
         last = now;
-        let target = paused ? 0 : 1;
-        if (!paused && pointer) {
+        let target = 1;
+        if (pointer) {
           let distance = Infinity;
           for (const link of links) {
             const rect = link.getBoundingClientRect();
@@ -789,14 +780,19 @@
           const bounds = viewport.getBoundingClientRect();
           const relative = Math.max(-1, Math.min(1,
             (pointer.x - (bounds.left + bounds.width / 2)) / Math.max(1, bounds.width / 2)));
-          const side = Math.min(1, Math.abs(relative) * 2);
-          const direction = -Math.sign(relative) * side * side * (3 - 2 * side);
+          const position = Math.abs(relative);
+          if (position > .025) heading = -Math.sign(relative);
+          const side = Math.min(1, position * 2);
+          const directionSpeed = .12 + .88 * side * side * (3 - 2 * side);
           const t = Math.min(1, distance / 100);
           const proximity = .08 + .92 * t * t * (3 - 2 * t);
-          target = direction * proximity;
+          // The outer quarter ramps to 4x normal speed, overriding link
+          // proximity near the very edges so the strip can be browsed faster.
+          const edge = Math.max(0, Math.min(1, (position - .5) / .5));
+          const boost = edge * edge * (3 - 2 * edge);
+          target = heading * (directionSpeed * proximity * (1 - boost) + 4 * boost);
         }
         rate += (target - rate) * (1 - Math.exp(-dt / .24));
-        if (paused && Math.abs(rate) < .001) rate = 0;
         if (width > 0) {
           offset = ((offset + width / 48 * rate * dt) % width + width) % width;
           track.style.transform = 'translate3d(' + (-offset) + 'px,0,0)';
@@ -808,7 +804,6 @@
         if (!frame) frame = requestAnimationFrame(tick);
       };
       section.classList.add('is-marquee');
-      pause.hidden = false;
       measure();
       if ('ResizeObserver' in window) new ResizeObserver(measure).observe(original);
       else window.addEventListener('resize', measure);
@@ -821,12 +816,6 @@
       section.addEventListener('pointerleave', () => { pointer = null; });
       window.addEventListener('blur', () => { pointer = null; });
       window.addEventListener('scroll', () => { pointer = null; }, {passive:true});
-      pause.addEventListener('click', () => {
-        paused = !paused;
-        section.classList.toggle('is-paused', paused);
-        pause.setAttribute('aria-pressed', String(paused));
-        pause.textContent = paused ? 'Resume scrolling' : 'Pause scrolling';
-      });
       viewport.addEventListener('focusin', e => {
         if (!original.contains(e.target) || !e.target.matches(':focus-visible')) return;
         keyboard = true;
