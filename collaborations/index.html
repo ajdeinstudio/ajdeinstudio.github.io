@@ -262,7 +262,7 @@ body.collaboration-page .package::before {
   .collaboration-page .creator-statistics-heading {align-items:start;flex-direction:column;gap:12px;margin-bottom:20px}
   .collaboration-page .creator-statistics-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .collaboration-page .creator-stat-card {padding:18px 14px}
-  .collaboration-page .creator-stat-card[data-stat="reels"] {grid-column:1/-1}
+
   .collaboration-page .creator-stat-number {font-size:clamp(30px,8vw,46px)}
 }
 @media(max-width:360px){.collaboration-page .creator-statistics-grid{grid-template-columns:1fr}}
@@ -351,10 +351,10 @@ body.collaboration-page .package::before {
 .collaboration-page .creator-stat-card {padding:clamp(13px,1.8vw,22px)}
 .collaboration-page .creator-stat-number {font-size:clamp(27px,3.5vw,46px);margin:9px 0 5px}
 .collaboration-page .creator-statistics-grid {gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
-#account-statistics:not([hidden]) {margin-bottom:15px}
+#account-statistics {margin-bottom:0}
 #account-statistics .creator-stat-card {background:rgba(237,226,211,.085)}
 #account-statistics .account-statistics-note {margin-top:8px}
-.collaboration-page .creator-stat-card[data-stat="reels"] {grid-column:auto}
+
 @media(max-width:600px) {
  .collaboration-page .creator-statistics-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
  .collaboration-page .creator-stat-card {padding:10px 8px}
@@ -382,24 +382,18 @@ body.collaboration-page .package::before {
 <section class="creator-statistics" id="creator-statistics" aria-labelledby="creator-statistics-title">
   <div class="collab-wrap creator-statistics-inner">
     <div class="creator-statistics-heading">
-      <div><p class="eyebrow">AJD.TECHSPACE / INSTAGRAM</p><h2 id="creator-statistics-title">Content in numbers.</h2><p class="creator-statistics-copy">Instagram account performance and selected highlights from my portfolio.</p></div>
+      <div><p class="eyebrow">AJD.TECHSPACE / INSTAGRAM</p><h2 id="creator-statistics-title">Content in numbers.</h2><p class="creator-statistics-copy">Account-wide Instagram performance over the last 30 days.</p></div>
       <a class="text-link creator-statistics-profile" href="https://www.instagram.com/ajd.techspace/" target="_blank" rel="noopener noreferrer">VIEW INSTAGRAM PROFILE ↗</a>
     </div>
-    <div id="account-statistics" hidden>
+    <div id="account-statistics">
       <div class="creator-statistics-grid account-statistics-grid">
         <article class="creator-stat-card" data-account-stat="followers" hidden><p class="eyebrow">FOLLOWERS</p><p class="creator-stat-number"></p><p class="creator-stat-context">Current Instagram followers</p></article>
         <article class="creator-stat-card" data-account-stat="views" hidden><p class="eyebrow">TOTAL VIEWS</p><p class="creator-stat-number"></p><p class="creator-stat-context">Last 30 days</p></article>
         <article class="creator-stat-card" data-account-stat="engagements" hidden><p class="eyebrow">TOTAL ENGAGEMENTS</p><p class="creator-stat-number"></p><p class="creator-stat-context">Last 30 days · Content interactions</p></article>
         <article class="creator-stat-card" data-account-stat="reach" hidden><p class="eyebrow">TOTAL REACH</p><p class="creator-stat-number"></p><p class="creator-stat-context">Last 30 days · Unique accounts</p></article>
       </div>
-      <p class="creator-statistics-note account-statistics-note" role="status"></p>
+      <p class="creator-statistics-note account-statistics-note" role="status" aria-live="polite">Loading Instagram account statistics…</p>
     </div>
-    <div class="creator-statistics-grid" id="reel-statistics-grid" hidden>
-      <article class="creator-stat-card" data-stat="views" hidden><p class="eyebrow">SELECTED REEL VIEWS</p><p class="creator-stat-number"></p><p class="creator-stat-context"></p></article>
-      <article class="creator-stat-card" data-stat="likes" hidden><p class="eyebrow">SELECTED REEL LIKES</p><p class="creator-stat-number"></p><p class="creator-stat-context"></p></article>
-      <article class="creator-stat-card" data-stat="reels" hidden><p class="eyebrow">FEATURED REELS</p><p class="creator-stat-number"></p><p class="creator-stat-context">Reels with available performance data</p></article>
-    </div>
-    <p class="creator-statistics-note" id="reel-statistics-note" role="status" aria-live="polite">Loading selected Reel statistics…</p>
     <noscript><p class="creator-statistics-note">Visit the Instagram profile to explore recent content.</p></noscript>
   </div>
 </section>
@@ -516,64 +510,6 @@ body.collaboration-page .package::before {
     new ResizeObserver(update).observe(card);
     update();
   });
-})();
-</script><script>
-(() => {
-  const section = document.getElementById('creator-statistics');
-  if (!section) return;
-  const grid = document.getElementById('reel-statistics-grid');
-  const note = document.getElementById('reel-statistics-note');
-  if (!grid || !note) return;
-  const endpoint = 'https://ajd-instagram-api.ajdeinss.workers.dev/';
-  const featured = ['DV38dFoCen-','DShnGFKkhaz','DUQI7U2Ec1R'];
-  const format = new Intl.NumberFormat('en-AU');
-  const compact = new Intl.NumberFormat('en-AU',{notation:'compact',maximumFractionDigits:1});
-  let busy = false, lastSuccess = 0, lastLabel = '';
-  const valid = n => Number.isSafeInteger(n) && n >= 0;
-  function render(key,value,context) {
-    const card = grid.querySelector('[data-stat="'+key+'"]');
-    card.hidden = !valid(value);
-    const number = card.querySelector('.creator-stat-number');
-    number.textContent = card.hidden ? '' : (value < 1000 ? format.format(value) : compact.format(value));
-    if (!card.hidden) {number.title = format.format(value);number.setAttribute('aria-label',format.format(value));}
-    else {number.removeAttribute('title');number.removeAttribute('aria-label');}
-    card.querySelector('.creator-stat-context').textContent = context;
-  }
-  async function update() {
-    if (busy || document.hidden) return;
-    busy = true;
-    const controller = new AbortController();
-    const timeout = setTimeout(()=>controller.abort(),10000);
-    try {
-      const response = await fetch(endpoint,{credentials:'omit',cache:'no-cache',signal:controller.signal});
-      if (!response.ok) throw new Error('Instagram service unavailable');
-      const data = await response.json();
-      if (!data.connected || !Array.isArray(data.reels)) throw new Error('Unexpected Instagram response');
-      const reels = featured.map(id=>data.reels.find(r=>r.shortcode===id && r.found===true)).filter(Boolean);
-      const available = reels.filter(r=>valid(r.views)||valid(r.likes));
-      if (!available.length) throw new Error('No selected Reel metrics available');
-      for (const key of ['views','likes']) {
-        const values = reels.map(r=>r[key]).filter(valid);
-        const total = values.length ? values.reduce((sum,n)=>sum+n,0) : null;
-        render(key,total,'Combined across '+values.length+' of '+featured.length+' featured Reels');
-      }
-      render('reels',available.length,'Reels with available performance data');
-      grid.hidden = false;
-      const date = new Date(data.updated_at);
-      lastLabel = 'Selected Reel totals, not account-wide reach or unique viewers.';
-      if (data.updated_at && Number.isFinite(date.getTime())) lastLabel += ' · Updated '+date.toLocaleDateString('en-AU',{timeZone:'Australia/Sydney',day:'numeric',month:'short',year:'numeric'});
-      note.textContent = lastLabel;
-      section.dataset.apiState = 'connected';
-      lastSuccess = Date.now();
-    } catch (error) {
-      section.dataset.apiState = 'unavailable';
-      note.textContent = lastLabel ? lastLabel+' · Latest refresh unavailable.' : 'Selected Reel statistics are temporarily unavailable. Explore the latest content on Instagram.';
-    } finally {clearTimeout(timeout);busy=false;}
-  }
-  update();
-  setInterval(update,3600000);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden && Date.now()-lastSuccess>=3600000)update();});
-  window.addEventListener('online',update);
 })();
 </script>
 <script>
@@ -776,7 +712,7 @@ body.collaboration-page .package::before {
       const updated=data.updated_at&&Number.isFinite(new Date(data.updated_at).getTime())?new Date(data.updated_at).toLocaleDateString('en-AU',{timeZone:'Australia/Sydney',day:'numeric',month:'short',year:'numeric'}):'';
       lastLabel=period+'Source: Instagram Insights'+(updated?' · Updated '+updated:'');
       note.textContent=lastLabel;section.hidden=false;lastSuccess=Date.now();
-    }catch{if(lastLabel)note.textContent=lastLabel+' · Latest refresh unavailable.'}
+    }catch{note.textContent=lastLabel?lastLabel+' · Latest refresh unavailable.':'Instagram account statistics are temporarily unavailable.'}
     finally{clearTimeout(timeout);busy=false}
   }
   update();setInterval(update,3600000);
