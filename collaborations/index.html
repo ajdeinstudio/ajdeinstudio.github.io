@@ -969,6 +969,67 @@ body.collaboration-page .collab-contact h2 {font-size:clamp(32px,4.2vw,52px)}
  #deliverables .cb-upgrade {align-items:stretch;flex-direction:column;gap:10px;padding:14px}
 }
 @media(max-width:350px){.cb-floating-price>strong {font-size:17px}.cb-floating-base>small {font-size:9px}.cb-floating>a {padding-inline:8px}}
+
+/* Unified selection language and visual rhythm across the collaboration builder.
+   Neutral = available; olive = actually selected. Recommendation is a label only. */
+body.collaboration-page {--cb-card-radius:var(--ajd-radius-card,20px);--cb-control-radius:var(--ajd-radius-control,10px);--cb-selection-duration:220ms;--cb-card-pad:clamp(18px,2.4vw,28px)}
+body.collaboration-page #standalone .dd-offer {
+ position:relative;isolation:isolate;overflow:hidden;min-width:0;
+ background:var(--ajd-gradient-sand,linear-gradient(145deg,#F5F0E7,#E9E0D2));
+ color:#34392C;border:1px solid #D6C9B8;border-radius:var(--cb-card-radius);corner-shape:squircle;
+ padding:var(--cb-card-pad);gap:8px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 3px 10px rgba(52,43,37,.045);
+ transition:color var(--cb-selection-duration) ease,border-color var(--cb-selection-duration) ease,box-shadow var(--cb-selection-duration) ease
+}
+body.collaboration-page #standalone .dd-offer::before {content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--ajd-gradient-olive,linear-gradient(145deg,#34392C,#292E25));opacity:0;transition:opacity var(--cb-selection-duration) ease}
+body.collaboration-page #standalone .dd-offer.cb-selected {outline:none;color:#F5F0E7;border-color:#BC9973;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 6px 18px rgba(41,46,37,.14)}
+body.collaboration-page #standalone .dd-offer.cb-selected::before {opacity:1}
+#standalone .dd-offer .dd-icon,#standalone .dd-offer .dd-kicker,#standalone .dd-offer li::before {color:#89563C}
+#standalone .dd-offer .dd-offer-purpose {color:#655E53}
+#standalone .dd-offer .dd-inclusions {border-color:#CDBFAE}
+#standalone .dd-offer.cb-selected :is(.dd-icon,.dd-kicker),#standalone .dd-offer.cb-selected li::before {color:#D3B592}
+#standalone .dd-offer.cb-selected .dd-offer-purpose {color:#E9E0D2}
+#standalone .dd-offer.cb-selected .dd-inclusions {border-color:#747C62}
+#standalone .dd-offer h3 {font:400 clamp(23px,2.5vw,30px)/1.2 var(--serif);margin:0;letter-spacing:-.025em;color:inherit}
+#standalone .dd-offer .dd-price {font:400 clamp(32px,3.5vw,46px)/1.2 var(--sans);font-variant-numeric:tabular-nums;margin:0;letter-spacing:-.045em}
+#standalone .dd-offer .dd-price small,#packages .price small {font:500 10px/1.2 var(--sans);letter-spacing:.3px}
+#standalone .dd-offer-purpose,#packages .bundle-purpose {font-size:12px;line-height:1.6}
+#standalone .dd-offer-purpose {min-height:3.2em}
+#standalone .dd-inclusions {margin-top:4px;padding-top:12px}
+#standalone .dd-offer-select {position:absolute;inset:0;z-index:1;cursor:pointer;border:0;background:transparent;padding:0;border-radius:inherit;corner-shape:inherit}
+#standalone .dd-offer-select[hidden] {display:none}
+#standalone .dd-offer-select:focus-visible {outline:2px solid #89563C;outline-offset:-5px}
+#standalone .dd-offer.cb-selected .dd-offer-select:focus-visible {outline-color:#D3B592}
+#standalone .dd-offer-enquiry {position:relative;z-index:2;color:#34392C;border-color:#A98C6B;background:transparent}
+#standalone .dd-offer-grid.is-selectable .dd-offer:not(.cb-selected) .dd-offer-enquiry {visibility:hidden;pointer-events:none}
+#standalone .dd-offer.cb-selected .dd-offer-enquiry {background:#BC9973;color:#211C19;border-color:#BC9973}
+#standalone .dd-offer.cb-selected .dd-offer-enquiry:hover,#standalone .dd-offer.cb-selected .dd-offer-enquiry:focus-visible {background:#D3B592;color:#211C19}
+#standalone .dd-offer-select-cue {position:absolute;left:var(--cb-card-pad);right:var(--cb-card-pad);bottom:var(--cb-card-pad);min-height:44px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:9px 10px;border:1px solid #A98C6B;border-radius:var(--cb-control-radius);background:rgba(245,240,231,.6);color:#65442F;font:600 10px/1.4 var(--sans);letter-spacing:.75px}
+#standalone .dd-offer.cb-selected .dd-offer-select-cue {display:none}
+body.collaboration-page #packages .package .choose,#standalone .dd-offer-enquiry,#standalone .dd-offer-select-cue,#packages .package-select-cue {min-height:44px;border-radius:var(--cb-control-radius);corner-shape:squircle;font:600 10px/1.4 var(--sans);letter-spacing:.75px;box-sizing:border-box}
+body.collaboration-page #packages .package .price {font-variant-numeric:tabular-nums}
+#packages .package-select-cue {background:rgba(245,240,231,.6);border-color:#A98C6B}
+#packages .package .choose:focus-visible,#standalone .dd-offer-enquiry:focus-visible {outline-offset:3px}
+body.collaboration-page :is(#standalone,#packages,#deliverables,#collaboration-process) :is(.dd-panel,.dd-included,.dd-license-highlight,.cb-summary,.cb-start,.cb-upgrade) {border-radius:var(--cb-card-radius);corner-shape:squircle}
+body.collaboration-page :is(.cb-duration,.cb-extra-tile,.cb-enquire,.cb-floating>a,#builder-upgrade-apply,.cb-start select) {border-radius:var(--cb-control-radius);corner-shape:squircle}
+body.collaboration-page :is(.cb-duration,.cb-extra-tile) {transition:background-color var(--cb-selection-duration) ease,border-color var(--cb-selection-duration) ease,color var(--cb-selection-duration) ease}
+body.collaboration-page :is(.cb-total-row output,.cb-start-total output,.cb-floating-price>strong) {font-variant-numeric:tabular-nums}
+#deliverables .cb-duration:has(input:checked:not([value="0"])),#deliverables .cb-right-organic .cb-duration:has(input:checked),#deliverables .cb-extra-selected .cb-extra-tile,#deliverables .cb-included-extra .cb-extra-tile {background:#34392C;color:#F5F0E7;border-color:#34392C}
+#deliverables .cb-extra-tile:has(input:focus-visible),#deliverables .cb-duration:has(input:focus-visible) {outline:2px solid #89563C;outline-offset:3px}
+#deliverables .cb-extra-tile:has(input:checked) .cb-extra-price,#deliverables .cb-duration:has(input:checked:not([value="0"])) strong {color:#E9D2B4}
+@media(hover:hover) and (pointer:fine) {
+ #standalone .dd-offer:not(.cb-selected):hover {border-color:#A98C6B;box-shadow:0 5px 18px rgba(52,43,37,.09)}
+ #standalone .dd-offer:not(.cb-selected):hover .dd-offer-select-cue {background:#BC9973;color:#211C19}
+}
+@media(min-width:701px) and (max-width:950px){#standalone .dd-offer h3 {min-height:2.4em}}
+@media(max-width:700px){
+ body.collaboration-page {--cb-card-pad:18px}
+ #standalone .dd-offer-purpose {min-height:0}
+ #standalone .dd-offer h3 {font-size:26px}
+}
+@media(prefers-reduced-motion:reduce) {
+ body.collaboration-page #standalone .dd-offer,body.collaboration-page #standalone .dd-offer::before,body.collaboration-page :is(.cb-duration,.cb-extra-tile) {transition:none}
+}
 </style><link rel="stylesheet" href="../studio-refinements.css?v=20261204-5">
 <script type="application/ld+json">
 {
@@ -1102,10 +1163,10 @@ body.collaboration-page .collab-contact h2 {font-size:clamp(32px,4.2vw,52px)}
     </article>
   </div>
 </section>
-<section class="collab-wrap details-section" id="standalone" aria-labelledby="standalone-title"><p class="eyebrow">01 — WORK TOGETHER</p><h2 id="standalone-title">Choose your deliverables.</h2><p class="subcopy dd-intro">Start with a single piece of content, or combine deliverables in a collaboration package below.</p><div class="dd-offer-grid"><article class="dd-offer dd-offer-reel"><svg class="dd-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg><p class="dd-kicker">30–60 SECONDS</p><h3>Cinematic product video / Reel</h3><p class="dd-price">$400 <small>USD</small></p><p class="dd-offer-purpose">Ideal for product launches and cinematic brand showcases.</p><div class="dd-inclusions"><p class="dd-kicker">WHAT’S INCLUDED</p><ul><li>Creative concept and product styling</li><li>Cinematic lighting and macro shots</li><li>Editing and colour grading</li><li>Sound design or ASMR</li><li>Custom cover</li></ul></div><a class="dd-offer-enquiry" href="#enquiry" data-package="Cinematic Reel — $400 USD">ENQUIRE ↗</a></article>
-<article class="dd-offer dd-offer-carousel"><svg class="dd-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M20 8v11a2 2 0 0 1-2 2H7M5 16l4-4 3 3 2-2 3 3"/><circle cx="12" cy="9" r="1"/></svg><p class="dd-kicker">5–8 SLIDES</p><h3>Social media carousel</h3><p class="dd-price">$250 <small>USD</small></p><p class="dd-offer-purpose">Ideal for showcasing product details through curated visuals.</p><div class="dd-inclusions"><p class="dd-kicker">WHAT’S INCLUDED</p><ul><li>Creative direction and styling</li><li>Curated and edited social media slides</li><li>Image editing and colour grading</li><li>Layout and typography where applicable</li></ul></div><a class="dd-offer-enquiry" href="#enquiry" data-package="Social Carousel — $250 USD">ENQUIRE ↗</a></article>
-<article class="dd-offer dd-offer-teaser"><svg class="dd-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4"/></svg><p class="dd-kicker">10–15 SECONDS</p><h3>Short product teaser</h3><p class="dd-price">$150 <small>USD</small></p><p class="dd-offer-purpose">Ideal for quick announcements and short product highlights.</p><div class="dd-inclusions"><p class="dd-kicker">WHAT’S INCLUDED</p><ul><li>Short-form product video</li></ul></div><a class="dd-offer-enquiry" href="#enquiry" data-package="Product Teaser — $150 USD">ENQUIRE ↗</a></article></div><p class="dd-note">Carousel pricing is for finished social media slides, not standalone product photography, RAW files or high-resolution image galleries.</p></section>
-<section class="collab-wrap" id="packages"><p class="eyebrow">02 — COMPLETE CAMPAIGNS</p><h2>Collaboration packages.</h2><p class="subcopy">Combine individual deliverables for a more complete product campaign, at a better combined rate.</p><div class="package-grid"><div class="package-depth package-recommended"><span class="package-popular-banner">RECOMMENDED</span><article class="package featured" data-default-package="true"><p class="eyebrow">01 / COMPLETE SHOWCASE</p><h3>Signature</h3><p class="price">$550 <small>USD</small></p><p class="bundle-value"><s>$650</s> <span>Save $100 · 15.4%</span></p><p class="bundle-purpose">Ideal for a complete product showcase on Instagram.</p><ul><li>1 cinematic Instagram Reel</li><li>1 Instagram carousel (5–8 slides)</li></ul><a class="choose" href="#enquiry" data-package="Signature — $550 USD">ENQUIRE ↗</a><button class="package-select" type="button" aria-label="Highlight Signature package" aria-pressed="true" hidden><span class="package-select-cue" aria-hidden="true">SELECT PACKAGE <span>↗</span></span></button></article></div><div class="package-depth"><article class="package"><p class="eyebrow">02 / CROSS-PLATFORM</p><h3>Full Campaign</h3><p class="price">$675 <small>USD</small></p><p class="bundle-value"><s>$800</s> <span>Save $125 · 15.6%</span></p><p class="bundle-purpose">Ideal for campaigns seeking exposure across multiple platforms.</p><ul><li>1 cinematic Instagram Reel</li><li>1 Instagram carousel (5–8 slides)</li><li>TikTok cross-posting</li><li>YouTube Shorts cross-posting</li></ul><a class="choose" href="#enquiry" data-package="Full Campaign — $675 USD">ENQUIRE ↗</a><button class="package-select" type="button" aria-label="Highlight Full Campaign package" aria-pressed="false" hidden><span class="package-select-cue" aria-hidden="true">SELECT PACKAGE <span>↗</span></span></button></article></div></div><div class="dd-shared"><div class="dd-included"><div class="dd-included-heading"><svg class="dd-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-5 8-8 9-3-1-8-4-8-9V6zM8 12l3 3 5-6"/></svg><h3>Included with every collaboration</h3></div><p>One round of minor revisions and 90 days of organic social media usage with credit. When Instagram publication on ajd.techspace is agreed, caption, brand tagging, complimentary Stories and Instagram Collab posting are included.</p><p class="dd-note">Same rates whether published on ajd.techspace or delivered directly to your brand. Publication is optional and agreed upon before production. Additional licensing and cross-platform publication are quoted separately unless included in a package. No upfront payment required.</p></div></div></section>
+<section class="collab-wrap details-section" id="standalone" aria-labelledby="standalone-title"><p class="eyebrow">01 — WORK TOGETHER</p><h2 id="standalone-title">Choose your deliverables.</h2><p class="subcopy dd-intro">Start with a single piece of content, or combine deliverables in a collaboration package below.</p><div class="dd-offer-grid"><article class="dd-offer dd-offer-reel"><svg class="dd-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg><p class="dd-kicker">30–60 SECONDS</p><h3>Cinematic Reel</h3><p class="dd-price">$400 <small>USD</small></p><p class="dd-offer-purpose">Ideal for product launches and cinematic brand showcases.</p><div class="dd-inclusions"><p class="dd-kicker">WHAT’S INCLUDED</p><ul><li>Creative concept and product styling</li><li>Cinematic lighting and macro shots</li><li>Editing and colour grading</li><li>Sound design or ASMR</li><li>Custom cover</li></ul></div><a class="dd-offer-enquiry" href="#enquiry" data-package="Cinematic Reel — $400 USD">ENQUIRE ↗</a><button class="dd-offer-select" type="button" aria-label="Select Cinematic Reel" aria-pressed="false" hidden><span class="dd-offer-select-cue" aria-hidden="true">SELECT DELIVERABLE ↗</span></button></article>
+<article class="dd-offer dd-offer-carousel"><svg class="dd-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M20 8v11a2 2 0 0 1-2 2H7M5 16l4-4 3 3 2-2 3 3"/><circle cx="12" cy="9" r="1"/></svg><p class="dd-kicker">5–8 SLIDES</p><h3>Social Carousel</h3><p class="dd-price">$250 <small>USD</small></p><p class="dd-offer-purpose">Ideal for showcasing product details through curated visuals.</p><div class="dd-inclusions"><p class="dd-kicker">WHAT’S INCLUDED</p><ul><li>Creative direction and styling</li><li>Curated and edited social media slides</li><li>Image editing and colour grading</li><li>Layout and typography where applicable</li></ul></div><a class="dd-offer-enquiry" href="#enquiry" data-package="Social Carousel — $250 USD">ENQUIRE ↗</a><button class="dd-offer-select" type="button" aria-label="Select Social Carousel" aria-pressed="false" hidden><span class="dd-offer-select-cue" aria-hidden="true">SELECT DELIVERABLE ↗</span></button></article>
+<article class="dd-offer dd-offer-teaser"><svg class="dd-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4"/></svg><p class="dd-kicker">10–15 SECONDS</p><h3>Product Teaser</h3><p class="dd-price">$150 <small>USD</small></p><p class="dd-offer-purpose">Ideal for quick announcements and short product highlights.</p><div class="dd-inclusions"><p class="dd-kicker">WHAT’S INCLUDED</p><ul><li>Short-form product video</li></ul></div><a class="dd-offer-enquiry" href="#enquiry" data-package="Product Teaser — $150 USD">ENQUIRE ↗</a><button class="dd-offer-select" type="button" aria-label="Select Product Teaser" aria-pressed="false" hidden><span class="dd-offer-select-cue" aria-hidden="true">SELECT DELIVERABLE ↗</span></button></article></div><p class="dd-note">Carousel pricing is for finished social media slides, not standalone product photography, RAW files or high-resolution image galleries.</p></section>
+<section class="collab-wrap" id="packages"><p class="eyebrow">02 — COMPLETE CAMPAIGNS</p><h2>Collaboration packages.</h2><p class="subcopy">Combine individual deliverables for a more complete product campaign, at a better combined rate.</p><div class="package-grid"><div class="package-depth package-recommended"><span class="package-popular-banner">RECOMMENDED</span><article class="package" data-default-package="true"><p class="eyebrow">01 / COMPLETE SHOWCASE</p><h3>Signature</h3><p class="price">$550 <small>USD</small></p><p class="bundle-value"><s>$650</s> <span>Save $100 · 15.4%</span></p><p class="bundle-purpose">Ideal for a complete product showcase on Instagram.</p><ul><li>1 cinematic Instagram Reel</li><li>1 Instagram carousel (5–8 slides)</li></ul><a class="choose" href="#enquiry" data-package="Signature — $550 USD">ENQUIRE ↗</a><button class="package-select" type="button" aria-label="Select Signature package" aria-pressed="false" hidden><span class="package-select-cue" aria-hidden="true">SELECT PACKAGE <span>↗</span></span></button></article></div><div class="package-depth"><article class="package"><p class="eyebrow">02 / CROSS-PLATFORM</p><h3>Full Campaign</h3><p class="price">$675 <small>USD</small></p><p class="bundle-value"><s>$800</s> <span>Save $125 · 15.6%</span></p><p class="bundle-purpose">Ideal for campaigns seeking exposure across multiple platforms.</p><ul><li>1 cinematic Instagram Reel</li><li>1 Instagram carousel (5–8 slides)</li><li>TikTok cross-posting</li><li>YouTube Shorts cross-posting</li></ul><a class="choose" href="#enquiry" data-package="Full Campaign — $675 USD">ENQUIRE ↗</a><button class="package-select" type="button" aria-label="Select Full Campaign package" aria-pressed="false" hidden><span class="package-select-cue" aria-hidden="true">SELECT PACKAGE <span>↗</span></span></button></article></div></div><div class="dd-shared"><div class="dd-included"><div class="dd-included-heading"><svg class="dd-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-5 8-8 9-3-1-8-4-8-9V6zM8 12l3 3 5-6"/></svg><h3>Included with every collaboration</h3></div><p>One round of minor revisions and 90 days of organic social media usage with credit. When Instagram publication on ajd.techspace is agreed, caption, brand tagging, complimentary Stories and Instagram Collab posting are included.</p><p class="dd-note">Same rates whether published on ajd.techspace or delivered directly to your brand. Publication is optional and agreed upon before production. Additional licensing and cross-platform publication are quoted separately unless included in a package. No upfront payment required.</p></div></div></section>
 <section class="collab-wrap details-section" id="deliverables" aria-labelledby="deliverables-title">
 <p class="eyebrow">03 — TAILOR YOUR COLLABORATION</p>
 <h2 id="deliverables-title">Make it your own.</h2>
@@ -1228,17 +1289,22 @@ function recommendation(base, values, rights, result) {
  const clearRight=id=>{const input=root.querySelector('[data-license="'+id+'"][value="0"]');if(input)input.checked=true};
  function render(){
    standalone.forEach(card=>{
-     const a=card.querySelector('[data-package]'),active=base?.[0]===a.dataset.package;
+     const a=card.querySelector('[data-package]'),active=base?.[0]===a.dataset.package,control=card.querySelector('.dd-offer-select');
      card.classList.toggle('cb-selected',active);a.textContent=active?'SELECTED · CUSTOMISE ↗':'SELECT DELIVERABLE ↗';
-     if(active)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
+     control.setAttribute('aria-pressed',String(active));
+     control.setAttribute('aria-label',(active?'Deselect ':'Select ')+a.dataset.package.split(' — ')[0]);
+     a.tabIndex=active?0:-1;
+     if(active){a.setAttribute('aria-current','true');a.removeAttribute('aria-hidden')}else{a.removeAttribute('aria-current');a.setAttribute('aria-hidden','true')}
    });
    cards.forEach(card=>{
      const a=card.querySelector('[data-package]'),active=base?.[0]===a.dataset.package;
-     card.classList.toggle('featured',active||(!base&&card.dataset.defaultPackage==='true'));
-     card.querySelector('.package-select').setAttribute('aria-pressed',String(active));
-     const show=active||(!base&&card.dataset.defaultPackage==='true');
+     card.classList.toggle('featured',active);
+     const control=card.querySelector('.package-select');
+     control.setAttribute('aria-pressed',String(active));
+     control.setAttribute('aria-label',(active?'Deselect ':'Select ')+a.dataset.package.split(' — ')[0]+' package');
+     const show=active;
      a.tabIndex=show?0:-1;if(show)a.removeAttribute('aria-hidden');else a.setAttribute('aria-hidden','true');
-     a.textContent=active?'CUSTOMISE PACKAGE ↗':'SELECT PACKAGE ↗';
+     a.textContent=active?'SELECTED · CUSTOMISE ↗':'SELECT PACKAGE ↗';
    });
    const values={};
    for(const [label,id,amount,app,kind] of extras){
@@ -1283,7 +1349,10 @@ function recommendation(base, values, rights, result) {
  function resetOptions(){extrasInputs.forEach(input=>input.checked=false);root.querySelectorAll('[data-qty]').forEach(input=>input.value='1');licenses.forEach(([id])=>clearRight(id))}
  const goBuilder=()=>{document.getElementById('builder-start').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});selector.focus({preventScroll:true})};
  document.querySelectorAll('[data-package]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();choose(a.dataset.package);goBuilder()}));
- cards.forEach(card=>{const control=card.querySelector('.package-select');control.hidden=false;control.addEventListener('click',()=>choose(card.querySelector('[data-package]').dataset.package))});
+ const toggleBase=value=>{if(base?.[0]===value){resetOptions();choose('')}else choose(value)};
+ standalone.forEach(card=>{const control=card.querySelector('.dd-offer-select');control.hidden=false;control.addEventListener('click',()=>toggleBase(card.querySelector('[data-package]').dataset.package))});
+ cards.forEach(card=>{const control=card.querySelector('.package-select');control.hidden=false;control.addEventListener('click',()=>toggleBase(card.querySelector('[data-package]').dataset.package))});
+ standalone[0]?.closest('.dd-offer-grid').classList.add('is-selectable');
  cards[0]?.closest('.package-grid').classList.add('is-selectable');
  selector.addEventListener('change',()=>{if(!selector.value)resetOptions();choose(selector.value)});
  service.addEventListener('change',()=>{if(!bases.some(b=>b[0]===service.value))resetOptions();choose(service.value,false)});
