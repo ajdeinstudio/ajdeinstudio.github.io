@@ -158,6 +158,53 @@ body.collaboration-page .package {
   body.collaboration-page .package {padding-top:24px}
   body.collaboration-page .package[data-default-package] {padding-top:46px}
 }
+
+/* Continuous package corners */
+body.collaboration-page .package {
+  --package-radius:32px;
+  border-radius:var(--package-radius);
+  corner-shape:squircle;
+  overflow:hidden;
+}
+body.collaboration-page .package::before {
+  border-radius:inherit;
+  corner-shape:inherit;
+}
+.collaboration-page .package .choose {
+  border-radius:12px;
+  corner-shape:squircle;
+}
+.collaboration-page .package-select:focus-visible {
+  outline-offset:-5px;
+  border-radius:inherit;
+  corner-shape:inherit;
+}
+.collaboration-page .package:has(.package-select:focus-visible) {
+  border-color:#BC9973;
+}
+.collaboration-page .package-continuous-outline {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:3;
+  pointer-events:none;
+  overflow:visible;
+}
+.collaboration-page .package-continuous-outline path {
+  fill:none;
+  stroke:#D6C9B8;
+  stroke-width:1.5;
+  transition:stroke .4s ease;
+}
+.collaboration-page .package.featured .package-continuous-outline path {stroke:#59604F}
+.collaboration-page .package:has(.package-select:focus-visible) .package-continuous-outline path {stroke:#BC9973;stroke-width:3}
+@media(max-width:700px){
+  body.collaboration-page .package {--package-radius:26px}
+}
+@media(prefers-reduced-motion:reduce){
+  .collaboration-page .package-continuous-outline path {transition:none}
+}
 </style></head><body class="collaboration-page">
 <header class="collab-header"><a class="collab-brand" href="../"><img src="../logo-olive.svg?v=1" alt="" width="120" height="80"><span>AJD STUDIO</span></a><nav aria-label="Collaboration navigation"><a href="../#work">MY WORKS</a><a href="#packages">PACKAGES</a><a href="#enquiry">CONTACT</a></nav></header>
 <main><section class="collab-wrap collab-hero"><div><p class="eyebrow">AJD.TECHSPACE / CREATOR PARTNERSHIPS</p><h1>Let's create<br><em>something together.</em></h1><p>Cinematic storytelling, thoughtful product showcases and authentic tech content. Crafted for brands that value visual quality.</p><a class="text-link" href="#packages">EXPLORE COLLABORATION PACKAGES <span>↘</span></a></div><aside class="creator-note"><p class="eyebrow">THE CREATOR</p><a href="https://www.instagram.com/ajd.techspace/" rel="noopener noreferrer" target="_blank">@ajd.techspace ↗</a><p>Technology · Lifestyle · Desk setups<br>Instagram / TikTok / YouTube</p></aside></section>
@@ -216,6 +263,54 @@ body.collaboration-page .package {
   service?.addEventListener('change',() => {
     const card = cards.find(item => item.querySelector('[data-package]').dataset.package === service.value);
     if (card) activate(card,false);
+  });
+})();
+</script>
+<script>
+(() => {
+  // Safari and other browsers without native squircle corners:
+  // two tangent-matched cubic segments per corner, with zero curvature
+  // at each straight-edge junction and symmetric curvature at the midpoint.
+  if (window.CSS && CSS.supports('corner-shape','squircle')) return;
+  if (!window.CSS || !CSS.supports('clip-path','path("M 0 0 L 10 0 L 10 10 Z")') || !window.ResizeObserver) return;
+  const ns='http://www.w3.org/2000/svg';
+  const pathFor=(w,h,r,inset=0)=>{
+    const l=inset,t=inset,R=w-inset,B=h-inset;
+    r=Math.min(r,(R-l)/2,(B-t)/2);
+    const a=.65*r,b=.4*r,c=.2*r;
+    return [
+      'M',l+r,t,'H',R-r,
+      'C',R-a,t,R-b,t,R-c,t+c,'C',R,t+b,R,t+a,R,t+r,
+      'V',B-r,
+      'C',R,B-a,R,B-b,R-c,B-c,'C',R-b,B,R-a,B,R-r,B,
+      'H',l+r,
+      'C',l+a,B,l+b,B,l+c,B-c,'C',l,B-b,l,B-a,l,B-r,
+      'V',t+r,
+      'C',l,t+a,l,t+b,l+c,t+c,'C',l+b,t,l+a,t,l+r,t,'Z'
+    ].join(' ');
+  };
+  document.querySelectorAll('#packages .package').forEach(card=>{
+    const svg=document.createElementNS(ns,'svg');
+    svg.setAttribute('class','package-continuous-outline');
+    svg.setAttribute('aria-hidden','true');
+    svg.setAttribute('focusable','false');
+    const outline=document.createElementNS(ns,'path');
+    svg.appendChild(outline);
+    card.appendChild(svg);
+    const update=()=>{
+      const w=card.offsetWidth,h=card.offsetHeight;
+      if(!w||!h)return;
+      const r=parseFloat(getComputedStyle(card).getPropertyValue('--package-radius'))||32;
+      card.style.borderRadius='0';
+      card.style.clipPath='path("'+pathFor(w,h,r)+'")';
+      svg.setAttribute('viewBox','0 0 '+w+' '+h);
+      svg.style.inset='-1px';
+      svg.style.width='calc(100% + 2px)';
+      svg.style.height='calc(100% + 2px)';
+      outline.setAttribute('d',pathFor(w,h,r-1,1));
+    };
+    new ResizeObserver(update).observe(card);
+    update();
   });
 })();
 </script></body></html>
