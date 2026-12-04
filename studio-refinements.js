@@ -35,11 +35,36 @@
  window.AJDRefinements={count,charts};
  function navigation(){
    const header=document.querySelector('.site-header,.collab-header'),nav=header?.querySelector('nav');if(!nav)return;
+   const mobile=matchMedia('(max-width: 700px)');
+   let menu=header.querySelector('.menu-toggle');
+   const newMenu=!menu;
+   if(newMenu){menu=document.createElement('button');menu.type='button';menu.className='menu-toggle';menu.setAttribute('aria-label','Toggle navigation');menu.setAttribute('aria-expanded','false');header.insertBefore(menu,nav)}
+   nav.id=nav.id||'ajd-primary-navigation';menu.setAttribute('aria-controls',nav.id);
+   menu.classList.add('ajd-menu-toggle');nav.classList.add('ajd-mobile-menu');
+   menu.replaceChildren(Object.assign(document.createElement('span'),{className:'ajd-menu-icon'}));
+   menu.firstElementChild.setAttribute('aria-hidden','true');
+   const setMenu=open=>{nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation':'Open navigation')};
+   if(newMenu)menu.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
+   else menu.addEventListener('click',()=>menu.setAttribute('aria-label',nav.classList.contains('open')?'Close navigation':'Open navigation'));
+   nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+   document.addEventListener('pointerdown',e=>{if(mobile.matches&&nav.classList.contains('open')&&!header.contains(e.target))setMenu(false)});
+   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mobile.matches&&nav.classList.contains('open')){setMenu(false);menu.focus({preventScroll:true})}});
+   mobile.addEventListener?.('change',()=>setMenu(false));
+   const track=document.createElement('span'),fill=document.createElement('span');track.className='ajd-scroll-track';fill.className='ajd-scroll-fill';track.setAttribute('aria-hidden','true');track.append(fill);header.append(track);
+   const topButton=document.createElement('button');topButton.type='button';topButton.className='ajd-back-top';topButton.setAttribute('aria-label','Back to top');topButton.tabIndex=-1;
+   topButton.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>';
+   document.body.append(topButton);
+   topButton.addEventListener('click',()=>{setMenu(false);const brand=header.querySelector('.wordmark,.collab-brand');brand?.focus({preventScroll:true});window.scrollTo({top:0,behavior:reduced.matches?'auto':'smooth'})});
    const links=[...nav.querySelectorAll('a')],sections=links.map(a=>({a,el:a.getAttribute('href')?.startsWith('#')?document.getElementById(a.getAttribute('href').slice(1)):null})).filter(x=>x.el);
    const indicator=document.createElement('span');indicator.className='nav-indicator';indicator.setAttribute('aria-hidden','true');nav.append(indicator);nav.classList.add('nav-motion-ready');
    let active=null,over=null,frame=0,compact=false;
    function draw(a){if(!a||!a.getClientRects().length){indicator.style.opacity='0';return}const r=a.getBoundingClientRect(),n=nav.getBoundingClientRect();indicator.style.width=r.width+'px';indicator.style.transform='translateX('+(r.left-n.left)+'px)';indicator.style.opacity='1'}
    function refresh(){frame=0;const y=window.scrollY;if(!compact&&y>120){compact=true;header.classList.add('is-compact')}else if(compact&&y<50){compact=false;header.classList.remove('is-compact')}
+     const scrollRange=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+     fill.style.transform='scaleX('+(scrollRange?Math.max(0,Math.min(1,y/scrollRange)):0)+')';
+     const editing=document.activeElement?.matches('input,textarea,select,[contenteditable=true]');
+     const showTop=y>Math.max(480,window.innerHeight*.8)&&!editing;
+     topButton.classList.toggle('is-visible',showTop);topButton.tabIndex=showTop?0:-1;
      let next=null;const threshold=header.getBoundingClientRect().bottom+Math.min(140,window.innerHeight*.2);
      for(const {a,el} of sections)if(el.getBoundingClientRect().top<=threshold)next=a;
      if(sections.length&&window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-8)next=sections[sections.length-1].a;
@@ -51,7 +76,10 @@
    links.forEach(a=>{a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){over=a;draw(a)}});a.addEventListener('focus',()=>{over=a;draw(a)});a.addEventListener('blur',()=>{over=null;draw(active)})});
    nav.addEventListener('pointerleave',()=>{over=null;draw(active)});
    window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);header.addEventListener('transitionend',schedule);
-   if('ResizeObserver'in window)new ResizeObserver(schedule).observe(nav);
+   if('ResizeObserver'in window){const observer=new ResizeObserver(schedule);observer.observe(nav);observer.observe(document.body)}
+   document.addEventListener('focusin',schedule);document.addEventListener('focusout',schedule);
+   window.visualViewport?.addEventListener('resize',schedule);
+   window.addEventListener('pageshow',schedule);
    document.fonts?.ready.then(schedule);refresh();
  }
  function gallery(){
@@ -85,7 +113,7 @@
    prev.onclick=()=>select(index-1);next.onclick=()=>select(index+1);close.onclick=()=>dialog.close();
    dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();select(index+(e.key==='ArrowRight'?1:-1))}});
    stage.addEventListener('touchstart',e=>{start=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});
-   stage.addEventListener('touchend',e=>{if(start&&e.changedTouches.length){const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.2)select(index+(dx<0?1:-1))}start=null},{passive:true});
+   stage.addEventListener('touchend',e=>{if(start&&e.changedTouches.length){const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y;if(items.length>1&&Math.abs(dx)>34&&Math.abs(dx)>Math.abs(dy)*1.25)select(index+(dx<0?1:-1))}start=null},{passive:true});
    stage.addEventListener('touchcancel',()=>{start=null},{passive:true});
    dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
    dialog.addEventListener('close',()=>{++serial;stopAnimation();main.removeAttribute('src');old.removeAttribute('src');strip.replaceChildren();items=[];if(opener?.isConnected)opener.focus({preventScroll:true});opener=null});
