@@ -269,7 +269,30 @@
       background-color:#211C19;
       background-image:var(--ajd-gradient-espresso);
     }
-  </style>
+  
+    /* Visible collaboration link */
+    .services .service-collaboration h3 {
+      text-decoration:underline;
+      text-decoration-color:#89563C;
+      text-decoration-thickness:1px;
+      text-underline-offset:6px;
+      transition:color var(--ajd-fast,200ms) var(--ajd-ease,ease);
+    }
+    .services .service-collaboration > b {
+      display:grid;place-items:center;
+      width:26px;height:26px;justify-self:end;
+      border:1px solid #89563C;border-radius:50%;
+      color:#89563C;font-size:15px;line-height:1;
+      transition:background-color var(--ajd-fast,200ms) var(--ajd-ease,ease),color var(--ajd-fast,200ms) var(--ajd-ease,ease);
+    }
+    .services .service-collaboration:hover h3,
+    .services .service-collaboration:focus-visible h3 {color:#89563C}
+    .services .service-collaboration:hover > b,
+    .services .service-collaboration:focus-visible > b {background:#89563C;color:#F5F0E7}
+    @media(prefers-reduced-motion:reduce) {
+      .services .service-collaboration h3,.services .service-collaboration > b {transition:none}
+    }
+</style>
 </head>
 <body class="homepage">
   <header class="site-header">
