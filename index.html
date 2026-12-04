@@ -484,6 +484,59 @@ body.homepage #work.work.section,body.homepage #motion.motion.section {padding-b
 @media(prefers-reduced-motion:reduce){body.homepage .services .service-row,body.homepage .services .service-row b{transition:none}body.homepage .services .service-row:hover b{transform:none}}
 </style>
 <link rel="stylesheet" href="portfolio-polish.css?v=20261204-1">
+
+<style>
+/* Flat editorial portfolio: section background, then photographs.
+   Layout wrappers remain solely for alignment and lightbox grouping. */
+body.homepage #work .project-grid {gap:clamp(24px,3.6vw,48px)}
+body.homepage #work :is(.project-food,.project-product) .project-visual.visual-product,
+body.homepage #work :is(.project-food,.project-product) .product-gallery,
+body.homepage #work :is(.project-food,.project-product) .product-gallery > .product-set,
+body.homepage #work :is(.project-food,.project-product) .product-gallery .product-set-grid {
+  background:transparent;
+  background-image:none;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  padding:0;
+}
+body.homepage #work :is(.project-food,.project-product) .project-visual.visual-product {overflow:visible}
+body.homepage #work .product-gallery {--collection-gap:clamp(7px,1vw,12px);gap:clamp(18px,2.3vw,28px)}
+body.homepage #work .product-gallery > .product-set .product-set-heading {
+  background:transparent;border:0;box-shadow:none;padding:0;
+  margin:0 0 8px;color:#EDE2D3;line-height:1.4;
+}
+body.homepage #work .product-gallery > .product-set:nth-child(1) .product-set-grid {
+  height:calc((100cqw - 2 * var(--collection-gap)) / 3 * 1.5);
+}
+body.homepage #work .product-gallery > .product-set:nth-child(2) .product-set-grid {
+  height:calc((100cqw - 3 * var(--collection-gap)) / 4 * 1.5);
+}
+body.homepage #work .product-gallery .product-set-grid > .photo-frame {
+  border:0;box-shadow:none;padding:0;
+  background:#292E25;border-radius:var(--ajd-radius-frame);corner-shape:squircle;
+}
+body.homepage #work .product-gallery .product-set-grid > .photo-frame > img {
+  border:0;box-shadow:none;padding:0;
+  border-radius:inherit;corner-shape:inherit;
+}
+body.homepage #work .project-food .photo-frame {overflow:hidden}
+body.homepage #work .project-product .photo-frame,
+body.homepage #work .project-product .product-set-grid {overflow:visible}
+body.homepage #work .project-meta {border:0;box-shadow:none;background:transparent;margin-top:4px}
+@media(hover:hover) and (pointer:fine) {
+  body.homepage #work .product-gallery .product-set-grid > .photo-frame:hover > img {transform:scale(1.045)}
+}
+@media(max-width:700px) {
+  body.homepage #work .project-grid {gap:30px}
+  body.homepage #work .product-gallery {--collection-gap:7px;gap:16px}
+  body.homepage #work .product-gallery > .product-set:nth-child(1) .product-set-grid {height:auto;aspect-ratio:2/1}
+  body.homepage #work .product-gallery > .product-set:nth-child(2) .product-set-grid {height:auto;aspect-ratio:8/3}
+}
+@media(prefers-reduced-motion:reduce) {
+  body.homepage #work .product-gallery .product-set-grid > .photo-frame:hover > img {transform:none}
+}
+</style>
 </head>
 <body class="homepage">
   <a class="ajd-skip-link" href="#top">Skip to content</a>
