@@ -44,8 +44,8 @@
    menu.replaceChildren(Object.assign(document.createElement('span'),{className:'ajd-menu-icon'}));
    menu.firstElementChild.setAttribute('aria-hidden','true');
    const setMenu=open=>{nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation':'Open navigation')};
-   if(newMenu)menu.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
-   else menu.addEventListener('click',()=>menu.setAttribute('aria-label',nav.classList.contains('open')?'Close navigation':'Open navigation'));
+   setMenu(false);
+   menu.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
    nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
    document.addEventListener('pointerdown',e=>{if(mobile.matches&&nav.classList.contains('open')&&!header.contains(e.target))setMenu(false)});
    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mobile.matches&&nav.classList.contains('open')){setMenu(false);menu.focus({preventScroll:true})}});
@@ -111,14 +111,14 @@
      if(dialog.open)return;
      const group=photo.closest('.product-set-grid,.visual-food,.archive-grid');
      const groupPhotos=group?[...group.querySelectorAll('img')]:[photo];
-     items=groupPhotos.map(p=>{const full=p.dataset.full||p.currentSrc||p.src;return {thumb:p.currentSrc||p.src,full,screen:p.dataset.screen||full.replace(/\.jpe?g$/i,'-screen.webp'),alt:p.alt}});opener=photo;
+     items=groupPhotos.map(p=>{const full=p.dataset.full||p.currentSrc||p.src;return {thumb:p.classList.contains('hero-highlight-front')?p.src:(p.currentSrc||p.src),full,screen:p.dataset.screen||full.replace(/\.jpe?g$/i,'-screen.webp'),alt:p.alt}});opener=photo;
      strip.replaceChildren();const single=items.length<2;strip.hidden=single;prev.hidden=single;next.hidden=single;dialog.classList.toggle('is-single',single);
      if(!single)items.forEach((item,i)=>{const b=document.createElement('button'),img=new Image();b.type='button';b.setAttribute('aria-label','View photograph '+(i+1));img.src=item.thumb;img.alt='';img.decoding='async';b.append(img);b.onclick=()=>select(i);strip.append(b)});
      dialog.showModal();select(groupPhotos.indexOf(photo),true);close.focus({preventScroll:true});
    }
    photos.forEach(photo=>{photo.classList.add('zoomable-photo');photo.tabIndex=0;photo.setAttribute('role','button');photo.setAttribute('aria-label','View larger: '+photo.alt);photo.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();open(photo)});photo.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();open(photo)}})});
    prev.onclick=()=>select(index-1);next.onclick=()=>select(index+1);close.onclick=()=>dialog.close();
-   dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();select(index+(e.key==='ArrowRight'?1:-1))}});
+   dialog.addEventListener('keydown',e=>{if(items.length>1&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();select(index+(e.key==='ArrowRight'?1:-1))}});
    stage.addEventListener('touchstart',e=>{start=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});
    stage.addEventListener('touchend',e=>{if(start&&e.changedTouches.length){const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y;if(items.length>1&&Math.abs(dx)>34&&Math.abs(dx)>Math.abs(dy)*1.25)select(index+(dx<0?1:-1))}start=null},{passive:true});
    stage.addEventListener('touchcancel',()=>{start=null},{passive:true});

@@ -144,3 +144,7 @@ body .image-lightbox .lightbox-original[hidden]{display:none}
 body .image-lightbox .lightbox-original:hover {color:#BC9973;text-decoration:underline}
 body .image-lightbox .lightbox-original:focus-visible{outline:2px solid #BC9973;outline-offset:3px}
 @media(max-width:700px){body .image-lightbox .lightbox-original{left:12px;bottom:max(4px,calc(env(safe-area-inset-bottom) - 12px));min-height:25px}}
+
+/* Keyboard navigation: visible only while focused, does not alter normal layout. */
+.ajd-skip-link{position:fixed;z-index:100;top:10px;left:10px;transform:translateY(-160%);padding:12px 18px;border-radius:8px;background:#F5F0E7;color:#34392C;border:2px solid #89563C;font:600 14px/1.3 var(--sans);text-decoration:none}
+.ajd-skip-link:focus{transform:translateY(0);outline:2px solid #BC9973;outline-offset:2px}

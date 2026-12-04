@@ -90,9 +90,10 @@
     .footer .wordmark.brand-lockup span{font-size:10px;letter-spacing:1.8px}
     @media(max-width:700px){.brand-lockup img{width:47px}.wordmark.brand-lockup{gap:9px}.wordmark.brand-lockup span{font-size:10px;letter-spacing:1.7px}}
   </style>
-<link rel="stylesheet" href="studio-refinements.css?v=20261204-4">
+<link rel="stylesheet" href="studio-refinements.css?v=20261204-5">
 </head>
 <body class="product-archive">
+  <a class="ajd-skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <a class="wordmark brand-lockup" href="index.html#top" aria-label="AJD Studio home"><img src="logo.svg?v=5" width="120" height="80" alt=""><span>AJD STUDIO</span></a>
     <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
@@ -100,7 +101,7 @@
       <a href="index.html#work">Selected work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a>
     </nav>
   </header>
-  <main>
+  <main id="main-content" tabindex="-1">
     <section class="archive-intro">
       <p class="eyebrow">THE PORTFOLIO / PRODUCT</p>
       <h1>Product <em>work.</em></h1>
@@ -157,20 +158,12 @@
     <p class="lightbox-counter" aria-live="polite"></p>
   </dialog>
   <footer class="footer"><a class="wordmark brand-lockup" href="index.html#top" aria-label="AJD Studio home"><img src="logo.svg?v=5" width="120" height="80" alt=""><span>AJD STUDIO</span></a><p>PHOTOGRAPHY · VISUAL STORYTELLING <a class="footer-social" href="https://www.instagram.com/ajd.techspace/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a></p><p>BASED IN WAGGA WAGGA, NSW 2650, AUSTRALIA<br>Est. 2024</p></footer>
-  <script src="studio-refinements.js?v=20261204-4"></script>
+  <script src="studio-refinements.js?v=20261204-5"></script>
   <script>
     (() => {
-      const toggle = document.querySelector(".menu-toggle");
-      const nav = document.querySelector(".nav");
-      toggle.addEventListener("click", () => {
-        const open = nav.classList.toggle("open");
-        toggle.setAttribute("aria-expanded", String(open));
-      });
-      nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false')}));
-      document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false')}});
       document.querySelectorAll(".archive-grid").forEach(row => {
         row.addEventListener("keydown", event => {
-          if (event.target.closest("button, a, input, textarea, select")) return;
+          if (event.target.closest("button, a, input, textarea, select, [role=button]")) return;
           if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
             event.preventDefault();
             row.scrollBy({left:event.key === "ArrowRight" ? 340 : -340, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});

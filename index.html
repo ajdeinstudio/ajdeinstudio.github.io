@@ -379,9 +379,10 @@ html {scroll-padding-top:100px}
  .homepage .text-link:hover span,.homepage .motion-load:hover>svg,.homepage #work .product-gallery .product-set-grid > .photo-frame:hover img {transform:none}
 }
 </style>
-<link rel="stylesheet" href="studio-refinements.css?v=20261204-4">
+<link rel="stylesheet" href="studio-refinements.css?v=20261204-5">
 </head>
 <body class="homepage">
+  <a class="ajd-skip-link" href="#top">Skip to content</a>
   <header class="site-header">
     <a class="wordmark brand-lockup" href="#top" aria-label="AJD Studio home"><img src="logo-olive.svg?v=1" width="120" height="80" alt=""><span>AJD STUDIO</span></a>
     <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
@@ -390,7 +391,7 @@ html {scroll-padding-top:100px}
     </nav>
   </header>
 
-  <main id="top">
+  <main id="top" tabindex="-1">
     <section class="hero">
       <div class="hero-copy">
         <p class="eyebrow">PHOTOGRAPHY / VIDEOGRAPHY / CONTENT CREATION · WAGGA WAGGA, NSW</p>
@@ -543,6 +544,7 @@ html {scroll-padding-top:100px}
       <h2>Let's create something<br><em>for your brand.</em></h2>
       <p>Tell me a little about your business and what you have in mind.</p>
       <form class="enquiry-form" id="enquiry-form" action="https://formspree.io/f/mjywnerv" method="post">
+        <input type="hidden" name="source" value="AJD Studio homepage enquiry">
         <fieldset>
           <div class="enquiry-fields">
             <div class="enquiry-field"><label for="enquiry-name">Your name</label><input id="enquiry-name" name="name" autocomplete="name" placeholder="Full name" required></div>
@@ -578,8 +580,8 @@ html {scroll-padding-top:100px}
   </dialog>
 
   <footer class="footer"><a class="wordmark brand-lockup" href="#top" aria-label="AJD Studio home"><img src="logo-olive.svg?v=1" width="120" height="80" alt=""><span>AJD STUDIO</span></a><p>PHOTOGRAPHY · VISUAL STORYTELLING <a class="footer-social" href="https://www.instagram.com/ajd.techspace/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a></p><p>BASED IN WAGGA WAGGA, NSW 2650, AUSTRALIA<br>Est. 2024</p></footer>
-  <script src="studio-refinements.js?v=20261204-4"></script>
-  <script src="script.js?v=20261202-launch"></script>
+  <script src="studio-refinements.js?v=20261204-5"></script>
+  
   <script>
     (() => {
       const art=document.querySelector('.hero-art-stack');
