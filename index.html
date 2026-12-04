@@ -785,14 +785,20 @@
             const dy = Math.max(rect.top - pointer.y, 0, pointer.y - rect.bottom);
             distance = Math.min(distance, Math.hypot(dx, dy));
           }
-          // Within 100px, smoothly ease toward 8% of normal speed.
+          // Pointer position controls direction; proximity keeps links easy to click.
+          const bounds = viewport.getBoundingClientRect();
+          const relative = Math.max(-1, Math.min(1,
+            (pointer.x - (bounds.left + bounds.width / 2)) / Math.max(1, bounds.width / 2)));
+          const side = Math.min(1, Math.abs(relative) * 2);
+          const direction = -Math.sign(relative) * side * side * (3 - 2 * side);
           const t = Math.min(1, distance / 100);
-          target = .08 + .92 * t * t * (3 - 2 * t);
+          const proximity = .08 + .92 * t * t * (3 - 2 * t);
+          target = direction * proximity;
         }
         rate += (target - rate) * (1 - Math.exp(-dt / .24));
-        if (paused && rate < .001) rate = 0;
+        if (paused && Math.abs(rate) < .001) rate = 0;
         if (width > 0) {
-          offset = (offset + width / 48 * rate * dt) % width;
+          offset = ((offset + width / 48 * rate * dt) % width + width) % width;
           track.style.transform = 'translate3d(' + (-offset) + 'px,0,0)';
         }
         frame = requestAnimationFrame(tick);
