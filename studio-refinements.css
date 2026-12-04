@@ -137,3 +137,10 @@ body .ajd-menu-toggle {display:none}
 @media(prefers-reduced-motion:reduce){
  .ajd-back-top,body .ajd-menu-toggle,body .ajd-menu-toggle .ajd-menu-icon::before,body .ajd-menu-toggle .ajd-menu-icon::after,body .ajd-mobile-menu {transition:none!important}
 }
+
+/* Keep the untouched original accessible without forcing its download. */
+body .image-lightbox .lightbox-original {position:absolute;bottom:9px;left:18px;z-index:4;font:500 10px/1.5 var(--sans);letter-spacing:.4px;color:#EDE2D3;text-decoration:none;min-height:22px;display:flex;align-items:center}
+body .image-lightbox .lightbox-original[hidden]{display:none}
+body .image-lightbox .lightbox-original:hover {color:#BC9973;text-decoration:underline}
+body .image-lightbox .lightbox-original:focus-visible{outline:2px solid #BC9973;outline-offset:3px}
+@media(max-width:700px){body .image-lightbox .lightbox-original{left:12px;bottom:max(4px,calc(env(safe-area-inset-bottom) - 12px));min-height:25px}}
