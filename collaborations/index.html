@@ -494,7 +494,7 @@ body.collaboration-page .package::before {
   </div>
 </section>
 <section class="collab-wrap audience-demographics" id="audience-demographics" aria-labelledby="audience-title" hidden>
-  <div class="audience-heading"><p class="eyebrow">AJD.TECHSPACE / AUDIENCE INSIGHTS</p><h2 id="audience-title">Meet my audience.</h2><p class="subcopy">Instagram follower demographics, based on available Meta insights.</p></div>
+  <div class="audience-heading"><p class="eyebrow">AJD.TECHSPACE / AUDIENCE INSIGHTS</p><h2 id="audience-title">Meet my audience.</h2><p class="subcopy">Instagram follower demographics · Shares of reported data.</p></div>
   <div class="audience-grid">
     <article class="audience-card" data-dimension="country" hidden><h3>Top countries</h3><div class="audience-rows"></div></article>
     <article class="audience-card" data-dimension="age" hidden><h3>Age groups</h3><div class="audience-rows"></div></article>
@@ -772,7 +772,7 @@ body.collaboration-page .package::before {
       if(!section.hidden){
         const date=new Date(data.updated_at);
         const timeframe=({last_30_days:'Last 30 days',this_month:'This month'})[data.timeframe]||'';
-        section.querySelector('.audience-note').textContent='Percentages are shares of the demographic counts returned by Meta for each breakdown, not necessarily all followers. Countries show the five largest reported groups. Cities show one highest-reported, identifiable city per top country where available; city percentages use all reported city counts. Age groups outside 18–54 are combined into Others.'+(timeframe?' · '+timeframe:'')+(data.updated_at&&Number.isFinite(date.getTime())?' · Updated '+date.toLocaleDateString('en-AU',{timeZone:'Australia/Sydney',day:'numeric',month:'short',year:'numeric'}):'');
+        section.querySelector('.audience-note').textContent='Source: Instagram Insights'+(timeframe?' · '+timeframe:'')+(data.updated_at&&Number.isFinite(date.getTime())?' · Updated '+date.toLocaleDateString('en-AU',{timeZone:'Australia/Sydney',day:'numeric',month:'short',year:'numeric'}):'');
       }
       lastSuccess=Date.now();
     }catch{}finally{clearTimeout(timeout);busy=false}
