@@ -817,6 +817,99 @@ body.collaboration-page #packages .package-grid {grid-template-columns:repeat(2,
 #deliverables .cb-extra .cb-qty {margin:8px 0 4px;padding:0 8px;justify-content:space-between}
 @media(hover:hover) and (pointer:fine){#deliverables .cb-extra:not(.cb-unavailable):not(.cb-included-extra):not(.cb-extra-selected) .cb-extra-tile:hover {border-color:#89563C;background:#E9DCCB}}
 @media(prefers-reduced-motion:reduce){#deliverables .cb-extra-tile {transition:none}}
+
+/* Compact editorial rhythm — collaboration page only.
+   Preserve content, selection states and accessible touch targets. */
+body.collaboration-page .collab-wrap {padding-block:clamp(28px,4vw,60px)}
+body.collaboration-page .collab-hero {gap:5.5vw;padding-block:clamp(34px,4.5vw,64px)}
+body.collaboration-page .collab-hero h1 {font-size:clamp(40px,5.4vw,74px);margin:14px 0 18px}
+body.collaboration-page .collab-hero .media-kit-intro {margin-bottom:18px}
+body.collaboration-page .collab-hero .media-kit-body {line-height:1.65}
+body.collaboration-page .creator-profile {gap:clamp(15px,2vw,26px)}
+body.collaboration-page .creator-portrait {width:min(76%,240px)}
+body.collaboration-page .collab-wrap h2 {font-size:clamp(30px,3.5vw,46px);margin:8px 0 12px}
+body.collaboration-page .collab-wrap .eyebrow {margin-bottom:8px}
+body.collaboration-page .creator-statistics-inner {padding-block:clamp(22px,3vw,38px)}
+body.collaboration-page .creator-statistics-heading {margin-bottom:14px}
+body.collaboration-page #audience-demographics {padding-block:clamp(22px,3vw,38px)}
+body.collaboration-page #audience-demographics .audience-heading h2 {font-size:clamp(27px,3vw,36px);margin:5px 0 6px}
+body.collaboration-page #audience-demographics .audience-card {padding:14px}
+body.collaboration-page #collaboration-case-studies {padding-block:clamp(25px,3vw,42px)}
+body.collaboration-page #standalone,body.collaboration-page #packages {padding-top:clamp(22px,3vw,40px);padding-bottom:clamp(25px,3vw,42px)}
+body.collaboration-page #deliverables {padding-top:0;padding-bottom:clamp(24px,3vw,42px)}
+body.collaboration-page #collaboration-process {padding-top:0;padding-bottom:clamp(26px,3vw,42px)}
+body.collaboration-page :is(#standalone,#deliverables) .dd-intro {margin-bottom:20px}
+body.collaboration-page :is(#standalone,#packages,#deliverables,#collaboration-process) :is(.dd-offer,.dd-panel,.dd-included,.dd-license-highlight) {padding:clamp(14px,1.6vw,20px)}
+#standalone .dd-offer {gap:7px}
+#standalone .dd-offer h3 {font-size:clamp(21px,2vw,27px)}
+#standalone .dd-price {font-size:clamp(28px,2.7vw,37px)}
+#standalone .dd-inclusions {padding-top:10px;margin-top:4px;margin-bottom:8px}
+#standalone .dd-inclusions li {margin-bottom:5px}
+#standalone .dd-offer-enquiry {min-height:44px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:9px 10px}
+body.collaboration-page #packages .package-grid {margin:22px 0 12px;gap:16px}
+body.collaboration-page #packages .package {--compact-package-pad:clamp(18px,2.4vw,28px);padding:var(--compact-package-pad)}
+#packages .package h3 {font-size:clamp(23px,2.5vw,30px);margin:7px 0 0}
+#packages .package .price {font-size:clamp(32px,3.5vw,46px);margin:8px 0 5px}
+#packages .bundle-value {margin-bottom:7px}
+#packages .bundle-purpose {margin-bottom:12px}
+#packages .package ul {padding:12px 0 8px;margin:0 0 10px}
+#packages .package li {margin-bottom:6px}
+body.collaboration-page #packages .package .choose {min-height:44px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:10px}
+body.collaboration-page #packages .package-select-cue {left:var(--compact-package-pad);right:var(--compact-package-pad);bottom:var(--compact-package-pad);min-height:44px;padding:9px}
+#packages .dd-shared {margin-top:10px}
+:is(#deliverables,#collaboration-process) .dd-accordion>summary {padding-block:16px;min-height:48px;box-sizing:border-box;gap:12px}
+:is(#deliverables,#collaboration-process) .dd-summary-title {font-size:clamp(19px,1.9vw,24px)}
+:is(#deliverables,#collaboration-process) .dd-summary-copy {gap:3px}
+:is(#deliverables,#collaboration-process) .dd-body {padding-bottom:18px}
+#deliverables .cb-start {padding:13px 16px;margin-bottom:12px;gap:14px}
+#deliverables .cb-start-total output {font-size:clamp(23px,2.6vw,31px)}
+#deliverables :is(.dd-addon-grid,.dd-rights-grid) {gap:10px}
+#deliverables .cb-extra-grid {gap:6px;margin-top:10px}
+#deliverables .cb-extra-tile {min-height:50px;padding:9px 11px;gap:3px}
+#deliverables .cb-extra-price {font-size:12px}
+#deliverables .dd-duration-grid {gap:5px;margin-top:12px}
+#deliverables .cb-duration {min-height:51px;padding:7px 8px;gap:3px}
+#deliverables .dd-license-highlight {margin-bottom:10px}
+#deliverables .dd-license-highlight h3 {font-size:clamp(24px,2.5vw,32px)}
+#deliverables .cb-summary {padding:clamp(18px,3vw,28px);margin-top:18px}
+#deliverables .cb-summary h3 {font-size:clamp(24px,2.8vw,32px);margin:6px 0 12px}
+#deliverables .cb-breakdown {margin:8px 0 12px}
+#deliverables .cb-breakdown>div {padding:8px 0}
+#deliverables .cb-total-row {padding-top:12px}
+#deliverables .cb-total-row output {font-size:clamp(28px,3.5vw,40px)}
+#deliverables .cb-actions {margin-top:14px}
+#deliverables .cb-enquire {min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;padding:10px 14px}
+body.collaboration-page .process-heading {margin-bottom:12px}
+body.collaboration-page .process-grid {gap:10px}
+body.collaboration-page .process-card {padding:clamp(13px,1.7vw,20px)}
+body.collaboration-page .process-card h3 {font-size:clamp(19px,1.8vw,24px);margin-bottom:7px}
+#collaboration-process .dd-process-terms {margin-top:17px}
+body.collaboration-page .collab-contact {padding-block:clamp(36px,5vw,64px)}
+body.collaboration-page .collab-contact h2 {font-size:clamp(32px,4.2vw,52px)}
+@media(min-width:1200px) {
+ #deliverables .cb-extra-grid {grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ #deliverables .cb-extra-tile {min-height:62px}
+}
+@media(max-width:700px) {
+ body.collaboration-page .collab-wrap {padding-block:26px}
+ body.collaboration-page .collab-hero {padding-block:28px;gap:18px}
+ body.collaboration-page .collab-hero h1 {font-size:clamp(36px,9.3vw,49px)}
+ body.collaboration-page .creator-profile {gap:14px}
+ body.collaboration-page .creator-portrait {width:112px}
+ body.collaboration-page #audience-demographics .audience-card {padding:12px}
+ body.collaboration-page #packages .package-grid {gap:12px}
+ body.collaboration-page #packages .package {--compact-package-pad:18px}
+ #standalone .dd-offer-purpose {min-height:0}
+ #deliverables .cb-extra-tile {min-height:54px}
+ #deliverables .cb-duration {min-height:54px}
+ #deliverables .cb-start select {min-height:44px}
+ #deliverables .cb-start {padding:12px}
+ #deliverables .cb-summary {padding:18px}
+}
+@media(min-width:380px) and (max-width:700px) {
+ #deliverables .cb-extra-grid {grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ #deliverables .cb-extra-tile {min-height:66px}
+}
 </style><link rel="stylesheet" href="../studio-refinements.css?v=20261204-5">
 <script type="application/ld+json">
 {
