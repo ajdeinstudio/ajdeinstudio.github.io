@@ -352,7 +352,34 @@ body.collaboration-page .package::before {
 .collaboration-page .creator-stat-number {font-size:clamp(27px,3.5vw,46px);margin:9px 0 5px}
 .collaboration-page .creator-statistics-grid {gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
 #account-statistics {margin-bottom:0}
-#account-statistics .creator-stat-card {background:rgba(237,226,211,.085)}
+/* Distinct tonal cards using the AJD Studio palette. */
+#account-statistics .creator-stat-card {
+  background:var(--stat-bg);
+  border-color:var(--stat-border);
+  color:var(--stat-ink);
+  color-scheme:var(--stat-scheme,dark);
+}
+#account-statistics .creator-stat-card[data-account-stat="followers"] {
+  --stat-bg:linear-gradient(145deg,#F5F0E7,#E9E0D2);
+  --stat-border:#BC9973;--stat-ink:#34392C;--stat-muted:#5B584D;
+  --stat-scheme:light;
+}
+#account-statistics .creator-stat-card[data-account-stat="views"] {
+  --stat-bg:linear-gradient(145deg,#505A43,#34392C);
+  --stat-border:#747C62;--stat-ink:#F5F0E7;--stat-muted:#D7DDCC;
+}
+#account-statistics .creator-stat-card[data-account-stat="engagements"] {
+  --stat-bg:linear-gradient(145deg,#BC9973,#A98562);
+  --stat-border:#CBAE8B;--stat-ink:#211C19;--stat-muted:#342B25;
+  --stat-scheme:light;
+}
+#account-statistics .creator-stat-card[data-account-stat="reach"] {
+  --stat-bg:linear-gradient(145deg,#89563C,#593B2E);
+  --stat-border:#A87B60;--stat-ink:#F5F0E7;--stat-muted:#EDE2D3;
+}
+#account-statistics .creator-stat-number {color:var(--stat-ink)}
+#account-statistics .creator-stat-card .eyebrow,
+#account-statistics .creator-stat-context {color:var(--stat-muted)}
 #account-statistics .account-statistics-note {margin-top:8px}
 
 @media(max-width:600px) {
