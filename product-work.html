@@ -90,6 +90,7 @@
     .footer .wordmark.brand-lockup span{font-size:10px;letter-spacing:1.8px}
     @media(max-width:700px){.brand-lockup img{width:47px}.wordmark.brand-lockup{gap:9px}.wordmark.brand-lockup span{font-size:10px;letter-spacing:1.7px}}
   </style>
+<link rel="stylesheet" href="studio-refinements.css?v=20261204-2">
 </head>
 <body class="product-archive">
   <header class="site-header">
@@ -150,11 +151,13 @@
   <dialog class="image-lightbox" aria-label="Expanded product photograph">
     <button class="lightbox-close" type="button" aria-label="Close enlarged image">×</button>
     <button class="lightbox-nav lightbox-previous" type="button" aria-label="Previous photo">‹</button>
-    <img class="lightbox-image" src="" alt="">
+    <div class="lightbox-stage"><img class="lightbox-image" alt=""><img class="lightbox-image lightbox-previous-image" alt="" aria-hidden="true"></div>
     <button class="lightbox-nav lightbox-next" type="button" aria-label="Next photo">›</button>
+    <div class="lightbox-thumbnails" aria-label="Choose a photograph" hidden></div>
     <p class="lightbox-counter" aria-live="polite"></p>
   </dialog>
   <footer class="footer"><a class="wordmark brand-lockup" href="index.html#top" aria-label="AJD Studio home"><img src="logo.svg?v=5" width="120" height="80" alt=""><span>AJD STUDIO</span></a><p>PHOTOGRAPHY · VISUAL STORYTELLING <a class="footer-social" href="https://www.instagram.com/ajd.techspace/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a></p><p>BASED IN WAGGA WAGGA, NSW 2650, AUSTRALIA<br>Est. 2024</p></footer>
+  <script src="studio-refinements.js?v=20261204-2"></script>
   <script>
     (() => {
       const toggle = document.querySelector(".menu-toggle");
@@ -163,58 +166,17 @@
         const open = nav.classList.toggle("open");
         toggle.setAttribute("aria-expanded", String(open));
       });
-      const dialog = document.querySelector(".image-lightbox");
-      const enlarged = dialog.querySelector(".lightbox-image");
-      const counter = dialog.querySelector(".lightbox-counter");
-      const photos = Array.from(document.querySelectorAll(".archive-grid img"));
-      let activePhotos = [], activeIndex = 0, startX = 0, startY = 0;
-      const show = (index) => {
-        activeIndex = (index + activePhotos.length) % activePhotos.length;
-        const photo = activePhotos[activeIndex];
-        enlarged.src = photo.dataset.full || photo.currentSrc || photo.src;
-        enlarged.alt = photo.alt;
-        counter.textContent = (activeIndex + 1) + " / " + activePhotos.length;
-        dialog.querySelector(".lightbox-previous").hidden = activePhotos.length < 2;
-        dialog.querySelector(".lightbox-next").hidden = activePhotos.length < 2;
-      };
-      const open = (photo) => {
-        const group = photo.closest(".archive-grid");
-        activePhotos = Array.from(group.querySelectorAll("img"));
-        show(activePhotos.indexOf(photo));
-        dialog.showModal();
-      };
+      nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false')}));
+      document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false')}});
       document.querySelectorAll(".archive-grid").forEach(row => {
         row.addEventListener("keydown", event => {
           if (event.target.closest("button, a, input, textarea, select")) return;
           if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
             event.preventDefault();
-            row.scrollBy({left:event.key === "ArrowRight" ? 340 : -340, behavior:"smooth"});
+            row.scrollBy({left:event.key === "ArrowRight" ? 340 : -340, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
           }
         });
       });
-      photos.forEach(photo => {
-        photo.setAttribute("role","button");
-        photo.setAttribute("aria-label","View larger: " + photo.alt);
-        photo.addEventListener("click", () => open(photo));
-        photo.addEventListener("keydown", e => { if(e.key === "Enter" || e.key === " "){e.preventDefault();open(photo);} });
-      });
-      dialog.querySelector(".lightbox-previous").addEventListener("click", () => show(activeIndex - 1));
-      dialog.querySelector(".lightbox-next").addEventListener("click", () => show(activeIndex + 1));
-      dialog.querySelector(".lightbox-close").addEventListener("click", () => dialog.close());
-      document.addEventListener("keydown", e => {
-        if(!dialog.open) return;
-        if(e.key === "ArrowLeft") show(activeIndex - 1);
-        if(e.key === "ArrowRight") show(activeIndex + 1);
-      });
-      dialog.addEventListener("touchstart", e => { if(e.touches.length===1){startX=e.touches[0].clientX;startY=e.touches[0].clientY;} }, {passive:true});
-      dialog.addEventListener("touchend", e => {
-        if(!startX || !e.changedTouches.length) return;
-        const dx=e.changedTouches[0].clientX-startX, dy=e.changedTouches[0].clientY-startY;
-        if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.2) show(activeIndex+(dx<0?1:-1));
-        startX=0;startY=0;
-      }, {passive:true});
-      dialog.addEventListener("click", e => { if(e.target===dialog) dialog.close(); });
-      dialog.addEventListener("close", () => { enlarged.src=""; activePhotos=[]; activeIndex=0; });
     })();
   </script>
 </body>
