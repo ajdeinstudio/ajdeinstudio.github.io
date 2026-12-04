@@ -631,7 +631,7 @@ body.collaboration-page .package::before {
       const previous=bestByCountry.get(code);
       if(!previous||item.count>previous.count) bestByCountry.set(code,{...item,city:parts[0],country:code});
     }
-    return topCountries.map(item=>bestByCountry.get(item.label.toUpperCase())).filter(Boolean);
+    return topCountries.map(item=>bestByCountry.get(item.label.toUpperCase())).filter(Boolean).sort((a,b)=>b.count-a.count);
   }
   function render(dimension, input, countryInput) {
     const card = section.querySelector('[data-dimension="'+dimension+'"]');
