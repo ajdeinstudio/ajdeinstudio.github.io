@@ -48,16 +48,18 @@
     .motion.section{padding-top:0}
     .motion-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
     .motion-card{min-width:0}
-    .motion-player{position:relative;background:var(--olive);border:1px solid var(--line)}
+    .motion-player{position:relative;background:var(--olive);border:1px solid var(--line);container-type:inline-size}
     .motion-load{width:100%;aspect-ratio:9/16;background:linear-gradient(155deg,#504137,var(--olive) 60%,#211C19);border:0;color:var(--ink);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;cursor:pointer;font-family:var(--sans);font-size:10px;letter-spacing:1.6px;transition:background .25s ease}
     .motion-load:hover{background:#504137}
     .motion-load:focus-visible{outline:2px solid var(--fox);outline-offset:-4px}
     .motion-number{position:absolute;top:18px;left:18px;color:#AFA092;font-size:10px}
     .motion-provider{position:absolute;bottom:18px;color:#AFA092;font-size:9px}
-    .motion-player iframe{display:block;border:0;width:100%;height:clamp(460px,54vw,760px);background:var(--paper)}
+    /* Instagram uses a portrait media panel plus its profile and action rows.
+       Size the embed to its own card width, not the entire browser viewport. */
+    .motion-player iframe{display:block;border:0;width:100%;height:530px;height:calc(125cqw + 190px);background:var(--paper)}
     .motion-link{display:inline-block;margin-top:14px}
     .motion-disclosure{font-size:11px;line-height:1.7;color:var(--muted);margin-top:20px}
-    @media(max-width:700px){.motion-grid{grid-template-columns:1fr;gap:28px;max-width:420px;margin:0 auto}.motion-player iframe{height:clamp(500px,150vw,740px)}.motion-load{aspect-ratio:9/16}}
+    @media(max-width:700px){.motion-grid{grid-template-columns:1fr;gap:28px;max-width:420px;margin:0 auto}.motion-load{aspect-ratio:9/16}}
 
     .motion-load{position:relative;isolation:isolate;overflow:hidden}
     .motion-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;transition:transform var(--ajd-hover) var(--ajd-ease)}
@@ -94,7 +96,7 @@
       .motion-grid{display:flex;overflow-x:auto;scroll-snap-type:x proximity;max-width:none;gap:14px;padding:2px 2px 12px}
       .motion-card{flex:0 0 min(64vw,240px);scroll-snap-align:start}
       .motion-card:has(iframe){flex-basis:min(100%,420px)}
-      .motion-player iframe{height:clamp(500px,135vw,720px)}
+      @supports not (width:1cqw){.motion-player iframe{height:650px}}
       .motion-stats{gap:12px}
       .motion-link{letter-spacing:1px}
       .motion .section-heading{margin-bottom:24px}
