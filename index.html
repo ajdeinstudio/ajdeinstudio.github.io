@@ -348,6 +348,7 @@ html {scroll-padding-top:100px}
 .homepage .hero-fade-layer {position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;z-index:1;pointer-events:none}
 .homepage .hero-motion-controls {position:absolute;z-index:4;bottom:-6px;right:12%;display:flex;align-items:center;gap:7px;color:#655E53}
 .homepage .hero-motion-controls[hidden]{display:none}
+.homepage .hero-location {display:inline-block;margin-top:.3em}
 .homepage .hero-motion-controls button {display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid #CDBCA6;background:#F5F0E7;color:#34392C;font:500 17px/1 var(--sans);cursor:pointer;transition:background var(--ajd-fast),color var(--ajd-fast),transform var(--ajd-fast)}
 .homepage .hero-motion-status {display:flex;flex-direction:column;align-items:center;gap:4px}
 .homepage .hero-motion-track {display:block;width:100%;height:2px;background:#CDBCA680;border-radius:2px;overflow:hidden}
@@ -391,7 +392,7 @@ html {scroll-padding-top:100px}
  .homepage .hero h1 {font-size:clamp(42px,10vw,66px);letter-spacing:-.05em}
  .homepage .hero-art-stack {height:clamp(280px,77vw,390px)}
  .homepage .hero-motion-controls {bottom:-8px}
- .homepage .hero-motion-controls button {width:32px;height:32px}
+ .homepage .hero-motion-controls button {width:44px;height:44px}
  .homepage .service-collaboration:hover,.homepage .service-collaboration:focus-visible {padding-inline:6px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -581,7 +582,7 @@ body.homepage #work .project-meta {border:0;box-shadow:none;background:transpare
     <section class="hero">
       <div class="hero-copy">
         <h1>Visuals that move<br><em>your brand.</em></h1>
-        <p class="hero-intro">Food and product photography and short-form video from Wagga Wagga, NSW.</p>
+        <p class="hero-intro">Food and product photography and short-form videos<br><span class="hero-location">Based in Wagga Wagga, NSW.</span></p>
         <div class="hero-actions"><a class="portfolio-action portfolio-action-primary" href="#work">VIEW SELECTED WORK <span aria-hidden="true">↘</span></a><a class="portfolio-action" href="#contact">DISCUSS A PROJECT <span aria-hidden="true">↗</span></a></div>
       </div>
       <div class="hero-art hero-art-stack" aria-label="Layered rotating highlights from previous AJD Studio work">
@@ -633,7 +634,7 @@ body.homepage #work .project-meta {border:0;box-shadow:none;background:transpare
             </div>
           </div>
           <div class="project-meta"><div><h3>Product</h3><p>Commercial · E-commerce · Campaigns</p></div><span class="portfolio-index" aria-hidden="true">02</span></div>
-          <a class="portfolio-action portfolio-project-link product-more-link" href="product-work.html">VIEW PRODUCT WORK <span aria-hidden="true">↗</span></a>
+          <a class="portfolio-action portfolio-project-link product-more-link" href="product-work.html">View other works <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
