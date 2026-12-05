@@ -116,10 +116,11 @@
      if(dialog.open)return;
      const group=photo.closest('.product-set-grid,.visual-food,.archive-grid');
      const groupPhotos=group?[...group.querySelectorAll('img')]:[photo];
-     items=groupPhotos.map(p=>{const full=p.dataset.full||p.currentSrc||p.src;return {thumb:p.classList.contains('hero-highlight-front')?p.src:(p.currentSrc||p.src),full,screen:p.dataset.screen||full.replace(/\.jpe?g$/i,'-screen.webp'),alt:p.alt}});opener=photo;
+     const featured=photo.ajdFeaturedPhotos;
+     items=featured||groupPhotos.map(p=>{const full=p.dataset.full||p.currentSrc||p.src;return {thumb:p.classList.contains('hero-highlight-front')?p.src:(p.currentSrc||p.src),full,screen:p.dataset.screen||full.replace(/\.jpe?g$/i,'-screen.webp'),alt:p.alt}});opener=photo;
      strip.replaceChildren();const single=items.length<2;strip.hidden=single;prev.hidden=single;next.hidden=single;dialog.classList.toggle('is-single',single);
      if(!single)items.forEach((item,i)=>{const b=document.createElement('button'),img=new Image();b.type='button';b.setAttribute('aria-label','View photograph '+(i+1));img.src=item.thumb;img.alt='';img.decoding='async';img.loading='lazy';b.append(img);b.onclick=()=>select(i);strip.append(b)});
-     dialog.showModal();document.body.classList.add('ajd-gallery-open');select(groupPhotos.indexOf(photo),true);close.focus({preventScroll:true});
+     dialog.showModal();document.body.classList.add('ajd-gallery-open');select(featured?Math.max(0,featured.findIndex(item=>item.thumb===photo.getAttribute('src'))):groupPhotos.indexOf(photo),true);close.focus({preventScroll:true});
    }
    photos.forEach(photo=>{photo.classList.add('zoomable-photo');photo.tabIndex=0;photo.setAttribute('role','button');photo.setAttribute('aria-label','View larger: '+photo.alt);photo.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();open(photo)});photo.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();open(photo)}})});
    prev.onclick=()=>select(index-1);next.onclick=()=>select(index+1);close.onclick=()=>dialog.close();
