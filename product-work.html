@@ -190,12 +190,6 @@ body:is(.homepage,.product-archive) .photo-frame:has(img:focus:not(:focus-visibl
 body.product-archive .archive-intro {padding-block:clamp(48px,6.5vw,82px) 24px}
 body.product-archive .archive-intro h1 {font-size:clamp(46px,6vw,78px)}
 body.product-archive .archive-intro-actions {display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
-body.product-archive .archive-collection-index {padding:0 6.2vw 22px}
-body.product-archive .archive-collection-index>div {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-body.product-archive .archive-collection-index a {display:flex;align-items:center;gap:9px;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--ajd-radius-control);corner-shape:squircle;box-sizing:border-box;color:var(--ink);text-decoration:none;background:var(--ajd-gradient-sand);transition:background-color var(--ajd-fast) ease,border-color var(--ajd-fast) ease}
-body.product-archive .archive-collection-index a>span {font-size:10px;color:var(--accent);flex:none}
-body.product-archive .archive-collection-index a>strong {font:500 12px/1.35 var(--sans);flex:1;min-width:0}
-body.product-archive .archive-collection-index a:hover {border-color:#A98C6B;background:#E9E0D2}
 body.product-archive .archive-gallery {padding-block:10px clamp(32px,5vw,65px)}
 body.product-archive .archive-collection {padding:24px 0 28px;scroll-margin-top:95px}
 body.product-archive .archive-heading {align-items:flex-end;gap:14px;margin-bottom:12px}
@@ -217,9 +211,6 @@ body.product-archive .archive-contact-cta h2 em {font-family:var(--serif)}
 body.product-archive .archive-contact-cta p:not(.eyebrow) {font-size:13px;line-height:1.6;color:var(--muted);max-width:480px}
 body.product-archive .archive-cta-actions {display:flex;flex-direction:column;align-items:stretch;gap:8px;flex-shrink:0}
 @media(max-width:700px){
- body.product-archive .archive-collection-index>div {grid-template-columns:repeat(2,minmax(0,1fr))}
- body.product-archive .archive-collection-index a {padding:8px 9px}
- body.product-archive .archive-collection-index a>strong {font-size:11px}
  body.product-archive .archive-collection {padding-block:20px 22px}
  body.product-archive .archive-heading {align-items:flex-start;flex-wrap:wrap;gap:6px;margin-bottom:10px}
  body.product-archive .archive-heading span {font-size:9px}
@@ -228,7 +219,6 @@ body.product-archive .archive-cta-actions {display:flex;flex-direction:column;al
  body.product-archive .archive-grid>.photo-frame img {max-height:520px}
  body.product-archive .archive-contact-cta {flex-direction:column;align-items:stretch}
 }
-@media(prefers-reduced-motion:reduce){body.product-archive .archive-collection-index a {transition:none}}
 </style>
 <link rel="stylesheet" href="portfolio-polish.css?v=20261204-1">
 <link rel="stylesheet" href="visual-audit.css?v=20261205-mobile">
@@ -247,7 +237,7 @@ body.product-archive .archive-cta-actions {display:flex;flex-direction:column;al
       <h1>Product <em>work.</em></h1>
       <div class="archive-intro-actions"><a class="portfolio-action" href="index.html#work">↖ BACK TO MY WORKS</a><a class="portfolio-action portfolio-action-primary" href="index.html?service=Product%20photography#contact">DISCUSS A PRODUCT SHOOT <span aria-hidden="true">↗</span></a></div>
     </section>
-    <nav class="archive-collection-index" aria-label="Jump to product collection"><p class="eyebrow">04 COLLECTIONS / 18 PHOTOGRAPHS</p><div><a href="#keychron-q11-ultra"><span>01</span><strong>Keychron Q11 Ultra</strong><span aria-hidden="true">↘</span></a><a href="#keychron-g3"><span>02</span><strong>Keychron G3</strong><span aria-hidden="true">↘</span></a><a href="#nuphy-node-75"><span>03</span><strong>NuPhy Node 75</strong><span aria-hidden="true">↘</span></a><a href="#chilkey-nd104"><span>04</span><strong>Chilkey ND104</strong><span aria-hidden="true">↘</span></a></div></nav><section class="archive-gallery" aria-label="Product photography collections">
+    <section class="archive-gallery" aria-label="Product photography collections">
       <article class="archive-collection" id="keychron-q11-ultra" aria-labelledby="keychron-q11-ultra-title">
         <div class="archive-heading"><h2 id="keychron-q11-ultra-title">Keychron Q11 Ultra</h2><span>COLLECTION 01 / 03 IMAGES</span></div>
         <div class="archive-grid" id="keychron-q11-ultra-gallery" tabindex="0" role="region" aria-label="Scroll through Keychron Q11 Ultra photographs">
