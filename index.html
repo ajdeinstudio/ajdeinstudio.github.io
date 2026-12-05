@@ -95,6 +95,13 @@
     .featured-brands-list a:hover,.featured-brands-list a:focus-visible{color:var(--accent)}
     .featured-brands-list a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
     @media(prefers-reduced-motion:reduce){.featured-brands-list a{transition:none}}
+    .motion-navigation{display:none}
+    @media(max-width:700px){
+      .motion-navigation:not([hidden]){display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+      .motion-navigation button{width:44px;height:44px;border:1px solid currentColor;border-radius:50%;background:transparent;color:inherit;font-size:24px;cursor:pointer}
+      .motion-navigation button:disabled{opacity:.4;cursor:default}
+      .motion-navigation button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+    }
     /* Compact Reel previews; retain portrait proportions and full player links. */
     .motion.section{padding-bottom:clamp(38px,6vw,72px)}
     .motion .section-heading{margin-bottom:30px}
@@ -632,7 +639,7 @@ body.homepage #work .project-meta {border:0;box-shadow:none;background:transpare
         <div><p class="eyebrow">MOTION / VISUAL STORYTELLING</p><h2 id="motion-title">In motion<span class="period">.</span></h2></div>
         <p class="section-description">Product showcases, brand storytelling and short-form social content.</p>
       </div>
-      <div class="motion-grid">
+      <div class="motion-grid" id="motion-reels">
         <article class="motion-card">
           <div class="motion-player" data-reel="DV38dFoCen-">
             <button type="button" class="motion-load" aria-label="Load Instagram Reel 1">
@@ -666,6 +673,10 @@ body.homepage #work .project-meta {border:0;box-shadow:none;background:transpare
           <div class="motion-stats" hidden><span class="motion-stat" data-metric="views" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span class="motion-stat-value"></span></span><span class="motion-stat" data-metric="likes" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><span class="motion-stat-value"></span></span></div>
           <a class="text-link motion-link" href="https://www.instagram.com/reel/DUQI7U2Ec1R/" target="_blank" rel="noopener noreferrer">VIEW ON INSTAGRAM <span>↗</span></a>
         </article>
+      </div>
+      <div class="motion-navigation" role="group" aria-label="Browse reels" hidden>
+        <button type="button" aria-controls="motion-reels" aria-label="Previous reel">‹</button>
+        <button type="button" aria-controls="motion-reels" aria-label="Next reel">›</button>
       </div>
       <p class="motion-updated" hidden></p>
     </section>
@@ -897,6 +908,36 @@ body.homepage #work .project-meta {border:0;box-shadow:none;background:transpare
 </script>
 
   <script>
+    (() => {
+      const grid = document.getElementById('motion-reels');
+      const navigation = document.querySelector('.motion-navigation');
+      const [previous, next] = navigation.querySelectorAll('button');
+      const cards = Array.from(grid.children);
+      const motionReduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+      function updateNavigation() {
+        const end = grid.scrollWidth - grid.clientWidth;
+        navigation.hidden = end <= 2;
+        previous.disabled = grid.scrollLeft <= 2;
+        next.disabled = grid.scrollLeft >= end - 2;
+      }
+
+      function move(direction) {
+        const first = cards[0].getBoundingClientRect().left;
+        const positions = cards.map(card => card.getBoundingClientRect().left - first);
+        const left = grid.scrollLeft;
+        const target = direction > 0
+          ? positions.find(position => position > left + 2)
+          : positions.reverse().find(position => position < left - 2);
+        grid.scrollTo({left: target ?? 0, behavior: motionReduced.matches ? 'auto' : 'smooth'});
+      }
+
+      previous.addEventListener('click', () => move(-1));
+      next.addEventListener('click', () => move(1));
+      grid.addEventListener('scroll', updateNavigation, {passive:true});
+      window.addEventListener('resize', updateNavigation);
+      updateNavigation();
+    })();
     (() => {
       const section = document.getElementById('motion');
       if (!section) return;
