@@ -562,6 +562,7 @@ body.homepage #work .project-meta {border:0;box-shadow:none;background:transpare
 .contact-icon:hover {color:var(--brand-espresso,#211c19);background:#D3B592;border-color:#D3B592}
 .contact-icon:focus-visible {outline:2px solid #D3B592;outline-offset:5px}
 </style>
+<style>.homepage .hero-art-stack {touch-action:pan-y pinch-zoom}</style>
 </head>
 <body class="homepage">
   <a class="ajd-skip-link" href="#top">Skip to content</a>
@@ -590,7 +591,7 @@ body.homepage #work .project-meta {border:0;box-shadow:none;background:transpare
         <div class="hero-motion-controls" aria-label="Featured photographs" hidden>
           <button type="button" class="hero-motion-prev" aria-label="Previous featured photograph">‹</button>
           <div class="hero-motion-status"><span class="hero-motion-count" aria-live="off">01 / 24</span><span class="hero-motion-track" aria-hidden="true"><span class="hero-motion-progress"></span></span></div>
-          <button type="button" class="hero-motion-next" aria-label="Next featured photograph">›</button><button type="button" class="hero-motion-pause" aria-label="Pause featured photographs" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
+          <button type="button" class="hero-motion-next" aria-label="Next featured photograph">›</button>
         </div>
       </div>
     </section>
@@ -772,7 +773,7 @@ body.homepage #work .project-meta {border:0;box-shadow:none;background:transpare
   </dialog>
 
   <footer class="footer ajd-unified-footer"><a class="wordmark brand-lockup" href="#top" aria-label="AJD Studio home"><img src="logo-olive.svg?v=1" width="120" height="80" alt=""><span>AJD STUDIO</span></a><div class="ajd-footer-middle"><span>PHOTOGRAPHY · VIDEOGRAPHY · CONTENT CREATION</span><a class="footer-social" href="https://www.instagram.com/ajd.techspace/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a></div><div class="ajd-footer-location"><span>BASED IN WAGGA WAGGA, NSW 2650, AUSTRALIA</span><span>Est. 2024</span></div></footer>
-  <script src="studio-refinements.js?v=20261204-portfolio7"></script>
+  <script src="studio-refinements.js?v=20261204-hero-swipe1"></script>
   
   <script>
     (() => {
@@ -790,17 +791,18 @@ body.homepage #work .project-meta {border:0;box-shadow:none;background:transpare
       order.unshift(library[initial<0?0:initial]);
       const reduce=matchMedia('(prefers-reduced-motion: reduce)');
       const interval=6000, hover=matchMedia('(hover: hover) and (pointer: fine)');
-      let index=0,requested=0,request=0,visible=true,timer=0,loading=false,progressAnimation=null,paused=false;
+      let index=0,requested=0,request=0,visible=true,timer=0,loading=false,progressAnimation=null;
       const count=controls.querySelector('.hero-motion-count'),progress=controls.querySelector('.hero-motion-progress');
       const fade=document.createElement('div');fade.className='hero-fade-layer';fade.setAttribute('aria-hidden','true');front.parentElement.appendChild(fade);
       const full=path=>path.replace('-thumb.webp',path.includes('images/food/group-02/')?'.jpg':'.JPG');
-      const runAllowed=()=>!paused&&!loading&&!reduce.matches&&!document.hidden&&visible&&!art.querySelector(':focus-visible')&&!(hover.matches&&art.matches(':hover'))&&!document.querySelector('.image-lightbox')?.open;
+      front.ajdFeaturedPhotos=order.map((thumb,i)=>({
+        thumb,full:full(thumb),screen:thumb.replace('-thumb.webp','-screen.webp'),
+        alt:'AJD Studio featured photograph '+(i+1)
+      }));
+      const runAllowed=()=>!loading&&!reduce.matches&&!document.hidden&&visible&&!art.querySelector(':focus-visible')&&!(hover.matches&&art.matches(':hover'))&&!document.querySelector('.image-lightbox')?.open;
       const resetTimer=()=>{clearTimeout(timer);timer=0;progressAnimation?.cancel();progressAnimation=null;progress.style.transform='scaleX(0)'};
       const schedule=()=>{resetTimer();if(!runAllowed())return;progressAnimation=progress.animate?.([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:interval,easing:'linear',fill:'forwards'});timer=setTimeout(()=>{if(runAllowed())go(index+1);else schedule()},interval)};
       const updateCount=()=>{count.textContent=String(index+1).padStart(2,'0')+' / '+String(order.length).padStart(2,'0')};
-      const pause=controls.querySelector('.hero-motion-pause');
-      const syncPause=()=>{pause.setAttribute('aria-pressed',String(paused||reduce.matches));pause.setAttribute('aria-label',reduce.matches?'Automatic rotation disabled by reduced-motion preference':paused?'Resume featured photographs':'Pause featured photographs');pause.disabled=reduce.matches;pause.firstElementChild.textContent=paused||reduce.matches?'▶':'Ⅱ';controls.classList.toggle('is-paused',paused||reduce.matches)};
-      pause.addEventListener('click',()=>{paused=!paused;syncPause();if(paused)front.getAnimations?.().forEach(a=>a.cancel());schedule()});
       const go=async n=>{
         resetTimer();requested=(n+order.length)%order.length;const target=requested,token=++request;
         const path=order[target];loading=true;if(target===index){loading=false;schedule();return}
@@ -816,7 +818,7 @@ body.homepage #work .project-meta {border:0;box-shadow:none;background:transpare
         back.src=oldMiddle;middle.src=small(order[index]);front.sizes=heroSizes;front.srcset=variants[path];front.src=path;front.dataset.full=full(path);front.alt=path.includes('/food/')?'Selected food photography by AJD Studio':path.includes('group-01/')?'Keychron Q11 Ultra product photography':path.includes('group-02/')?'Keychron G3 product photography':path.includes('group-03/')?'NuPhy Node 75 product photography':'Chilkey ND104 product photography';front.setAttribute('aria-label','View larger: '+front.alt);
         if(!reduce.matches&&fade.animate){
           fade.animate([{opacity:1},{opacity:0}],{duration:500,easing:'cubic-bezier(.2,.65,.3,1)'});
-          if(!paused)front.animate([{transform:'scale(1)'},{transform:'scale(1.035)'}],{duration:interval,easing:'ease-out',fill:'forwards'});
+          front.animate([{transform:'scale(1)'},{transform:'scale(1.035)'}],{duration:interval,easing:'ease-out',fill:'forwards'});
         }
         const tone=path.includes('/food/')?'#BC997366':path.includes('group-03')?'#8196A36B':'#A9B09866';
         art.style.setProperty('--hero-glow',tone);
@@ -824,14 +826,35 @@ body.homepage #work .project-meta {border:0;box-shadow:none;background:transpare
       };
       controls.querySelector('.hero-motion-prev').addEventListener('click',()=>go(requested-1));
       controls.querySelector('.hero-motion-next').addEventListener('click',()=>go(requested+1));
-      const onReduce=()=>{front.getAnimations?.().forEach(a=>a.cancel());fade.getAnimations?.().forEach(a=>a.cancel());syncPause();schedule()};
+      let touchStart=null;
+      art.addEventListener('touchstart',event=>{
+        const touch=event.touches.length===1&&event.touches[0];
+        touchStart=touch?{id:touch.identifier,x:touch.clientX,y:touch.clientY}:null;
+        if(touchStart)resetTimer();
+      },{passive:true});
+      art.addEventListener('touchend',event=>{
+        const start=touchStart;
+        touchStart=null;
+        const touch=start&&Array.from(event.changedTouches).find(point=>point.identifier===start.id);
+        if(touch&&!event.touches.length){
+          const dx=touch.clientX-start.x,dy=touch.clientY-start.y;
+          if(Math.abs(dx)>34&&Math.abs(dx)>Math.abs(dy)*1.25){
+            if(event.cancelable)event.preventDefault();
+            go(requested+(dx<0?1:-1));
+            return;
+          }
+        }
+        schedule();
+      },{passive:false});
+      art.addEventListener('touchcancel',()=>{touchStart=null;schedule()},{passive:true});
+      const onReduce=()=>{front.getAnimations?.().forEach(a=>a.cancel());fade.getAnimations?.().forEach(a=>a.cancel());schedule()};
       reduce.addEventListener?.('change',onReduce);
       if('IntersectionObserver'in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;schedule()},{threshold:.1}).observe(art);
       document.addEventListener('visibilitychange',schedule);
       art.addEventListener('pointerenter',schedule);art.addEventListener('pointerleave',schedule);
       art.addEventListener('focusin',schedule);art.addEventListener('focusout',()=>requestAnimationFrame(schedule));
       document.querySelector('.image-lightbox')?.addEventListener('close',()=>requestAnimationFrame(schedule));
-      controls.hidden=false;syncPause();updateCount();schedule();
+      controls.hidden=false;updateCount();schedule();
     })();
 
 
