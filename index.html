@@ -852,7 +852,7 @@ body.homepage #work .project-meta {border:0;box-shadow:none;background:transpare
             headers: { 'Accept': 'application/json' }
           });
           if (!response.ok) {
-            feedback.textContent = 'Your enquiry could not be confirmed. Please try again or contact me on Instagram.';
+            feedback.textContent = 'Delivery could not be confirmed. Check your connection and try again, or use the email or Instagram links below.';
             return;
           }
           form.reset();
@@ -862,7 +862,7 @@ body.homepage #work .project-meta {border:0;box-shadow:none;background:transpare
           confirmation.focus({ preventScroll: true });
           confirmation.scrollIntoView({ block: 'start' });
         } catch (error) {
-          feedback.textContent = 'Unable to confirm delivery. Please check your connection or contact me on Instagram before retrying.';
+          feedback.textContent = 'Delivery could not be confirmed. Check your connection and try again, or use the email or Instagram links below.';
         } finally {
           sending = false;
           fieldset.disabled = false;
