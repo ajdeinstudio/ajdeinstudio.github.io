@@ -1174,17 +1174,33 @@ body.collaboration-page .cb-floating.cb-floating-inactive {pointer-events:none}
 </style>
 <style>.ajd-link-arrow{display:inline-block;vertical-align:-.125em;flex:none}</style>
 <style>
-  #standalone .dd-offer-reel .dd-offer-enquiry {
-    color:#F5F0E7;
+  body.collaboration-page #standalone .dd-offer .dd-offer-enquiry,
+  body.collaboration-page #packages .package .choose {
+    background:#F5F0E7;
+    color:#34392C;
+    border-color:#A98C6B;
+  }
+  body.collaboration-page #packages .package.cb-selected {
     background:#34392C;
+    color:#F5F0E7;
+    border-color:#BC9973;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 6px 18px rgba(41,46,37,.14);
+  }
+  body.collaboration-page #packages .package.cb-selected .eyebrow,
+  body.collaboration-page #packages .package.cb-selected li::before {color:#D3B592}
+  body.collaboration-page #packages .package.cb-selected .bundle-purpose {color:#E9E0D2}
+  body.collaboration-page #packages .package.cb-selected .package-continuous-outline path {stroke:#BC9973;stroke-width:1.8}
+  body.collaboration-page #standalone .dd-offer.cb-selected .dd-offer-enquiry,
+  body.collaboration-page #packages .package.cb-selected .choose {
+    background:#BC9973;
+    color:#211C19;
     border-color:#BC9973;
   }
-  #standalone .dd-offer-reel .dd-offer-enquiry:is(:hover,:focus-visible),
-  #standalone .dd-offer-reel.cb-selected .dd-offer-enquiry {
-    color:#211C19;
+  body.collaboration-page #standalone .dd-offer .dd-offer-enquiry:is(:hover,:focus-visible),
+  body.collaboration-page #packages .package .choose:is(:hover,:focus-visible) {
     background:#D3B592;
+    color:#211C19;
   }
-  #packages .package.cb-selected {outline:2px solid #89563C;outline-offset:2px}
 </style>
 </head><body class="collaboration-page">
 <a class="ajd-skip-link" href="#main-content">Skip to content</a>
