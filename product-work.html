@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow, noimageindex">
   <meta name="description" content="Explore AJD Studio’s product photography portfolio, including Keychron, NuPhy and Chilkey keyboards and mice, with detailed close-ups and creative product compositions.">
-  <meta name="theme-color" content="#211C19">
+  <meta name="theme-color" content="#F4F0E8">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=5">
   <link rel="canonical" href="https://ajd-studio.ajdeinss.workers.dev/product-work.html">
   <meta property="og:type" content="website">
@@ -226,29 +226,45 @@ body.product-archive .archive-cta-actions {display:flex;flex-direction:column;al
 <link rel="stylesheet" href="portfolio-polish.css?v=20261204-1">
 <link rel="stylesheet" href="visual-audit.css?v=20261205-mobile">
 <style>
-  body.product-archive .archive-collection-featured {padding-top:clamp(14px,2vw,24px)}
-  body.product-archive .archive-collection-featured .archive-heading {margin-bottom:10px}
-  body.product-archive .archive-collection-featured {
-    position:relative;
-    isolation:isolate;
+  body.product-archive {
+    --archive-paper:#F4F0E8;
+    --archive-olive:#2D3328;
+    --archive-stone:#D8D0C3;
+    --archive-muted:#5E6257;
+    background:var(--archive-paper);
+    color:var(--archive-olive);
   }
-  body.product-archive .archive-collection-featured::before {
-    content:"";
-    position:absolute;
-    inset:4px -12px 8px;
-    z-index:-1;
-    pointer-events:none;
-    border-radius:var(--ajd-radius-card);
-    background:
-      radial-gradient(ellipse at 22% 16%, rgba(165, 180, 130, .25), transparent 70%),
-      repeating-linear-gradient(135deg, rgba(214, 223, 196, .045) 0 1px, transparent 1px 5px),
-      linear-gradient(145deg, #323a2c, #22271f 90%);
-    box-shadow:inset 0 0 0 1px rgba(166, 177, 146, .18), 0 12px 30px rgba(16, 20, 14, .16);
+  body.product-archive .site-header {
+    background:var(--archive-paper);
+    border-color:var(--archive-stone);
+    box-shadow:none;
+  }
+  body.product-archive .archive-intro {padding-bottom:20px}
+  body.product-archive .archive-intro h1 {color:var(--archive-olive);margin-bottom:0}
+  body.product-archive .archive-intro-actions {margin-top:14px}
+  body.product-archive .archive-gallery {padding-top:0}
+  body.product-archive .archive-collection {
+    border-color:var(--archive-stone);
+    padding-top:clamp(14px,2vw,24px);
+  }
+  body.product-archive .archive-heading {margin-bottom:10px}
+  body.product-archive .archive-heading h2 {color:var(--archive-olive)}
+  body.product-archive :is(.archive-subheading,.archive-scroll-position,.archive-contact-cta p:not(.eyebrow)) {
+    color:var(--archive-muted);
+  }
+  body.product-archive .archive-collection .archive-grid {
+    background:transparent;
+    border:0;
+    padding:0;
+    scroll-padding-inline:0;
+    scrollbar-color:var(--archive-muted) transparent;
   }
   body.product-archive .archive-grid > .photo-frame {
     position:relative;
-    flex-basis:clamp(280px,31vw,440px);
+    flex-basis:calc((100% - 24px) / 3);
     aspect-ratio:4 / 5;
+    background:var(--archive-stone);
+    border-radius:6px;
   }
   body.product-archive .archive-grid > .photo-frame > img {
     position:absolute;
@@ -257,6 +273,28 @@ body.product-archive .archive-cta-actions {display:flex;flex-direction:column;al
     height:100%;
     max-height:none;
     object-fit:cover;
+    background:var(--archive-stone);
+  }
+  body.product-archive :is(.archive-intro-actions,.archive-cta-actions) .portfolio-action:not(.portfolio-action-primary),
+  body.product-archive .archive-scroll-controls button {
+    background:#EBE5DA;
+    border-color:var(--archive-stone);
+    color:var(--archive-olive);
+  }
+  body.product-archive :is(.archive-intro-actions,.archive-cta-actions) .portfolio-action-primary {
+    background:var(--archive-olive);
+    border-color:var(--archive-olive);
+    color:var(--archive-paper);
+  }
+  body.product-archive :is(.archive-intro-actions,.archive-cta-actions) .portfolio-action:hover,
+  body.product-archive .archive-scroll-controls button:hover:not(:disabled) {
+    background:var(--archive-stone);
+    border-color:var(--archive-muted);
+    color:var(--archive-olive);
+  }
+  body.product-archive .archive-contact-cta {
+    background:#EBE5DA;
+    border-color:var(--archive-stone);
   }
   @media (max-width:700px) {
     body.product-archive .archive-grid > .photo-frame {flex-basis:76vw;max-width:360px}
@@ -279,14 +317,14 @@ body.product-archive .archive-cta-actions {display:flex;flex-direction:column;al
       <div class="archive-intro-actions"><a class="portfolio-action" href="index.html#work"><svg class="ajd-link-arrow" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12l8-8m-6 0h6v6" transform="rotate(270 8 8)"/></svg> BACK TO MY WORKS</a><a class="portfolio-action portfolio-action-primary" href="index.html?service=Product%20photography#contact">DISCUSS A PRODUCT SHOOT <span aria-hidden="true"><svg class="ajd-link-arrow" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12l8-8m-6 0h6v6" transform="rotate(0 8 8)"/></svg></span></a></div>
     </section>
     <section class="archive-gallery" aria-label="Product photography collections">
-      <article class="archive-collection archive-collection-featured" id="keychron-q11-ultra" aria-labelledby="keychron-q11-ultra-title">
+      <article class="archive-collection" id="keychron-q11-ultra" aria-labelledby="keychron-q11-ultra-title">
         <div class="archive-heading"><h2 id="keychron-q11-ultra-title">Keychron Q11 Ultra</h2></div>
         <div class="archive-grid" id="keychron-q11-ultra-gallery" tabindex="0" role="region" aria-label="Scroll through Keychron Q11 Ultra photographs">
           <div class="photo-frame"><img src="images/products/group-01/1-thumb.webp" alt="Both halves of the Keychron Q11 Ultra split keyboard with loose switches and a keycap puller" loading="eager" fetchpriority="high" tabindex="0" decoding="async" data-full="images/products/group-01/1.JPG" data-screen="images/products/group-01/1-screen.webp" srcset="images/products/group-01/1-small.webp 540w, images/products/group-01/1-thumb.webp 1050w" sizes="(max-width: 700px) 76vw, 31vw"></div>
           <div class="photo-frame"><img src="images/products/group-01/2-thumb.webp" alt="Keychron Q11 Ultra keyboard half with a blue Escape key and a rotary knob" loading="eager" tabindex="0" decoding="async" data-full="images/products/group-01/2.JPG" data-screen="images/products/group-01/2-screen.webp" srcset="images/products/group-01/2-small.webp 540w, images/products/group-01/2-thumb.webp 1050w" sizes="(max-width: 700px) 82vw, 34vw"></div>
           <div class="photo-frame"><img src="images/products/group-01/8-thumb.webp" alt="Close-up of the Keychron Q11 Ultra keys with loose switches between the two halves" loading="eager" tabindex="0" decoding="async" data-full="images/products/group-01/8.JPG" data-screen="images/products/group-01/8-screen.webp" srcset="images/products/group-01/8-small.webp 540w, images/products/group-01/8-thumb.webp 1050w" sizes="(max-width: 700px) 82vw, 34vw"></div>
         </div><div class="archive-gallery-controls" hidden><div class="archive-scroll-controls"><button type="button" data-scroll="-1" aria-label="Scroll to previous Keychron Q11 Ultra photographs" aria-controls="keychron-q11-ultra-gallery">‹</button><span class="archive-scroll-position" aria-hidden="true">01 / 03</span><button type="button" data-scroll="1" aria-label="Scroll to next Keychron Q11 Ultra photographs" aria-controls="keychron-q11-ultra-gallery">›</button></div></div></article>
-      <article class="archive-collection archive-collection-featured" id="keychron-g3" aria-labelledby="keychron-g3-title">
+      <article class="archive-collection" id="keychron-g3" aria-labelledby="keychron-g3-title">
         <div class="archive-heading"><h2 id="keychron-g3-title">Keychron G3</h2></div>
         <div class="archive-grid archive-grid-four" id="keychron-g3-gallery" tabindex="0" role="region" aria-label="Scroll through Keychron G3 photographs">
           <div class="photo-frame"><img src="images/products/group-02/IMG_4440-thumb.webp" alt="Low side view of two Keychron G3 mice facing each other" loading="lazy" tabindex="0" decoding="async" data-full="images/products/group-02/IMG_4440.JPG" data-screen="images/products/group-02/IMG_4440-screen.webp" srcset="images/products/group-02/IMG_4440-small.webp 720w, images/products/group-02/IMG_4440-thumb.webp 1400w" sizes="(max-width: 700px) 76vw, 31vw"></div>
@@ -294,7 +332,7 @@ body.product-archive .archive-cta-actions {display:flex;flex-direction:column;al
           <div class="photo-frame"><img src="images/products/group-02/IMG_4427-thumb.webp" alt="Side profile of the black Keychron G3 mouse with orange thumb buttons" loading="lazy" tabindex="0" decoding="async" data-full="images/products/group-02/IMG_4427.JPG" data-screen="images/products/group-02/IMG_4427-screen.webp" srcset="images/products/group-02/IMG_4427-small.webp 540w, images/products/group-02/IMG_4427-thumb.webp 1050w" sizes="(max-width: 700px) 82vw, 34vw"></div>
           <div class="photo-frame"><img src="images/products/group-02/IMG_4439-thumb.webp" alt="Black and light-grey Keychron G3 mice with orange and blue scroll wheels" loading="lazy" tabindex="0" decoding="async" data-full="images/products/group-02/IMG_4439.JPG" data-screen="images/products/group-02/IMG_4439-screen.webp" srcset="images/products/group-02/IMG_4439-small.webp 540w, images/products/group-02/IMG_4439-thumb.webp 1050w" sizes="(max-width: 700px) 82vw, 34vw"></div>
         </div><div class="archive-gallery-controls" hidden><div class="archive-scroll-controls"><button type="button" data-scroll="-1" aria-label="Scroll to previous Keychron G3 photographs" aria-controls="keychron-g3-gallery">‹</button><span class="archive-scroll-position" aria-hidden="true">01 / 04</span><button type="button" data-scroll="1" aria-label="Scroll to next Keychron G3 photographs" aria-controls="keychron-g3-gallery">›</button></div></div></article>
-      <article class="archive-collection archive-collection-featured" id="nuphy-node-75" aria-labelledby="nuphy-node-75-title">
+      <article class="archive-collection" id="nuphy-node-75" aria-labelledby="nuphy-node-75-title">
         <div class="archive-heading"><div><h2 id="nuphy-node-75-title">NuPhy Node 75</h2><p class="archive-subheading">Featuring LeleLab Ocean Blue Low Profile Keycaps</p></div></div>
         <div class="archive-grid" id="nuphy-node-75-gallery" tabindex="0" role="region" aria-label="Scroll through NuPhy Node 75 photographs">
           <div class="photo-frame"><img src="images/products/group-03/DSC07445-thumb.webp" alt="Full view of the NuPhy Node 75 with blue LeleLab keycaps among pink flowers" loading="lazy" tabindex="0" decoding="async" data-full="images/products/group-03/DSC07445.JPG" data-screen="images/products/group-03/DSC07445-screen.webp" srcset="images/products/group-03/DSC07445-small.webp 540w, images/products/group-03/DSC07445-thumb.webp 1049w" sizes="(max-width: 700px) 76vw, 31vw"></div>
@@ -306,14 +344,14 @@ body.product-archive .archive-cta-actions {display:flex;flex-direction:column;al
           <div class="photo-frame"><img src="images/products/group-03/DSC07454-thumb.webp" alt="Blue LeleLab keycaps at the corner of the NuPhy Node 75 framed by leaves" loading="lazy" tabindex="0" decoding="async" data-full="images/products/group-03/DSC07454.JPG" data-screen="images/products/group-03/DSC07454-screen.webp" srcset="images/products/group-03/DSC07454-small.webp 540w, images/products/group-03/DSC07454-thumb.webp 1050w" sizes="(max-width: 700px) 82vw, 34vw"></div>
           <div class="photo-frame"><img src="images/products/group-03/DSC07455-thumb.webp" alt="Close-up of the blue LeleLab key rows framed by foliage" loading="lazy" tabindex="0" decoding="async" data-full="images/products/group-03/DSC07455.JPG" data-screen="images/products/group-03/DSC07455-screen.webp" srcset="images/products/group-03/DSC07455-small.webp 540w, images/products/group-03/DSC07455-thumb.webp 1050w" sizes="(max-width: 700px) 82vw, 34vw"></div>
         </div><div class="archive-gallery-controls" hidden><div class="archive-scroll-controls"><button type="button" data-scroll="-1" aria-label="Scroll to previous NuPhy Node 75 photographs" aria-controls="nuphy-node-75-gallery">‹</button><span class="archive-scroll-position" aria-hidden="true">01 / 08</span><button type="button" data-scroll="1" aria-label="Scroll to next NuPhy Node 75 photographs" aria-controls="nuphy-node-75-gallery">›</button></div></div></article>
-      <article class="archive-collection archive-collection-featured" id="chilkey-nd104" aria-labelledby="chilkey-nd104-title">
+      <article class="archive-collection" id="chilkey-nd104" aria-labelledby="chilkey-nd104-title">
         <div class="archive-heading"><h2 id="chilkey-nd104-title">Chilkey ND104</h2></div>
         <div class="archive-grid" id="chilkey-nd104-gallery" tabindex="0" role="region" aria-label="Scroll through Chilkey ND104 photographs">
           <div class="photo-frame"><img src="images/products/group-04/DSC07821-thumb.webp" alt="Angled view of the full-size Chilkey ND104 keyboard with its number pad" loading="lazy" tabindex="0" decoding="async" data-full="images/products/group-04/DSC07821.JPG" data-screen="images/products/group-04/DSC07821-screen.webp" srcset="images/products/group-04/DSC07821-small.webp 540w, images/products/group-04/DSC07821-thumb.webp 1050w" sizes="(max-width: 700px) 76vw, 31vw"></div>
           <div class="photo-frame"><img src="images/products/group-04/DSC07793-thumb.webp" alt="Close-up of a circular detail set into the Chilkey ND104 case" loading="lazy" tabindex="0" decoding="async" data-full="images/products/group-04/DSC07793.JPG" data-screen="images/products/group-04/DSC07793-screen.webp" srcset="images/products/group-04/DSC07793-small.webp 540w, images/products/group-04/DSC07793-thumb.webp 1050w" sizes="(max-width: 700px) 82vw, 34vw"></div>
           <div class="photo-frame"><img src="images/products/group-04/DSC07827-thumb.webp" alt="Close-up of the Chilkey ND104 with several keycaps removed to show the blue switches" loading="lazy" tabindex="0" decoding="async" data-full="images/products/group-04/DSC07827.JPG" data-screen="images/products/group-04/DSC07827-screen.webp" srcset="images/products/group-04/DSC07827-small.webp 540w, images/products/group-04/DSC07827-thumb.webp 1050w" sizes="(max-width: 700px) 82vw, 34vw"></div>
         </div><div class="archive-gallery-controls" hidden><div class="archive-scroll-controls"><button type="button" data-scroll="-1" aria-label="Scroll to previous Chilkey ND104 photographs" aria-controls="chilkey-nd104-gallery">‹</button><span class="archive-scroll-position" aria-hidden="true">01 / 03</span><button type="button" data-scroll="1" aria-label="Scroll to next Chilkey ND104 photographs" aria-controls="chilkey-nd104-gallery">›</button></div></div></article>
-      <article class="archive-collection archive-collection-featured" id="purple-and-black-keyboard" aria-labelledby="purple-and-black-keyboard-title">
+      <article class="archive-collection" id="purple-and-black-keyboard" aria-labelledby="purple-and-black-keyboard-title">
         <div class="archive-heading"><h2 id="purple-and-black-keyboard-title">Keychron Q1 Max Purple</h2></div>
         <div class="archive-grid" id="purple-and-black-keyboard-gallery" tabindex="0" role="region" aria-label="Scroll through Keychron Q1 Max Purple photographs">
           <div class="photo-frame"><img src="images/products/group-05/DSC00947-Edit-preview.jpeg" alt="Keychron Q1 Max Purple photographed overhead" loading="lazy" decoding="async" data-full="images/products/group-05/DSC00947-Edit.jpeg" data-screen="images/products/group-05/DSC00947-Edit.jpeg"></div>
@@ -326,7 +364,7 @@ body.product-archive .archive-cta-actions {display:flex;flex-direction:column;al
         </div>
         <div class="archive-gallery-controls" hidden><div class="archive-scroll-controls"><button type="button" data-scroll="-1" aria-label="Scroll to previous Keychron Q1 Max Purple photographs" aria-controls="purple-and-black-keyboard-gallery">‹</button><span class="archive-scroll-position" aria-hidden="true">01 / 07</span><button type="button" data-scroll="1" aria-label="Scroll to next Keychron Q1 Max Purple photographs" aria-controls="purple-and-black-keyboard-gallery">›</button></div></div>
       </article>
-      <article class="archive-collection archive-collection-featured" id="black-and-white-keycaps" aria-labelledby="black-and-white-keycaps-title">
+      <article class="archive-collection" id="black-and-white-keycaps" aria-labelledby="black-and-white-keycaps-title">
         <div class="archive-heading"><div><h2 id="black-and-white-keycaps-title">Womier SK75 TMR</h2><p class="archive-subheading">Featuring Womier Parametric Keycaps</p></div></div>
         <div class="archive-grid" id="black-and-white-keycaps-gallery" tabindex="0" role="region" aria-label="Scroll through Womier Parametric Keycaps on SK75 TMR photographs">
           <div class="photo-frame"><img src="images/products/group-06/DSC03571-preview.jpeg" alt="Womier Parametric Keycaps on SK75 TMR — Black keyboard with black and white graphic keycaps" loading="lazy" decoding="async" data-full="images/products/group-06/DSC03571.jpeg" data-screen="images/products/group-06/DSC03571.jpeg"></div>
@@ -336,7 +374,7 @@ body.product-archive .archive-cta-actions {display:flex;flex-direction:column;al
         </div>
         <div class="archive-gallery-controls" hidden><div class="archive-scroll-controls"><button type="button" data-scroll="-1" aria-label="Scroll to previous Womier Parametric Keycaps on SK75 TMR photographs" aria-controls="black-and-white-keycaps-gallery">‹</button><span class="archive-scroll-position" aria-hidden="true">01 / 04</span><button type="button" data-scroll="1" aria-label="Scroll to next Womier Parametric Keycaps on SK75 TMR photographs" aria-controls="black-and-white-keycaps-gallery">›</button></div></div>
       </article>
-      <article class="archive-collection archive-collection-featured" id="red-gaming-mouse" aria-labelledby="red-gaming-mouse-title">
+      <article class="archive-collection" id="red-gaming-mouse" aria-labelledby="red-gaming-mouse-title">
         <div class="archive-heading"><h2 id="red-gaming-mouse-title">Fantech Tanto Pro Red</h2></div>
         <div class="archive-grid" id="red-gaming-mouse-gallery" tabindex="0" role="region" aria-label="Scroll through Fantech Tanto Pro Red photographs">
           <div class="photo-frame"><img src="images/products/group-07/DSC03657-preview.jpeg" alt="Fantech Tanto Pro Red — Overhead angle on the red mouse and scroll wheel" loading="lazy" decoding="async" data-full="images/products/group-07/DSC03657.jpeg" data-screen="images/products/group-07/DSC03657.jpeg"></div>
@@ -347,7 +385,7 @@ body.product-archive .archive-cta-actions {display:flex;flex-direction:column;al
         </div>
         <div class="archive-gallery-controls" hidden><div class="archive-scroll-controls"><button type="button" data-scroll="-1" aria-label="Scroll to previous Fantech Tanto Pro Red photographs" aria-controls="red-gaming-mouse-gallery">‹</button><span class="archive-scroll-position" aria-hidden="true">01 / 05</span><button type="button" data-scroll="1" aria-label="Scroll to next Fantech Tanto Pro Red photographs" aria-controls="red-gaming-mouse-gallery">›</button></div></div>
       </article>
-      <article class="archive-collection archive-collection-featured" id="black-and-amber-keyboard" aria-labelledby="black-and-amber-keyboard-title">
+      <article class="archive-collection" id="black-and-amber-keyboard" aria-labelledby="black-and-amber-keyboard-title">
         <div class="archive-heading"><h2 id="black-and-amber-keyboard-title">Keychron Wukong</h2></div>
         <div class="archive-grid" id="black-and-amber-keyboard-gallery" tabindex="0" role="region" aria-label="Scroll through Keychron Wukong photographs">
           <div class="photo-frame"><img src="images/products/group-08/DSC04193-preview.jpeg" alt="Keychron Wukong — Black keyboard with amber keycaps under low light" loading="lazy" decoding="async" data-full="images/products/group-08/DSC04193.jpeg" data-screen="images/products/group-08/DSC04193.jpeg"></div>
@@ -359,7 +397,7 @@ body.product-archive .archive-cta-actions {display:flex;flex-direction:column;al
         </div>
         <div class="archive-gallery-controls" hidden><div class="archive-scroll-controls"><button type="button" data-scroll="-1" aria-label="Scroll to previous Keychron Wukong photographs" aria-controls="black-and-amber-keyboard-gallery">‹</button><span class="archive-scroll-position" aria-hidden="true">01 / 06</span><button type="button" data-scroll="1" aria-label="Scroll to next Keychron Wukong photographs" aria-controls="black-and-amber-keyboard-gallery">›</button></div></div>
       </article>
-      <article class="archive-collection archive-collection-featured" id="white-split-layout-keyboard" aria-labelledby="white-split-layout-keyboard-title">
+      <article class="archive-collection" id="white-split-layout-keyboard" aria-labelledby="white-split-layout-keyboard-title">
         <div class="archive-heading"><h2 id="white-split-layout-keyboard-title">Keychron Q10 Max Shell White</h2></div>
         <div class="archive-grid" id="white-split-layout-keyboard-gallery" tabindex="0" role="region" aria-label="Scroll through Keychron Q10 Max Shell White photographs">
           <div class="photo-frame"><img src="images/products/group-09/DSC08781-preview.jpeg" alt="Keychron Q10 Max Shell White with red accent keys" loading="lazy" decoding="async" data-full="images/products/group-09/DSC08781.jpeg" data-screen="images/products/group-09/DSC08781.jpeg"></div>
@@ -368,7 +406,7 @@ body.product-archive .archive-cta-actions {display:flex;flex-direction:column;al
         </div>
         <div class="archive-gallery-controls" hidden><div class="archive-scroll-controls"><button type="button" data-scroll="-1" aria-label="Scroll to previous Keychron Q10 Max Shell White photographs" aria-controls="white-split-layout-keyboard-gallery">‹</button><span class="archive-scroll-position" aria-hidden="true">01 / 03</span><button type="button" data-scroll="1" aria-label="Scroll to next Keychron Q10 Max Shell White photographs" aria-controls="white-split-layout-keyboard-gallery">›</button></div></div>
       </article>
-      <article class="archive-collection archive-collection-featured" id="black-gaming-mouse" aria-labelledby="black-gaming-mouse-title">
+      <article class="archive-collection" id="black-gaming-mouse" aria-labelledby="black-gaming-mouse-title">
         <div class="archive-heading"><h2 id="black-gaming-mouse-title">Keychron M3 4K Wireless Mouse</h2></div>
         <div class="archive-grid" id="black-gaming-mouse-gallery" tabindex="0" role="region" aria-label="Scroll through Keychron M3 4K Wireless Mouse photographs">
           <div class="photo-frame"><img src="images/products/group-10/DSC09313-Edit-preview.jpeg" alt="Keychron M3 4K Wireless Mouse — Overhead view of the black mouse and scroll wheel" loading="lazy" decoding="async" data-full="images/products/group-10/DSC09313-Edit.jpeg" data-screen="images/products/group-10/DSC09313-Edit.jpeg"></div>
@@ -378,7 +416,7 @@ body.product-archive .archive-cta-actions {display:flex;flex-direction:column;al
         </div>
         <div class="archive-gallery-controls" hidden><div class="archive-scroll-controls"><button type="button" data-scroll="-1" aria-label="Scroll to previous Keychron M3 4K Wireless Mouse photographs" aria-controls="black-gaming-mouse-gallery">‹</button><span class="archive-scroll-position" aria-hidden="true">01 / 04</span><button type="button" data-scroll="1" aria-label="Scroll to next Keychron M3 4K Wireless Mouse photographs" aria-controls="black-gaming-mouse-gallery">›</button></div></div>
       </article>
-      <article class="archive-collection archive-collection-featured" id="blue-keyboard-case" aria-labelledby="blue-keyboard-case-title">
+      <article class="archive-collection" id="blue-keyboard-case" aria-labelledby="blue-keyboard-case-title">
         <div class="archive-heading"><h2 id="blue-keyboard-case-title">Womier Era75</h2></div>
         <div class="archive-grid" id="blue-keyboard-case-gallery" tabindex="0" role="region" aria-label="Scroll through Womier Era75 photographs">
           <div class="photo-frame"><img src="images/products/group-11/DSC09371-Edit-preview.jpeg" alt="Womier Era75 — Low corner view of the blue keyboard" srcset="images/products/group-11/DSC09371-Edit-preview.jpeg 620w, images/products/group-11/DSC09371-Edit.jpeg 1080w" sizes="(max-width: 700px) 76vw, 31vw" loading="lazy" decoding="async" data-full="images/products/group-11/DSC09371-Edit.jpeg" data-screen="images/products/group-11/DSC09371-Edit.jpeg"></div>
